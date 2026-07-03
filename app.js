@@ -1,272 +1,292 @@
 const app = document.querySelector('#app');
 
-const routes = {
-  login: renderLogin,
-  biblioteca: renderBiblioteca,
-  leer: renderLeer,
-  registrar: renderRegistrar,
-  editar: renderEditar,
-  sesiones: renderSesiones,
-  'detalle-sesion': renderDetalleSesion,
-  tareas: renderTareas,
+const STORAGE_VERSION = 1;
+const STORAGE_KEY = 'minrepo:hazlo:v1';
+
+const CATEGORY_OPTIONS = ['Cambio Climático', 'NNA', 'LGBTQ+', 'Pueblos Indígenas', 'PCD', 'Tortura'];
+const POSITION_OPTIONS = ['all', 'Copatrocina', 'Observa', 'Negocia'];
+const SORT_OPTIONS = ['name', 'sensitivity', 'year', 'session', 'item'];
+
+const FIGMA_ASSETS = {
+  loginLogo: 'http://localhost:3845/assets/08352bc11a1717994c2d6e7d13af2a32f3995ef7.png',
+  menu: 'http://localhost:3845/assets/1fb0063cb0938502a7391cad46a23778b9c4f2f7.png',
+  wordmark: 'http://localhost:3845/assets/7f31b5e670345f166ed3d82af760869f230095dd.svg',
+  notification: 'http://localhost:3845/assets/ed2ca8b23cb48f75c1c7ef2affc6ec3ef95b46be.svg',
+  document: 'http://localhost:3845/assets/25a613293b0f57d4220d6de14bc3b5c24cd9d495.svg',
+  logout: 'http://localhost:3845/assets/b0c7257ebd859d2272b21d0334dd5c35a45d1098.svg',
+  avatar: 'http://localhost:3845/assets/58b84a0109789c837aae1ba76df1e37e666302c8.png',
+  clock: 'http://localhost:3845/assets/7dfe124218b50a98908147e54f3d2f95bd58cdc6.svg',
+  star: 'http://localhost:3845/assets/4e3d863200b947a649db2bb366e44aa69acd12f7.svg',
+  plus: 'http://localhost:3845/assets/ae77a07ba9f45ecb25f9f5a600daac36386cca6c.svg',
+  sort: 'http://localhost:3845/assets/2e5b94fceb32fa409d086e538a41ca9acae3bffc.svg',
 };
 
-const records = [
+const sensitivityWeight = { Alta: 3, Media: 2, Baja: 1 };
+const statusClass = { Alta: 'status-red', Media: 'status-yellow', Baja: 'status-green' };
+const taskColumnLabel = { todo: 'Sin empezar', urgent: 'Urgente', progress: 'En progreso', done: 'Completado' };
+const taskColumnColor = { todo: 'var(--red)', urgent: 'var(--yellow)', progress: 'var(--blue)', done: 'var(--green)' };
+
+const fixtureRecords = [
   {
-    status: 'status-red',
+    id: 'res-hrc-58-l12',
     title: 'Fomento de la Cooperación Técnica y el Desarrollo de Capacidades en la Esfera de los Derechos Humanos',
     item: 'ÍTEM L',
     group: 'Lorem Group',
     year: '2025',
     sensitivity: 'Alta',
+    categories: ['Cambio Climático', 'NNA', 'Pueblos Indígenas'],
+    position: 'Copatrocina',
+    status: 'En revisión',
+    modifiedDate: '05/10/2025',
+    nomenclature: 'A/HRC/58/L.12',
+    periodicity: 'Anual',
+    composition: 'Chile, México, Costa Rica y Uruguay',
+    summary: 'Documento de seguimiento para cooperación técnica, capacidades institucionales y agenda de derechos humanos.',
+    favorite: true,
+    comments: ['Revisar lenguaje operativo con misión permanente.'],
+    sessionIds: ['session-hrc-58'],
   },
   {
-    status: 'status-green',
+    id: 'res-protection-processes',
     title: 'Promoción y protección de los derechos humanos en procesos internacionales',
     item: 'ÍTEM 3',
     group: 'Core Group',
     year: '2024',
     sensitivity: 'Media',
+    categories: ['LGBTQ+', 'Tortura'],
+    position: 'Observa',
+    status: 'Negociación',
+    modifiedDate: '05/10/2025',
+    nomenclature: 'A/HRC/57/L.07',
+    periodicity: 'Bianual',
+    composition: 'Core Group regional y países observadores',
+    summary: 'Ficha de continuidad para proteger estándares internacionales y registrar posición chilena durante la negociación.',
+    favorite: false,
+    comments: [],
+    sessionIds: ['session-hrc-57'],
   },
   {
-    status: 'status-yellow',
+    id: 'res-regional-followup',
     title: 'Informe sobre mecanismos de cooperación y seguimiento regional',
     item: 'ÍTEM 7',
     group: 'Chile',
     year: '2023',
     sensitivity: 'Baja',
+    categories: ['PCD', 'Pueblos Indígenas'],
+    position: 'Negocia',
+    status: 'Archivada',
+    modifiedDate: '05/10/2025',
+    nomenclature: 'A/HRC/55/L.21',
+    periodicity: 'Anual',
+    composition: 'Chile y delegaciones asociadas',
+    summary: 'Registro histórico para seguimiento regional, cooperación técnica y compromisos de implementación.',
+    favorite: false,
+    comments: [],
+    sessionIds: ['session-upr-2024'],
   },
 ];
 
-function go(route) {
-  window.location.hash = route;
+const fixtureSessions = [
+  { id: 'session-hrc-58', name: '58° Consejo de Derechos Humanos', type: 'Ordinaria', dateRange: '24 febrero - 04 abril 2025', featured: 'featured-yellow', recordIds: ['res-hrc-58-l12'] },
+  { id: 'session-cooperation-special', name: 'Sesión especial sobre cooperación técnica', type: 'Especial', dateRange: '16 mayo 2025', featured: 'featured-purple', recordIds: ['res-hrc-58-l12', 'res-regional-followup'] },
+  { id: 'session-hrc-57', name: '57° Consejo de Derechos Humanos', type: 'Ordinaria', dateRange: '09 septiembre - 11 octubre 2024', featured: '', recordIds: ['res-protection-processes'] },
+  { id: 'session-upr-2024', name: 'Examen Periódico Universal', type: 'Especial', dateRange: '20 enero - 31 enero 2024', featured: '', recordIds: ['res-regional-followup'] },
+];
+
+const fixtureTasks = [
+  { id: 'task-position-brief', title: 'Preparar minuta de posición', status: 'todo', due: '14 mar', assignee: 'CR', recordId: 'res-hrc-58-l12', sessionId: 'session-hrc-58' },
+  { id: 'task-voting-history', title: 'Revisar historial de votación', status: 'todo', due: '28 mar', assignee: 'CR', recordId: 'res-protection-processes', sessionId: 'session-hrc-57' },
+  { id: 'task-core-text', title: 'Validar texto del Core Group', status: 'urgent', due: '14 mar', assignee: 'CR', recordId: 'res-hrc-58-l12', sessionId: 'session-hrc-58' },
+  { id: 'task-comments', title: 'Enviar observaciones', status: 'urgent', due: '28 mar', assignee: 'CR', recordId: 'res-regional-followup', sessionId: 'session-cooperation-special' },
+  { id: 'task-complete-card', title: 'Completar ficha 2025', status: 'progress', due: '14 mar', assignee: 'CR', recordId: 'res-hrc-58-l12', sessionId: 'session-hrc-58' },
+  { id: 'task-coordinate', title: 'Coordinar comentarios', status: 'progress', due: '28 mar', assignee: 'CR', recordId: 'res-protection-processes', sessionId: 'session-hrc-57' },
+  { id: 'task-nomenclature', title: 'Cargar nomenclatura', status: 'done', due: '14 mar', assignee: 'CR', recordId: 'res-regional-followup', sessionId: 'session-upr-2024' },
+  { id: 'task-categories', title: 'Actualizar categorías', status: 'done', due: '28 mar', assignee: 'CR', recordId: 'res-hrc-58-l12', sessionId: 'session-cooperation-special' },
+];
+
+function clone(value) { return JSON.parse(JSON.stringify(value)); }
+function defaultState() {
+  return {
+    version: STORAGE_VERSION,
+    records: clone(fixtureRecords),
+    sessions: clone(fixtureSessions),
+    tasks: clone(fixtureTasks),
+    filters: { query: '', categories: [], position: 'all', year: 'all', sort: 'name' },
+    sessionFilters: { query: '', type: 'all' },
+  };
+}
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    if (!parsed || parsed.version !== STORAGE_VERSION) return defaultState();
+    const fresh = defaultState();
+    return { ...fresh, ...parsed, filters: { ...fresh.filters, ...(parsed.filters || {}) }, sessionFilters: { ...fresh.sessionFilters, ...(parsed.sessionFilters || {}) } };
+  } catch (error) {
+    console.warn('Prototype storage ignored:', error);
+    return defaultState();
+  }
 }
 
-function currentRoute() {
-  return window.location.hash.replace('#', '') || 'login';
+let state = loadState();
+function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+function resetPrototypeState() { localStorage.removeItem(STORAGE_KEY); state = defaultState(); render(); showToast('Prototipo reiniciado'); }
+function escapeHtml(value = '') { return String(value).replace(/[&<>'"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char])); }
+function routeTo(name, params = {}) { const query = new URLSearchParams(params).toString(); return query ? `${name}?${query}` : name; }
+function go(route, params = {}) { window.location.hash = routeTo(route, params); }
+function parseRoute() { const hash = window.location.hash.replace(/^#/, '') || 'login'; const [name, query = ''] = hash.split('?'); return { name, params: Object.fromEntries(new URLSearchParams(query)) }; }
+function findRecord(id) { return state.records.find((record) => record.id === id); }
+function findSession(id) { return state.sessions.find((session) => session.id === id); }
+function findTask(id) { return state.tasks.find((task) => task.id === id); }
+function fallbackRecord() { return state.records[0]; }
+function fallbackSession() { return state.sessions[0]; }
+function mount(html) { app.innerHTML = html; bindCommonActions(); }
+function figmaImage(name, className, alt, fallback = '') {
+  return `<span class="${className} figma-asset-wrap"><span class="asset-fallback">${fallback}</span><img src="${FIGMA_ASSETS[name]}" alt="${escapeHtml(alt)}" onload="this.parentElement.classList.add('asset-loaded')" onerror="this.remove()" /></span>`;
 }
 
-function mount(html) {
-  app.innerHTML = html;
-  bindCommonActions();
-}
-
-function appBar() {
-  return `
-    <header class="topbar">
-      <div class="brand">
-        <button class="menu-button" data-route="biblioteca" aria-label="Abrir biblioteca">☰</button>
-        <div class="logo-mark">GOB</div>
-        <div class="brand-text">Ministerio de Relaciones Exteriores<br />Subsecretaría de Relaciones Exteriores</div>
-      </div>
-      <nav class="top-actions" aria-label="Navegación principal">
-        <button class="icon-button" data-route="biblioteca" title="Biblioteca">⌕</button>
-        <button class="icon-button" data-route="sesiones" title="Sesiones">▦</button>
-        <button class="icon-button" data-route="tareas" title="Tareas">☑</button>
-        <button class="icon-button" data-route="registrar" title="Registrar">＋</button>
-        <div class="avatar" aria-label="Perfil">CR</div>
-      </nav>
-    </header>`;
+function renderAppBar() {
+  return `<header class="topbar"><div class="brand"><button class="menu-button image-button" data-route="biblioteca" aria-label="Abrir biblioteca">${figmaImage('menu', 'menu-asset', 'Menú', '☰')}</button>${figmaImage('wordmark', 'brand-logo', 'Ministerio de Relaciones Exteriores', '<span class="logo-mark">GOB</span><span class="brand-text">Ministerio de Relaciones Exteriores<br />Subsecretaría de Relaciones Exteriores</span>')}</div><nav class="top-actions" aria-label="Navegación principal"><button class="icon-button image-button" data-route="biblioteca" title="Notificaciones">${figmaImage('notification', 'top-icon', 'Notificaciones', '⌕')}</button><button class="icon-button image-button" data-route="tareas" title="Tareas">${figmaImage('document', 'top-icon', 'Tareas', '☑')}</button><div class="user-card"><span class="avatar">${figmaImage('avatar', 'avatar-asset', 'José Nesvara Vidal', 'JN')}</span><span class="user-copy"><strong>José Nesvara Vidal</strong><button class="logout-button" data-route="login" type="button">Cerrar sesión ${figmaImage('logout', 'logout-icon', 'Cerrar sesión', '↪')}</button></span></div></nav></header>`;
 }
 
 function renderLogin() {
-  mount(`
-    <main class="screen login-screen">
-      <header class="topbar">
-        <div class="brand">
-          <div class="logo-mark">GOB</div>
-          <div class="brand-text">Ministerio de Relaciones Exteriores<br />Subsecretaría de Relaciones Exteriores</div>
-        </div>
-      </header>
-      <section class="login-main">
-        <form class="login-card" data-login>
-          <div class="logo-mark">GOB</div>
-          <h1 class="login-title">REPOSITORIO DIGITAL</h1>
-          <label class="field">Usuario<input class="input" name="user" autocomplete="username" placeholder="Usuario" /></label>
-          <label class="field">Contraseña<input class="input" name="password" type="password" autocomplete="current-password" placeholder="Contraseña" /></label>
-          <button class="primary-button" type="submit">Ingresar</button>
-        </form>
-      </section>
-    </main>`);
+  mount(`<main class="screen login-screen"><section class="login-main"><form class="login-card" data-login>${figmaImage('loginLogo', 'login-logo', 'Gobierno de Chile', '<span class="logo-mark">GOB</span>')}<h1 class="login-title">REPOSITORIO DIGITAL</h1><label class="field sr-label">Usuario<input class="input" name="user" autocomplete="username" placeholder="Usuario" /></label><label class="field sr-label">Contraseña<input class="input" name="password" type="password" autocomplete="current-password" placeholder="Contraseña" /></label><button class="primary-button login-submit" type="submit">Ingresar</button></form></section></main>`);
 }
 
-function filters() {
-  return `
-    <aside class="filters">
-      <h2>Categorías</h2>
-      <div class="chips" aria-label="Filtros de categoría">
-        ${['Cambio Climático', 'NNA', 'LGBTQ+', 'Pueblos Indígenas', 'PCD', 'Tortura', '+'].map((chip, i) => `<button class="chip ${i === 0 ? 'active' : ''}" data-chip>${chip}</button>`).join('')}
-      </div>
-      <p class="filter-label">Posición de Chile</p>
-      <select class="select"><option>Todas las posiciones</option><option>Copatrocina</option><option>Observa</option><option>Negocia</option></select>
-      <p class="filter-label">Año</p>
-      <select class="select"><option>2025</option><option>2024</option><option>2023</option></select>
-    </aside>`;
+function renderFilters() {
+  const years = [...new Set(state.records.map((record) => record.year))].sort((a, b) => b.localeCompare(a));
+  return `<aside class="filters"><h2>Categorías</h2><div class="chips" aria-label="Filtros de categoría">${CATEGORY_OPTIONS.map((chip) => `<button class="chip ${state.filters.categories.includes(chip) ? 'active' : ''}" data-filter-chip="${escapeHtml(chip)}">${escapeHtml(chip)}</button>`).join('')}<button class="chip add-chip" type="button" aria-label="Agregar categoría">${figmaImage('plus', 'chip-plus', 'Agregar categoría', '+')}</button></div><p class="filter-label">Posición de Chile</p><select class="select" data-filter-position>${POSITION_OPTIONS.map((position) => `<option value="${position}" ${state.filters.position === position ? 'selected' : ''}>${position === 'all' ? 'Todas las posiciones' : position}</option>`).join('')}</select><p class="filter-label">Año</p><select class="select" data-filter-year><option value="all" ${state.filters.year === 'all' ? 'selected' : ''}>Todos los años</option>${years.map((year) => `<option value="${year}" ${state.filters.year === year ? 'selected' : ''}>${year}</option>`).join('')}</select><button class="ghost-button" data-clear-filters>Limpiar filtros</button><button class="ghost-button danger" data-reset-prototype>Reiniciar prototipo</button></aside>`;
 }
 
-function resultCards(target = 'leer') {
-  return records.map((record) => `
-    <button class="result-card" data-route="${target}">
-      <span class="${record.status}" aria-hidden="true"></span>
-      <span class="result-body">
-        <h3 class="result-title">${record.title}</h3>
-        <span class="meta"><span>${record.item}</span><span>${record.group}</span><span>${record.year}</span><span>Sensibilidad ${record.sensitivity}</span></span>
-      </span>
-      <span class="star" aria-label="Favorito">☆</span>
-    </button>`).join('');
+function recordMatchesQuery(record, query) {
+  if (!query) return true;
+  const haystack = [record.title, record.item, record.group, record.year, record.sensitivity, record.position, record.nomenclature, ...record.categories].join(' ').toLowerCase();
+  return haystack.includes(query.toLowerCase());
+}
+function selectRecords({ sessionId } = {}) {
+  const session = sessionId ? findSession(sessionId) : null;
+  const allowedIds = session ? session.recordIds : null;
+  return state.records.filter((record) => {
+    const categoriesMatch = state.filters.categories.length === 0 || state.filters.categories.some((category) => record.categories.includes(category));
+    const positionMatch = state.filters.position === 'all' || record.position === state.filters.position;
+    const yearMatch = state.filters.year === 'all' || record.year === state.filters.year;
+    const sessionMatch = !allowedIds || allowedIds.includes(record.id);
+    return sessionMatch && categoriesMatch && positionMatch && yearMatch && recordMatchesQuery(record, state.filters.query);
+  }).sort((a, b) => {
+    if (state.filters.sort === 'year') return b.year.localeCompare(a.year) || a.title.localeCompare(b.title);
+    if (state.filters.sort === 'sensitivity') return sensitivityWeight[b.sensitivity] - sensitivityWeight[a.sensitivity] || a.title.localeCompare(b.title);
+    if (state.filters.sort === 'session') return (findSession(a.sessionIds[0])?.name || '').localeCompare(findSession(b.sessionIds[0])?.name || '') || a.title.localeCompare(b.title);
+    if (state.filters.sort === 'item') return a.item.localeCompare(b.item) || a.title.localeCompare(b.title);
+    return a.title.localeCompare(b.title);
+  });
+}
+function selectSessions() {
+  return state.sessions.filter((session) => {
+    const typeMatch = state.sessionFilters.type === 'all' || session.type === state.sessionFilters.type;
+    const query = state.sessionFilters.query.toLowerCase();
+    return typeMatch && (!query || `${session.name} ${session.dateRange} ${session.type}`.toLowerCase().includes(query));
+  });
 }
 
+function renderResultCard(record) {
+  const sessionName = findSession(record.sessionIds[0])?.name || 'Sin sesión';
+  return `<article class="result-card ${record.favorite ? 'is-favorite' : ''}"><button class="result-open" data-route="leer" data-id="${record.id}" aria-label="Abrir ${escapeHtml(record.title)}"><span class="result-stripe" aria-hidden="true"></span><span class="result-body"><h3 class="result-title">${escapeHtml(record.title)}</h3><span class="date-row">${figmaImage('clock', 'clock-icon', 'Fecha de modificación', '◷')}<span>Fecha de ultima modificación: &nbsp;${escapeHtml(record.modifiedDate || '05/10/2025')}</span></span><span class="meta"><span>${escapeHtml(record.item)}</span><span>${escapeHtml(record.group)}</span><span>${record.year}</span><span>Sensibilidad ${escapeHtml(record.sensitivity)}</span><span>${escapeHtml(record.position)}</span><span>${escapeHtml(sessionName)}</span></span></span></button><button class="star ${record.favorite ? 'active' : ''}" data-favorite="${record.id}" aria-label="Favorito">${figmaImage('star', 'star-icon', 'Favorito', record.favorite ? '★' : '☆')}</button></article>`;
+}
+function renderSortControls() {
+  const labels = { name: 'Nombre', sensitivity: 'Sensibilidad', year: 'Año', session: 'Sesión', item: 'Ítem' };
+  return `<div class="sort-row">${SORT_OPTIONS.map((sort) => `<button class="sort-box ${state.filters.sort === sort ? 'active' : ''}" data-sort="${sort}"><span>${labels[sort]}</span>${figmaImage('sort', 'sort-icon', 'Ordenar', '↕')}</button>`).join('')}</div>`;
+}
+function renderRecordList(records) { return records.length ? records.map(renderResultCard).join('') : '<div class="empty-state"><strong>Sin resultados.</strong><span>Ajusta la búsqueda o limpia los filtros para volver al listado base.</span></div>'; }
 function renderBiblioteca() {
-  mount(`
-    <main class="screen page">
-      ${appBar()}
-      <section class="layout">
-        ${filters()}
-        <div class="main-content">
-          <div class="search-row"><input class="input" data-search placeholder="Buscar resolución, sesión o categoría" /><button class="primary-button" data-route="registrar">Registrar</button></div>
-          <p class="count">2.000.304 de resultados</p>
-          <div class="sort-row"><button class="sort-box">Nombre <span>↕</span></button><button class="sort-box">Sensibilidad <span>↕</span></button><button class="sort-box">Año <span>↕</span></button><button class="sort-box">Ítem <span>↕</span></button></div>
-          <div class="result-list" data-results>${resultCards('leer')}</div>
-        </div>
-      </section>
-    </main>`);
+  const records = selectRecords();
+  mount(`<main class="screen page">${renderAppBar()}<section class="layout">${renderFilters()}<div class="main-content"><div class="search-row"><input class="input" data-search placeholder="Buscar resolución, sesión o categoría" value="${escapeHtml(state.filters.query)}" /><button class="primary-button" data-route="registrar">Registrar</button></div><p class="count">${records.length} de ${state.records.length} resultados</p>${renderSortControls()}<div class="result-list" data-results>${renderRecordList(records)}</div></div></section></main>`);
 }
 
-function detailRows(editable = false) {
-  const control = (value, type = 'input') => editable
-    ? type === 'textarea' ? `<textarea class="textarea">${value}</textarea>` : `<input class="input" value="${value}" />`
-    : value;
-  return `
-    <div class="detail-grid"><div class="detail-label">Composición Core Group</div><div class="detail-value">${control('Chile, México, Costa Rica y Uruguay')}</div></div>
-    <div class="detail-grid"><div class="detail-label">Periodicidad</div><div class="detail-value">${editable ? '<select class="select"><option>Anual</option><option>Bianual</option></select>' : 'Anual'}</div></div>
-    <div class="detail-grid"><div class="detail-label">Resumen Ejecutivo</div><div class="detail-value">${control('Documento de seguimiento para cooperación técnica, capacidades institucionales y agenda de derechos humanos.', 'textarea')}</div></div>`;
+function renderField(label, value, name, editable = false, type = 'input') {
+  const safeValue = escapeHtml(value || '');
+  const control = editable ? (type === 'textarea' ? `<textarea class="textarea" name="${name}">${safeValue}</textarea>` : `<input class="input" name="${name}" value="${safeValue}" />`) : escapeHtml(value || '—');
+  return `<div class="detail-grid"><div class="detail-label">${label}</div><div class="detail-value">${control}</div></div>`;
 }
-
-function detailPage({ mode = 'read' } = {}) {
+function renderNotFound(kind, backRoute) {
+  mount(`<main class="screen page">${renderAppBar()}<section class="center"><div class="empty-state large"><strong>${kind} no encontrada.</strong><span>La URL apunta a un identificador que no existe en los datos del prototipo.</span><button class="primary-button" data-route="${backRoute}">Volver</button></div></section></main>`);
+}
+function detailPage(record, mode = 'read') {
   const editable = mode !== 'read';
-  const title = mode === 'new' ? 'Escribe el nombre de la resolución aquí...' : records[0].title;
-  return `
-    <main class="screen page">
-      ${appBar()}
-      <section class="center">
-        <article class="detail-card">
-          <div class="detail-head">
-            <div class="detail-title">${editable ? `<textarea class="textarea">${title}</textarea>` : title}</div>
-            <div class="detail-cell">ÍTEM L ${editable ? '<span>⌄</span>' : ''}</div>
-            <div class="detail-cell">Lorem Group ${editable ? '<span>⌄</span>' : ''}</div>
-          </div>
-          ${detailRows(editable)}
-        </article>
-        <div class="year-band">Año <select class="select" style="max-width:160px"><option>2025</option><option>2024</option></select></div>
-        <article class="year-card">
-          <div class="detail-grid"><div class="detail-label">Sesión</div><div class="detail-value">58° Consejo de Derechos Humanos</div></div>
-          <div class="detail-grid"><div class="detail-label">Nomenclatura</div><div class="detail-value">A/HRC/58/L.12</div></div>
-          <div class="detail-grid"><div class="detail-label">Estado</div><div class="detail-value">${editable ? '<input class="input" value="En revisión" />' : 'En revisión'}</div></div>
-        </article>
-      </section>
-      <div class="floating">
-        ${mode === 'read' ? '<button class="fab green" data-toast="Comentario agregado">☰</button><button class="fab blue" data-route="editar">✎</button>' : '<button class="fab red" data-route="leer" data-toast="Cambios guardados">✓</button>'}
-      </div>
-    </main>`;
+  const relatedSession = findSession(record.sessionIds[0]) || fallbackSession();
+  const comments = record.comments || [];
+  return `<main class="screen page">${renderAppBar()}<form class="center" data-record-form="${mode}" data-id="${record.id}"><article class="detail-card"><div class="detail-head"><div class="detail-title">${editable ? `<textarea class="textarea title-editor" name="title">${escapeHtml(record.title)}</textarea>` : escapeHtml(record.title)}</div><div class="detail-cell">${editable ? `<input class="input" name="item" value="${escapeHtml(record.item)}" />` : escapeHtml(record.item)}</div><div class="detail-cell">${editable ? `<input class="input" name="group" value="${escapeHtml(record.group)}" />` : escapeHtml(record.group)}</div></div>${renderField('Composición Core Group', record.composition, 'composition', editable)}${renderField('Periodicidad', record.periodicity, 'periodicity', editable)}${renderField('Resumen Ejecutivo', record.summary, 'summary', editable, 'textarea')}${renderField('Categorías', record.categories.join(', '), 'categories', editable)}${renderField('Posición de Chile', record.position, 'position', editable)}</article><div class="year-band">Año ${editable ? `<select class="select" name="year"><option ${record.year === '2025' ? 'selected' : ''}>2025</option><option ${record.year === '2024' ? 'selected' : ''}>2024</option><option ${record.year === '2023' ? 'selected' : ''}>2023</option></select>` : `<span>${record.year}</span>`}</div><article class="year-card">${renderField('Sesión', relatedSession?.name || 'Sin sesión', 'session', false)}${renderField('Nomenclatura', record.nomenclature, 'nomenclature', editable)}${renderField('Estado', record.status, 'status', editable)}${renderField('Comentarios', comments.length ? comments.join('\n') : 'Sin comentarios registrados', 'comments', false)}</article><div class="form-actions">${editable ? '<button class="primary-button" type="submit">Guardar cambios</button>' : `<button class="ghost-button" type="button" data-route="editar" data-id="${record.id}">Editar</button>`}<button class="ghost-button" type="button" data-route="biblioteca">Volver a biblioteca</button></div></form><div class="floating">${mode === 'read' ? `<button class="fab green" data-comment="${record.id}">☰</button><button class="fab blue" data-route="editar" data-id="${record.id}">✎</button>` : '<button class="fab red" data-save-form>✓</button>'}</div></main>`;
 }
+function emptyRecord() {
+  return { ...clone(fixtureRecords[0]), id: `res-custom-${Date.now().toString(36)}`, title: 'Escribe el nombre de la resolución aquí...', item: 'ÍTEM', group: 'Nuevo grupo', year: '2025', sensitivity: 'Media', categories: [], position: 'Observa', status: 'Borrador', nomenclature: '', favorite: false, comments: [], sessionIds: [fallbackSession().id] };
+}
+function renderLeer(route) { const record = route.params.id ? findRecord(route.params.id) : fallbackRecord(); return record ? mount(detailPage(record, 'read')) : renderNotFound('Resolución', 'biblioteca'); }
+function renderRegistrar() { mount(detailPage(emptyRecord(), 'new')); }
+function renderEditar(route) { const record = route.params.id ? findRecord(route.params.id) : fallbackRecord(); return record ? mount(detailPage(record, 'edit')) : renderNotFound('Resolución', 'biblioteca'); }
 
-function renderLeer() { mount(detailPage()); }
-function renderRegistrar() { mount(detailPage({ mode: 'new' })); }
-function renderEditar() { mount(detailPage({ mode: 'edit' })); }
-
+function renderSessionCard(session) { return `<a class="session-card ${session.featured}" href="#${routeTo('detalle-sesion', { id: session.id })}"><span><h2 class="session-name">${escapeHtml(session.name)}</h2><span class="meta"><span>${escapeHtml(session.dateRange)}</span><span>${escapeHtml(session.type)}</span><span>${session.recordIds.length} resoluciones</span></span></span><span class="chevron">›</span></a>`; }
 function renderSesiones() {
-  mount(`
-    <main class="screen page">
-      ${appBar()}
-      <section class="sessions">
-        <div class="sessions-toolbar"><input class="input" placeholder="Buscar sesión" /><select class="select"><option>Tipo de sesión</option><option>Ordinaria</option><option>Especial</option></select></div>
-        <div class="session-list">
-          ${sessionCard('58° Consejo de Derechos Humanos', '24 febrero - 04 abril 2025', 'featured-yellow')}
-          ${sessionCard('Sesión especial sobre cooperación técnica', '16 mayo 2025', 'featured-purple')}
-          ${sessionCard('57° Consejo de Derechos Humanos', '09 septiembre - 11 octubre 2024')}
-          ${sessionCard('Examen Periódico Universal', '20 enero - 31 enero 2024')}
-        </div>
-      </section>
-    </main>`);
+  const sessions = selectSessions();
+  mount(`<main class="screen page">${renderAppBar()}<section class="sessions"><div class="sessions-toolbar"><input class="input" data-session-search placeholder="Buscar sesión" value="${escapeHtml(state.sessionFilters.query)}" /><select class="select" data-session-type><option value="all">Tipo de sesión</option><option ${state.sessionFilters.type === 'Ordinaria' ? 'selected' : ''}>Ordinaria</option><option ${state.sessionFilters.type === 'Especial' ? 'selected' : ''}>Especial</option></select></div><p class="count">${sessions.length} sesiones visibles</p><div class="session-list">${sessions.length ? sessions.map(renderSessionCard).join('') : '<div class="empty-state"><strong>Sin sesiones.</strong><span>Limpia los filtros para restaurar el listado.</span></div>'}</div></section></main>`);
+}
+function renderDetalleSesion(route) {
+  const session = route.params.id ? findSession(route.params.id) : fallbackSession();
+  if (!session) return renderNotFound('Sesión', 'sesiones');
+  const records = selectRecords({ sessionId: session.id });
+  mount(`<main class="screen page">${renderAppBar()}<section class="layout">${renderFilters()}<div class="main-content"><div class="search-row"><input class="input" data-search placeholder="Buscar dentro de la sesión" value="${escapeHtml(state.filters.query)}" /><button class="primary-button" data-route="sesiones">Sesiones</button></div><p class="count">${escapeHtml(session.name)} · ${records.length} resoluciones</p>${renderSortControls()}<div class="result-list">${renderRecordList(records)}</div></div></section></main>`);
 }
 
-function sessionCard(name, date, extra = '') {
-  return `<a class="session-card ${extra}" href="#detalle-sesion"><span><h2 class="session-name">${name}</h2><span class="meta">${date}</span></span><span class="chevron">›</span></a>`;
+function renderTaskCard(task) {
+  const record = findRecord(task.recordId);
+  const session = findSession(task.sessionId);
+  return `<article class="task-card ${task.id === parseRoute().params.id ? 'active' : ''}"><button class="task-open" data-route="tareas" data-id="${task.id}"><div class="mini-bar" style="background:${taskColumnColor[task.status]}"></div><p class="task-title">${escapeHtml(task.title)}</p><span class="task-context">${escapeHtml(record?.item || 'Sin resolución')} · ${escapeHtml(session?.name || 'Sin sesión')}</span><div class="task-footer"><span class="due">${escapeHtml(task.due)}</span><span class="assignee">${escapeHtml(task.assignee)}</span></div></button></article>`;
+}
+function renderTaskDetail(task) {
+  if (!task) return '<div class="task-detail empty-state"><strong>Selecciona una tarea.</strong><span>El panel mostrará resolución, sesión y vencimiento.</span></div>';
+  const record = findRecord(task.recordId);
+  const session = findSession(task.sessionId);
+  return `<aside class="task-detail"><h2>${escapeHtml(task.title)}</h2><p class="meta"><span>${escapeHtml(taskColumnLabel[task.status])}</span><span>Vence ${escapeHtml(task.due)}</span><span>${escapeHtml(task.assignee)}</span></p><p><strong>Resolución:</strong> ${escapeHtml(record?.title || 'No encontrada')}</p><p><strong>Sesión:</strong> ${escapeHtml(session?.name || 'No encontrada')}</p><div class="form-actions"><button class="ghost-button" data-route="leer" data-id="${task.recordId}">Abrir resolución</button><button class="ghost-button" data-route="detalle-sesion" data-id="${task.sessionId}">Abrir sesión</button></div></aside>`;
+}
+function renderTareas(route) {
+  const selectedTask = route.params.id ? findTask(route.params.id) : null;
+  if (route.params.id && !selectedTask) return renderNotFound('Tarea', 'tareas');
+  mount(`<main class="screen page">${renderAppBar()}<section class="kanban"><h1>Tareas</h1><div class="board-shell"><div class="board">${Object.keys(taskColumnLabel).map((column) => `<div class="column"><h2>${taskColumnLabel[column]}</h2>${state.tasks.filter((task) => task.status === column).map(renderTaskCard).join('')}</div>`).join('')}</div>${renderTaskDetail(selectedTask)}</div></section></main>`);
 }
 
-function renderDetalleSesion() {
-  mount(`
-    <main class="screen page">
-      ${appBar()}
-      <section class="layout">
-        ${filters()}
-        <div class="main-content">
-          <div class="search-row"><input class="input" placeholder="Buscar dentro de la sesión" /><button class="primary-button" data-route="sesiones">Sesiones</button></div>
-          <p class="count">58° Consejo de Derechos Humanos</p>
-          <div class="sort-row"><button class="sort-box">Nombre <span>↕</span></button><button class="sort-box">Sensibilidad <span>↕</span></button><button class="sort-box">Año <span>↕</span></button><button class="sort-box">Ítem <span>↕</span></button></div>
-          <div class="result-list">${resultCards('leer')}</div>
-        </div>
-      </section>
-    </main>`);
+function updateRecordFromForm(form) {
+  const data = new FormData(form);
+  const mode = form.dataset.recordForm;
+  const existing = mode === 'new' ? emptyRecord() : findRecord(form.dataset.id);
+  if (!existing) return;
+  const updated = { ...existing, title: data.get('title')?.trim() || existing.title, item: data.get('item')?.trim() || existing.item, group: data.get('group')?.trim() || existing.group, composition: data.get('composition')?.trim() || existing.composition, periodicity: data.get('periodicity')?.trim() || existing.periodicity, summary: data.get('summary')?.trim() || existing.summary, position: data.get('position')?.trim() || existing.position, year: data.get('year') || existing.year, nomenclature: data.get('nomenclature')?.trim() || existing.nomenclature, status: data.get('status')?.trim() || existing.status, categories: (data.get('categories') || '').split(',').map((category) => category.trim()).filter(Boolean) };
+  if (mode === 'new') state.records.unshift(updated);
+  else state.records = state.records.map((record) => (record.id === updated.id ? updated : record));
+  saveState();
+  go('leer', { id: updated.id });
+  showToast(mode === 'new' ? 'Resolución registrada' : 'Cambios guardados');
 }
-
-function renderTareas() {
-  const columns = [
-    ['Sin empezar', 'Preparar minuta de posición', 'Revisar historial de votación'],
-    ['Urgente', 'Validar texto del Core Group', 'Enviar observaciones'],
-    ['En progreso', 'Completar ficha 2025', 'Coordinar comentarios'],
-    ['Completado', 'Cargar nomenclatura', 'Actualizar categorías'],
-  ];
-  mount(`
-    <main class="screen page">
-      ${appBar()}
-      <section class="kanban">
-        <h1>Tareas</h1>
-        <div class="board">${columns.map((column, index) => `<div class="column"><h2>${column[0]}</h2>${column.slice(1).map((task, i) => taskCard(task, index, i)).join('')}</div>`).join('')}</div>
-      </section>
-    </main>`);
-}
-
-function taskCard(title, columnIndex, taskIndex) {
-  const colors = ['var(--red)', 'var(--yellow)', 'var(--blue)', 'var(--green)'];
-  return `<button class="task-card" data-toast="Tarea seleccionada"><div class="mini-bar" style="background:${colors[columnIndex]}"></div><p class="task-title">${title}</p><div class="task-footer"><span class="due">${taskIndex ? '28 mar' : '14 mar'}</span><span class="assignee">CR</span></div></button>`;
-}
-
+function handleRouteClick(element) { const params = element.dataset.id ? { id: element.dataset.id } : {}; go(element.dataset.route, params); }
+function renderAndFocus(selector) { render(); const field = document.querySelector(selector); field?.focus(); if (field?.setSelectionRange) field.setSelectionRange(field.value.length, field.value.length); }
 function bindCommonActions() {
-  document.querySelectorAll('[data-route]').forEach((el) => el.addEventListener('click', () => go(el.dataset.route)));
-  document.querySelectorAll('[data-chip]').forEach((el) => el.addEventListener('click', () => el.classList.toggle('active')));
-  document.querySelectorAll('[data-toast]').forEach((el) => el.addEventListener('click', () => showToast(el.dataset.toast)));
-  const login = document.querySelector('[data-login]');
-  if (login) login.addEventListener('submit', (event) => { event.preventDefault(); go('biblioteca'); });
-  const search = document.querySelector('[data-search]');
-  if (search) search.addEventListener('input', () => filterResults(search.value));
+  document.querySelectorAll('[data-route]').forEach((el) => el.addEventListener('click', () => handleRouteClick(el)));
+  document.querySelectorAll('[data-sort]').forEach((el) => el.addEventListener('click', () => { state.filters.sort = el.dataset.sort; saveState(); render(); }));
+  document.querySelectorAll('[data-filter-chip]').forEach((el) => el.addEventListener('click', () => { const chip = el.dataset.filterChip; state.filters.categories = state.filters.categories.includes(chip) ? state.filters.categories.filter((item) => item !== chip) : [...state.filters.categories, chip]; saveState(); render(); }));
+  document.querySelectorAll('[data-favorite]').forEach((el) => el.addEventListener('click', () => { const record = findRecord(el.dataset.favorite); if (!record) return; record.favorite = !record.favorite; saveState(); render(); }));
+  document.querySelector('[data-filter-position]')?.addEventListener('change', (event) => { state.filters.position = event.target.value; saveState(); render(); });
+  document.querySelector('[data-filter-year]')?.addEventListener('change', (event) => { state.filters.year = event.target.value; saveState(); render(); });
+  document.querySelector('[data-search]')?.addEventListener('input', (event) => { state.filters.query = event.target.value; saveState(); renderAndFocus('[data-search]'); });
+  document.querySelector('[data-clear-filters]')?.addEventListener('click', () => { state.filters = defaultState().filters; saveState(); render(); });
+  document.querySelector('[data-reset-prototype]')?.addEventListener('click', resetPrototypeState);
+  document.querySelector('[data-session-search]')?.addEventListener('input', (event) => { state.sessionFilters.query = event.target.value; saveState(); renderAndFocus('[data-session-search]'); });
+  document.querySelector('[data-session-type]')?.addEventListener('change', (event) => { state.sessionFilters.type = event.target.value; saveState(); render(); });
+  document.querySelector('[data-login]')?.addEventListener('submit', (event) => { event.preventDefault(); go('biblioteca'); });
+  document.querySelector('[data-record-form]')?.addEventListener('submit', (event) => { event.preventDefault(); updateRecordFromForm(event.currentTarget); });
+  document.querySelector('[data-save-form]')?.addEventListener('click', () => document.querySelector('[data-record-form]')?.requestSubmit());
+  document.querySelectorAll('[data-comment]').forEach((el) => el.addEventListener('click', () => { const record = findRecord(el.dataset.comment); if (!record) return; record.comments = [...(record.comments || []), `Comentario ${record.comments.length + 1}: pendiente de revisión.`]; saveState(); render(); showToast('Comentario agregado'); }));
 }
+function showToast(message) { document.querySelector('.toast')?.remove(); const toast = document.createElement('div'); toast.className = 'toast'; toast.textContent = message; document.body.appendChild(toast); window.setTimeout(() => toast.remove(), 1800); }
 
-function filterResults(value) {
-  const list = document.querySelector('[data-results]');
-  const visible = records.filter((record) => record.title.toLowerCase().includes(value.toLowerCase()) || record.item.toLowerCase().includes(value.toLowerCase()));
-  list.innerHTML = visible.length ? visible.map((record) => `
-    <button class="result-card" data-route="leer">
-      <span class="${record.status}" aria-hidden="true"></span>
-      <span class="result-body"><h3 class="result-title">${record.title}</h3><span class="meta"><span>${record.item}</span><span>${record.group}</span><span>${record.year}</span><span>Sensibilidad ${record.sensitivity}</span></span></span>
-      <span class="star">☆</span>
-    </button>`).join('') : '<p class="count">Sin resultados para la búsqueda.</p>';
-  list.querySelectorAll('[data-route]').forEach((el) => el.addEventListener('click', () => go(el.dataset.route)));
-}
-
-function showToast(message) {
-  document.querySelector('.toast')?.remove();
-  const toast = document.createElement('div');
-  toast.className = 'toast';
-  toast.textContent = message;
-  document.body.appendChild(toast);
-  window.setTimeout(() => toast.remove(), 1800);
-}
-
-function render() {
-  const route = currentRoute();
-  (routes[route] || routes.login)();
-}
-
+const routes = { login: renderLogin, biblioteca: renderBiblioteca, leer: renderLeer, registrar: renderRegistrar, editar: renderEditar, sesiones: renderSesiones, 'detalle-sesion': renderDetalleSesion, tareas: renderTareas };
+function render() { const route = parseRoute(); (routes[route.name] || routes.login)(route); }
 window.addEventListener('hashchange', render);
 render();
