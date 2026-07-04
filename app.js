@@ -39,6 +39,12 @@ const fixtureRecords = [
     status: 'En revisión',
     modifiedDate: '05/10/2025',
     nomenclature: 'A/HRC/58/L.12',
+    nomenclatureDraft: 'A/HRC/58/L.12/Rev.1',
+    copatronage: 'Sí',
+    adoptionType: 'Consenso',
+    misgin: 'Coordinar redacción final con misión en Ginebra y revisar lenguaje operativo.',
+    didehu: 'Validar coherencia con compromisos bilaterales y seguimiento anual.',
+    observations: 'Mantener observaciones históricas disponibles para la próxima sesión.',
     periodicity: 'Anual',
     composition: 'Chile, México, Costa Rica y Uruguay',
     summary: 'Documento de seguimiento para cooperación técnica, capacidades institucionales y agenda de derechos humanos.',
@@ -58,6 +64,12 @@ const fixtureRecords = [
     status: 'Negociación',
     modifiedDate: '05/10/2025',
     nomenclature: 'A/HRC/57/L.07',
+    nomenclatureDraft: 'A/HRC/57/L.07/Draft',
+    copatronage: 'En evaluación',
+    adoptionType: 'Votación',
+    misgin: 'Levantar sensibilidad política antes de circular comentarios.',
+    didehu: 'Preparar minuta breve para jefatura.',
+    observations: 'Tema sensible por cruces con estándares internacionales.',
     periodicity: 'Bianual',
     composition: 'Core Group regional y países observadores',
     summary: 'Ficha de continuidad para proteger estándares internacionales y registrar posición chilena durante la negociación.',
@@ -77,6 +89,12 @@ const fixtureRecords = [
     status: 'Archivada',
     modifiedDate: '05/10/2025',
     nomenclature: 'A/HRC/55/L.21',
+    nomenclatureDraft: '',
+    copatronage: 'No',
+    adoptionType: 'Consenso',
+    misgin: 'Sin alertas vigentes.',
+    didehu: 'Archivo histórico de consulta.',
+    observations: 'Usar como referencia para continuidad regional.',
     periodicity: 'Anual',
     composition: 'Chile y delegaciones asociadas',
     summary: 'Registro histórico para seguimiento regional, cooperación técnica y compromisos de implementación.',
@@ -105,10 +123,24 @@ const fixtureTasks = [
 ];
 
 function clone(value) { return JSON.parse(JSON.stringify(value)); }
+function normalizeRecord(record) {
+  return {
+    ...record,
+    categories: Array.isArray(record.categories) ? record.categories : [],
+    comments: Array.isArray(record.comments) ? record.comments : [],
+    sessionIds: Array.isArray(record.sessionIds) && record.sessionIds.length ? record.sessionIds : [fixtureSessions[0]?.id].filter(Boolean),
+    nomenclatureDraft: record.nomenclatureDraft || '',
+    copatronage: record.copatronage || 'En evaluación',
+    adoptionType: record.adoptionType || record.adoption || 'Consenso',
+    misgin: record.misgin || '',
+    didehu: record.didehu || '',
+    observations: record.observations || record.observacionesAdicionales || '',
+  };
+}
 function defaultState() {
   return {
     version: STORAGE_VERSION,
-    records: clone(fixtureRecords),
+    records: clone(fixtureRecords).map(normalizeRecord),
     sessions: clone(fixtureSessions),
     tasks: clone(fixtureTasks),
     filters: { query: '', categories: [], position: 'all', year: 'all', sort: 'name' },
@@ -122,7 +154,7 @@ function loadState() {
     const parsed = JSON.parse(raw);
     if (!parsed || parsed.version !== STORAGE_VERSION) return defaultState();
     const fresh = defaultState();
-    return { ...fresh, ...parsed, filters: { ...fresh.filters, ...(parsed.filters || {}) }, sessionFilters: { ...fresh.sessionFilters, ...(parsed.sessionFilters || {}) } };
+    return { ...fresh, ...parsed, records: (parsed.records || fresh.records).map(normalizeRecord), filters: { ...fresh.filters, ...(parsed.filters || {}) }, sessionFilters: { ...fresh.sessionFilters, ...(parsed.sessionFilters || {}) } };
   } catch (error) {
     console.warn('Prototype storage ignored:', error);
     return defaultState();
@@ -147,7 +179,19 @@ function figmaImage(name, className, alt, fallback = '') {
 }
 
 function renderAppBar() {
-  return `<header class="topbar"><div class="brand"><button class="menu-button image-button" data-route="biblioteca" aria-label="Abrir biblioteca">${figmaImage('menu', 'menu-asset', 'Menú', '☰')}</button>${figmaImage('wordmark', 'brand-logo', 'Ministerio de Relaciones Exteriores', '<span class="logo-mark">GOB</span><span class="brand-text">Ministerio de Relaciones Exteriores<br />Subsecretaría de Relaciones Exteriores</span>')}</div><nav class="top-actions" aria-label="Navegación principal"><button class="icon-button image-button" data-route="biblioteca" title="Notificaciones">${figmaImage('notification', 'top-icon', 'Notificaciones', '⌕')}</button><button class="icon-button image-button" data-route="tareas" title="Tareas">${figmaImage('document', 'top-icon', 'Tareas', '☑')}</button><div class="user-card"><span class="avatar">${figmaImage('avatar', 'avatar-asset', 'José Nesvara Vidal', 'JN')}</span><span class="user-copy"><strong>José Nesvara Vidal</strong><button class="logout-button" data-route="login" type="button">Cerrar sesión ${figmaImage('logout', 'logout-icon', 'Cerrar sesión', '↪')}</button></span></div></nav></header>`;
+  return `<header class="topbar"><div class="brand"><button class="menu-button image-button" data-drawer-open aria-label="Abrir menú de navegación">${figmaImage('menu', 'menu-asset', 'Menú', '☰')}</button>${figmaImage('wordmark', 'brand-logo', 'Ministerio de Relaciones Exteriores', '<span class="logo-mark">GOB</span><span class="brand-text">Ministerio de Relaciones Exteriores<br />Subsecretaría de Relaciones Exteriores</span>')}</div><nav class="top-actions" aria-label="Navegación principal"><button class="icon-button image-button" data-notifications title="Notificaciones">${figmaImage('notification', 'top-icon', 'Notificaciones', '⌕')}</button><button class="icon-button image-button" data-route="tareas" title="Tareas">${figmaImage('document', 'top-icon', 'Tareas', '☑')}</button><div class="user-card"><span class="avatar">${figmaImage('avatar', 'avatar-asset', 'José Nesvara Vidal', 'JN')}</span><span class="user-copy"><strong>José Nesvara Vidal</strong><button class="logout-button" data-route="login" type="button">Cerrar sesión ${figmaImage('logout', 'logout-icon', 'Cerrar sesión', '↪')}</button></span></div></nav></header><div class="notification-popover hidden" data-notification-popover><strong>Notificaciones</strong><p>2 fichas requieren revisión antes de la próxima sesión.</p><p>Hay ${state.tasks.filter((task) => task.status === 'urgent').length} tareas urgentes pendientes.</p></div>${renderNavDrawer()}`;
+}
+
+function renderNavDrawer() {
+  const route = parseRoute().name;
+  const items = [
+    ['biblioteca', 'Biblioteca'],
+    ['registrar', 'Registrar'],
+    ['sesiones', 'Sesiones'],
+    ['tareas', 'Tareas'],
+    ['stats', 'Estadísticas'],
+  ];
+  return `<div class="drawer-backdrop hidden" data-drawer-backdrop><aside class="nav-drawer" aria-label="Menú lateral"><div class="drawer-head"><strong>Repositorio Digital</strong><button class="ghost-button drawer-close" type="button" data-drawer-close>Cerrar</button></div><nav>${items.map(([target, label]) => `<button class="drawer-link ${route === target ? 'active' : ''}" data-route="${target}">${label}</button>`).join('')}</nav></aside></div>`;
 }
 
 function renderLogin() {
@@ -211,24 +255,27 @@ function renderField(label, value, name, editable = false, type = 'input') {
 function renderNotFound(kind, backRoute) {
   mount(`<main class="screen page">${renderAppBar()}<section class="center"><div class="empty-state large"><strong>${kind} no encontrada.</strong><span>La URL apunta a un identificador que no existe en los datos del prototipo.</span><button class="primary-button" data-route="${backRoute}">Volver</button></div></section></main>`);
 }
+function emptyRecord() {
+  return normalizeRecord({ ...clone(fixtureRecords[0]), id: `res-custom-${Date.now().toString(36)}`, title: 'Escribe el nombre de la resolución aquí...', item: 'ÍTEM', group: 'Nuevo grupo', year: '2025', sensitivity: 'Media', categories: [], position: 'Observa', status: 'Borrador', nomenclature: '', nomenclatureDraft: '', copatronage: 'En evaluación', adoptionType: 'Consenso', misgin: '', didehu: '', observations: '', favorite: false, comments: [], sessionIds: [fallbackSession().id] });
+}
+
+function renderSelectField(label, value, name, options, editable) {
+  const control = editable
+    ? `<select class="select" name="${name}">${options.map((option) => `<option value="${escapeHtml(option)}" ${value === option ? 'selected' : ''}>${escapeHtml(option)}</option>`).join('')}</select>`
+    : escapeHtml(value || '-');
+  return `<div class="detail-grid"><div class="detail-label">${label}</div><div class="detail-value">${control}</div></div>`;
+}
+
 function detailPage(record, mode = 'read') {
   const editable = mode !== 'read';
   const relatedSession = findSession(record.sessionIds[0]) || fallbackSession();
   const comments = record.comments || [];
-  return `<main class="screen page">${renderAppBar()}<form class="center" data-record-form="${mode}" data-id="${record.id}"><article class="detail-card"><div class="detail-head"><div class="detail-title">${editable ? `<textarea class="textarea title-editor" name="title">${escapeHtml(record.title)}</textarea>` : escapeHtml(record.title)}</div><div class="detail-cell">${editable ? `<input class="input" name="item" value="${escapeHtml(record.item)}" />` : escapeHtml(record.item)}</div><div class="detail-cell">${editable ? `<input class="input" name="group" value="${escapeHtml(record.group)}" />` : escapeHtml(record.group)}</div></div>${renderField('Composición Core Group', record.composition, 'composition', editable)}${renderField('Periodicidad', record.periodicity, 'periodicity', editable)}${renderField('Resumen Ejecutivo', record.summary, 'summary', editable, 'textarea')}${renderField('Categorías', record.categories.join(', '), 'categories', editable)}${renderField('Posición de Chile', record.position, 'position', editable)}</article><div class="year-band">Año ${editable ? `<select class="select" name="year"><option ${record.year === '2025' ? 'selected' : ''}>2025</option><option ${record.year === '2024' ? 'selected' : ''}>2024</option><option ${record.year === '2023' ? 'selected' : ''}>2023</option></select>` : `<span>${record.year}</span>`}</div><article class="year-card">${renderField('Sesión', relatedSession?.name || 'Sin sesión', 'session', false)}${renderField('Nomenclatura', record.nomenclature, 'nomenclature', editable)}${renderField('Estado', record.status, 'status', editable)}${renderField('Comentarios', comments.length ? comments.join('\n') : 'Sin comentarios registrados', 'comments', false)}</article><div class="form-actions">${editable ? '<button class="primary-button" type="submit">Guardar cambios</button>' : `<button class="ghost-button" type="button" data-route="editar" data-id="${record.id}">Editar</button>`}<button class="ghost-button" type="button" data-route="biblioteca">Volver a biblioteca</button></div></form><div class="floating">${mode === 'read' ? `<button class="fab green" data-comment="${record.id}">☰</button><button class="fab blue" data-route="editar" data-id="${record.id}">✎</button>` : '<button class="fab red" data-save-form>✓</button>'}</div></main>`;
-}
-function emptyRecord() {
-  return { ...clone(fixtureRecords[0]), id: `res-custom-${Date.now().toString(36)}`, title: 'Escribe el nombre de la resolución aquí...', item: 'ÍTEM', group: 'Nuevo grupo', year: '2025', sensitivity: 'Media', categories: [], position: 'Observa', status: 'Borrador', nomenclature: '', favorite: false, comments: [], sessionIds: [fallbackSession().id] };
+  return `<main class="screen page">${renderAppBar()}<form class="center" data-record-form="${mode}" data-id="${record.id}"><article class="detail-card"><div class="detail-head"><div class="detail-title">${editable ? `<textarea class="textarea title-editor" name="title">${escapeHtml(record.title)}</textarea>` : escapeHtml(record.title)}</div><div class="detail-cell">${editable ? `<input class="input" name="item" value="${escapeHtml(record.item)}" />` : escapeHtml(record.item)}</div><div class="detail-cell">${editable ? `<input class="input" name="group" value="${escapeHtml(record.group)}" />` : escapeHtml(record.group)}</div></div>${renderField('Composición Core Group', record.composition, 'composition', editable)}${renderField('Países / etiquetas', record.categories.join(', '), 'categories', editable)}${renderField('Periodicidad', record.periodicity, 'periodicity', editable)}${renderField('Resumen Ejecutivo', record.summary, 'summary', editable, 'textarea')}${renderSelectField('Posición de Chile', record.position, 'position', ['Copatrocina', 'Observa', 'Negocia'], editable)}</article><div class="year-band">Año ${editable ? `<select class="select" name="year"><option ${record.year === '2025' ? 'selected' : ''}>2025</option><option ${record.year === '2024' ? 'selected' : ''}>2024</option><option ${record.year === '2023' ? 'selected' : ''}>2023</option></select>` : `<span>${record.year}</span>`}</div><article class="year-card">${renderField('Sesión', relatedSession?.name || 'Sin sesión', 'session', false)}${renderField('Nomenclatura', record.nomenclature, 'nomenclature', editable)}${renderField('Nomenclatura borrador', record.nomenclatureDraft, 'nomenclatureDraft', editable)}${renderSelectField('Copatrocinio', record.copatronage, 'copatronage', ['Sí', 'No', 'En evaluación'], editable)}${renderSelectField('Tipo de adopción', record.adoptionType, 'adoptionType', ['Consenso', 'Votación', 'Pendiente'], editable)}${renderField('MISGIN', record.misgin, 'misgin', editable, 'textarea')}${renderField('DIDEHU', record.didehu, 'didehu', editable, 'textarea')}${renderField('Observaciones', record.observations, 'observations', editable, 'textarea')}${renderField('Estado', record.status, 'status', editable)}${renderField('Comentarios', comments.length ? `${comments.length} comentario(s) registrados` : 'Sin comentarios registrados', 'comments', false)}</article><div class="form-actions">${editable ? '<button class="primary-button" type="submit">Guardar cambios</button>' : `<button class="ghost-button" type="button" data-route="editar" data-id="${record.id}">Editar</button>`}<button class="ghost-button" type="button" data-route="biblioteca">Volver a biblioteca</button></div></form><div class="floating">${mode === 'read' ? `<button class="fab green" data-comment="${record.id}" aria-label="Abrir comentarios">C</button><button class="fab blue" data-route="editar" data-id="${record.id}" aria-label="Editar resolución">E</button>` : '<button class="fab red" data-save-form aria-label="Guardar">V</button>'}</div></main>`;
 }
 function renderLeer(route) { const record = route.params.id ? findRecord(route.params.id) : fallbackRecord(); return record ? mount(detailPage(record, 'read')) : renderNotFound('Resolución', 'biblioteca'); }
 function renderRegistrar() { mount(detailPage(emptyRecord(), 'new')); }
 function renderEditar(route) { const record = route.params.id ? findRecord(route.params.id) : fallbackRecord(); return record ? mount(detailPage(record, 'edit')) : renderNotFound('Resolución', 'biblioteca'); }
 
-function renderSessionCard(session) { return `<a class="session-card ${session.featured}" href="#${routeTo('detalle-sesion', { id: session.id })}"><span><h2 class="session-name">${escapeHtml(session.name)}</h2><span class="meta"><span>${escapeHtml(session.dateRange)}</span><span>${escapeHtml(session.type)}</span><span>${session.recordIds.length} resoluciones</span></span></span><span class="chevron">›</span></a>`; }
-function renderSesiones() {
-  const sessions = selectSessions();
-  mount(`<main class="screen page">${renderAppBar()}<section class="sessions"><div class="sessions-toolbar"><input class="input" data-session-search placeholder="Buscar sesión" value="${escapeHtml(state.sessionFilters.query)}" /><select class="select" data-session-type><option value="all">Tipo de sesión</option><option ${state.sessionFilters.type === 'Ordinaria' ? 'selected' : ''}>Ordinaria</option><option ${state.sessionFilters.type === 'Especial' ? 'selected' : ''}>Especial</option></select></div><p class="count">${sessions.length} sesiones visibles</p><div class="session-list">${sessions.length ? sessions.map(renderSessionCard).join('') : '<div class="empty-state"><strong>Sin sesiones.</strong><span>Limpia los filtros para restaurar el listado.</span></div>'}</div></section></main>`);
-}
 function renderDetalleSesion(route) {
   const session = route.params.id ? findSession(route.params.id) : fallbackSession();
   if (!session) return renderNotFound('Sesión', 'sesiones');
@@ -236,21 +283,11 @@ function renderDetalleSesion(route) {
   mount(`<main class="screen page">${renderAppBar()}<section class="layout">${renderFilters()}<div class="main-content"><div class="search-row"><input class="input" data-search placeholder="Buscar dentro de la sesión" value="${escapeHtml(state.filters.query)}" /><button class="primary-button" data-route="sesiones">Sesiones</button></div><p class="count">${escapeHtml(session.name)} · ${records.length} resoluciones</p>${renderSortControls()}<div class="result-list">${renderRecordList(records)}</div></div></section></main>`);
 }
 
-function renderTaskCard(task) {
-  const record = findRecord(task.recordId);
-  const session = findSession(task.sessionId);
-  return `<article class="task-card ${task.id === parseRoute().params.id ? 'active' : ''}"><button class="task-open" data-route="tareas" data-id="${task.id}"><div class="mini-bar" style="background:${taskColumnColor[task.status]}"></div><p class="task-title">${escapeHtml(task.title)}</p><span class="task-context">${escapeHtml(record?.item || 'Sin resolución')} · ${escapeHtml(session?.name || 'Sin sesión')}</span><div class="task-footer"><span class="due">${escapeHtml(task.due)}</span><span class="assignee">${escapeHtml(task.assignee)}</span></div></button></article>`;
-}
 function renderTaskDetail(task) {
   if (!task) return '<div class="task-detail empty-state"><strong>Selecciona una tarea.</strong><span>El panel mostrará resolución, sesión y vencimiento.</span></div>';
   const record = findRecord(task.recordId);
   const session = findSession(task.sessionId);
   return `<aside class="task-detail"><h2>${escapeHtml(task.title)}</h2><p class="meta"><span>${escapeHtml(taskColumnLabel[task.status])}</span><span>Vence ${escapeHtml(task.due)}</span><span>${escapeHtml(task.assignee)}</span></p><p><strong>Resolución:</strong> ${escapeHtml(record?.title || 'No encontrada')}</p><p><strong>Sesión:</strong> ${escapeHtml(session?.name || 'No encontrada')}</p><div class="form-actions"><button class="ghost-button" data-route="leer" data-id="${task.recordId}">Abrir resolución</button><button class="ghost-button" data-route="detalle-sesion" data-id="${task.sessionId}">Abrir sesión</button></div></aside>`;
-}
-function renderTareas(route) {
-  const selectedTask = route.params.id ? findTask(route.params.id) : null;
-  if (route.params.id && !selectedTask) return renderNotFound('Tarea', 'tareas');
-  mount(`<main class="screen page">${renderAppBar()}<section class="kanban"><h1>Tareas</h1><div class="board-shell"><div class="board">${Object.keys(taskColumnLabel).map((column) => `<div class="column"><h2>${taskColumnLabel[column]}</h2>${state.tasks.filter((task) => task.status === column).map(renderTaskCard).join('')}</div>`).join('')}</div>${renderTaskDetail(selectedTask)}</div></section></main>`);
 }
 
 function updateRecordFromForm(form) {
@@ -258,15 +295,84 @@ function updateRecordFromForm(form) {
   const mode = form.dataset.recordForm;
   const existing = mode === 'new' ? emptyRecord() : findRecord(form.dataset.id);
   if (!existing) return;
-  const updated = { ...existing, title: data.get('title')?.trim() || existing.title, item: data.get('item')?.trim() || existing.item, group: data.get('group')?.trim() || existing.group, composition: data.get('composition')?.trim() || existing.composition, periodicity: data.get('periodicity')?.trim() || existing.periodicity, summary: data.get('summary')?.trim() || existing.summary, position: data.get('position')?.trim() || existing.position, year: data.get('year') || existing.year, nomenclature: data.get('nomenclature')?.trim() || existing.nomenclature, status: data.get('status')?.trim() || existing.status, categories: (data.get('categories') || '').split(',').map((category) => category.trim()).filter(Boolean) };
+  const updated = normalizeRecord({
+    ...existing,
+    title: data.get('title')?.trim() || existing.title,
+    item: data.get('item')?.trim() || existing.item,
+    group: data.get('group')?.trim() || existing.group,
+    composition: data.get('composition')?.trim() || existing.composition,
+    periodicity: data.get('periodicity')?.trim() || existing.periodicity,
+    summary: data.get('summary')?.trim() || existing.summary,
+    position: data.get('position')?.trim() || existing.position,
+    year: data.get('year') || existing.year,
+    nomenclature: data.get('nomenclature')?.trim() || existing.nomenclature,
+    nomenclatureDraft: data.get('nomenclatureDraft')?.trim() || '',
+    copatronage: data.get('copatronage') || existing.copatronage,
+    adoptionType: data.get('adoptionType') || existing.adoptionType,
+    misgin: data.get('misgin')?.trim() || '',
+    didehu: data.get('didehu')?.trim() || '',
+    observations: data.get('observations')?.trim() || '',
+    status: data.get('status')?.trim() || existing.status,
+    categories: (data.get('categories') || '').split(',').map((category) => category.trim()).filter(Boolean),
+  });
   if (mode === 'new') state.records.unshift(updated);
   else state.records = state.records.map((record) => (record.id === updated.id ? updated : record));
   saveState();
   go('leer', { id: updated.id });
   showToast(mode === 'new' ? 'Resolución registrada' : 'Cambios guardados');
 }
+
+function renderSessionCard(session) {
+  const records = session.recordIds.map(findRecord).filter(Boolean);
+  return `<article class="session-accordion ${session.featured}"><button class="session-card" type="button" data-session-toggle="${session.id}"><span><h2 class="session-name">${escapeHtml(session.name)}</h2><span class="meta"><span>${escapeHtml(session.dateRange)}</span><span>${escapeHtml(session.type)}</span><span>${records.length} resoluciones</span></span></span><span class="chevron">v</span></button><div class="session-panel hidden" data-session-panel="${session.id}"><p>${records.length ? 'Resoluciones asociadas a esta sesión:' : 'Sin resoluciones asociadas.'}</p><div class="session-records">${records.map((record) => `<button class="ghost-button" data-route="leer" data-id="${record.id}">${escapeHtml(record.item)} · ${escapeHtml(record.title)}</button>`).join('')}</div><a class="detail-link" href="#${routeTo('detalle-sesion', { id: session.id })}">Abrir detalle de sesión</a></div></article>`;
+}
+
+function renderSesiones() {
+  const sessions = selectSessions();
+  mount(`<main class="screen page">${renderAppBar()}<section class="sessions"><div class="sessions-toolbar"><input class="input" data-session-search placeholder="Buscar sesión" value="${escapeHtml(state.sessionFilters.query)}" /><select class="select" data-session-type><option value="all">Tipo de sesión</option><option ${state.sessionFilters.type === 'Ordinaria' ? 'selected' : ''}>Ordinaria</option><option ${state.sessionFilters.type === 'Especial' ? 'selected' : ''}>Especial</option></select></div><p class="count">${sessions.length} sesiones visibles</p><div class="session-list">${sessions.length ? sessions.map(renderSessionCard).join('') : '<div class="empty-state"><strong>Sin sesiones.</strong><span>Limpia los filtros para restaurar el listado.</span></div>'}</div></section></main>`);
+}
+
+function renderStats() {
+  const urgentTasks = state.tasks.filter((task) => task.status === 'urgent').length;
+  const favorites = state.records.filter((record) => record.favorite).length;
+  mount(`<main class="screen page">${renderAppBar()}<section class="sessions stats-view"><h1>Estadísticas</h1><div class="stats-grid"><article class="stat-card"><strong>${state.records.length}</strong><span>Resoluciones</span></article><article class="stat-card"><strong>${state.sessions.length}</strong><span>Sesiones</span></article><article class="stat-card"><strong>${state.tasks.length}</strong><span>Tareas</span></article><article class="stat-card"><strong>${urgentTasks}</strong><span>Tareas urgentes</span></article><article class="stat-card"><strong>${favorites}</strong><span>Favoritos</span></article></div></section></main>`);
+}
+
+function renderTaskCard(task) {
+  const record = findRecord(task.recordId);
+  const session = findSession(task.sessionId);
+  return `<article class="task-card ${task.id === parseRoute().params.id ? 'active' : ''}" draggable="true"><button class="task-open" data-route="tareas" data-id="${task.id}"><div class="mini-bar" style="background:${taskColumnColor[task.status]}"></div><p class="task-title">${escapeHtml(task.title)}</p><span class="task-context">${escapeHtml(record?.item || 'Sin resolución')} · ${escapeHtml(session?.name || 'Sin sesión')}</span><div class="task-footer"><span class="due">${escapeHtml(task.due)}</span><span class="assignee">${escapeHtml(task.assignee)}</span></div></button></article>`;
+}
+
+function renderTareas(route) {
+  const selectedTask = route.params.id ? findTask(route.params.id) : null;
+  if (route.params.id && !selectedTask) return renderNotFound('Tarea', 'tareas');
+  mount(`<main class="screen page">${renderAppBar()}<section class="kanban"><div class="kanban-head"><h1>Tareas</h1><button class="primary-button" data-add-task type="button">Añade una tarea</button></div><div class="board-shell"><div class="board">${Object.keys(taskColumnLabel).map((column) => `<div class="column" data-task-column="${column}"><h2>${taskColumnLabel[column]}</h2>${state.tasks.filter((task) => task.status === column).map(renderTaskCard).join('')}</div>`).join('')}</div>${renderTaskDetail(selectedTask)}</div></section></main>`);
+}
+
+function openCommentsDrawer(recordId) {
+  const record = findRecord(recordId);
+  if (!record) return;
+  document.querySelector('.comments-backdrop')?.remove();
+  const drawer = document.createElement('div');
+  drawer.className = 'comments-backdrop';
+  drawer.innerHTML = `<aside class="comments-drawer"><div class="drawer-head"><strong>Comentarios</strong><button class="ghost-button drawer-close" type="button" data-comments-close>Cerrar</button></div><p class="comment-record">${escapeHtml(record.title)}</p><div class="comments-list">${record.comments.length ? record.comments.map((comment, index) => `<article class="comment-card"><strong>Comentario ${index + 1}</strong><p>${escapeHtml(comment)}</p></article>`).join('') : '<div class="empty-state">Sin comentarios. Escribí la primera observación para esta ficha.</div>'}</div><form class="comment-form" data-comment-form="${record.id}"><textarea class="textarea" name="comment" placeholder="Nueva observación"></textarea><button class="primary-button" type="submit">Agregar</button></form></aside>`;
+  document.body.appendChild(drawer);
+  drawer.querySelector('[data-comments-close]')?.addEventListener('click', () => drawer.remove());
+  drawer.addEventListener('click', (event) => { if (event.target === drawer) drawer.remove(); });
+  drawer.querySelector('[data-comment-form]')?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const text = new FormData(event.currentTarget).get('comment')?.trim();
+    if (!text) return;
+    record.comments = [...(record.comments || []), text];
+    saveState();
+    drawer.remove();
+    openCommentsDrawer(record.id);
+  });
+}
 function handleRouteClick(element) { const params = element.dataset.id ? { id: element.dataset.id } : {}; go(element.dataset.route, params); }
 function renderAndFocus(selector) { render(); const field = document.querySelector(selector); field?.focus(); if (field?.setSelectionRange) field.setSelectionRange(field.value.length, field.value.length); }
+
 function bindCommonActions() {
   document.querySelectorAll('[data-route]').forEach((el) => el.addEventListener('click', () => handleRouteClick(el)));
   document.querySelectorAll('[data-sort]').forEach((el) => el.addEventListener('click', () => { state.filters.sort = el.dataset.sort; saveState(); render(); }));
@@ -282,11 +388,26 @@ function bindCommonActions() {
   document.querySelector('[data-login]')?.addEventListener('submit', (event) => { event.preventDefault(); go('biblioteca'); });
   document.querySelector('[data-record-form]')?.addEventListener('submit', (event) => { event.preventDefault(); updateRecordFromForm(event.currentTarget); });
   document.querySelector('[data-save-form]')?.addEventListener('click', () => document.querySelector('[data-record-form]')?.requestSubmit());
-  document.querySelectorAll('[data-comment]').forEach((el) => el.addEventListener('click', () => { const record = findRecord(el.dataset.comment); if (!record) return; record.comments = [...(record.comments || []), `Comentario ${record.comments.length + 1}: pendiente de revisión.`]; saveState(); render(); showToast('Comentario agregado'); }));
+  document.querySelectorAll('[data-comment]').forEach((el) => el.addEventListener('click', () => openCommentsDrawer(el.dataset.comment)));
+  document.querySelector('[data-drawer-open]')?.addEventListener('click', () => document.querySelector('[data-drawer-backdrop]')?.classList.remove('hidden'));
+  document.querySelector('[data-drawer-close]')?.addEventListener('click', () => document.querySelector('[data-drawer-backdrop]')?.classList.add('hidden'));
+  document.querySelector('[data-drawer-backdrop]')?.addEventListener('click', (event) => { if (event.target.matches('[data-drawer-backdrop]')) event.currentTarget.classList.add('hidden'); });
+  document.querySelector('[data-notifications]')?.addEventListener('click', (event) => { event.stopPropagation(); const popover = document.querySelector('[data-notification-popover]'); popover?.classList.toggle('hidden'); if (!popover?.classList.contains('hidden')) window.setTimeout(() => document.addEventListener('click', (outsideEvent) => { if (!outsideEvent.target.closest('[data-notification-popover]')) popover.classList.add('hidden'); }, { once: true }), 0); });
+  document.querySelectorAll('[data-session-toggle]').forEach((el) => el.addEventListener('click', () => document.querySelector(`[data-session-panel="${el.dataset.sessionToggle}"]`)?.classList.toggle('hidden')));
+  document.querySelector('[data-add-task]')?.addEventListener('click', () => {
+    const task = { id: `task-custom-${Date.now().toString(36)}`, title: 'Nueva tarea pendiente', status: 'todo', due: 'Sin fecha', assignee: 'JN', recordId: fallbackRecord().id, sessionId: fallbackSession().id };
+    state.tasks.unshift(task);
+    saveState();
+    go('tareas', { id: task.id });
+  });
+  document.querySelectorAll('[data-task-column]').forEach((column) => {
+    column.addEventListener('dragover', () => column.classList.add('drag-over'));
+    column.addEventListener('dragleave', () => column.classList.remove('drag-over'));
+  });
 }
 function showToast(message) { document.querySelector('.toast')?.remove(); const toast = document.createElement('div'); toast.className = 'toast'; toast.textContent = message; document.body.appendChild(toast); window.setTimeout(() => toast.remove(), 1800); }
 
-const routes = { login: renderLogin, biblioteca: renderBiblioteca, leer: renderLeer, registrar: renderRegistrar, editar: renderEditar, sesiones: renderSesiones, 'detalle-sesion': renderDetalleSesion, tareas: renderTareas };
-function render() { const route = parseRoute(); (routes[route.name] || routes.login)(route); }
+const routes = { login: renderLogin, biblioteca: renderBiblioteca, leer: renderLeer, registrar: renderRegistrar, editar: renderEditar, sesiones: renderSesiones, 'detalle-sesion': renderDetalleSesion, tareas: renderTareas, stats: renderStats };
+function render() { document.querySelector('.comments-backdrop')?.remove(); const route = parseRoute(); (routes[route.name] || routes.login)(route); }
 window.addEventListener('hashchange', render);
 render();
