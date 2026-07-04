@@ -1,16 +1,825 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Repositorio Digital - Beta</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div id="app"></div>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repositorio Digital - Ministerio de Relaciones Exteriores</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ── NAVIGATION DRAWER (BARRA LATERAL) ── -->
+    <div class="drawer-overlay" id="menu-drawer-overlay" onclick="closeDrawer()">
+        <div class="navigation-drawer" onclick="event.stopPropagation()">
+            <div class="drawer-header">
+                <button class="menu-btn" onclick="closeDrawer()" style="margin-right: 15px;">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <div style="display:flex; flex-direction:column;">
+                    <span style="font-weight: 700; font-size: 1.1rem; letter-spacing: 0.5px;">Ministerio de</span>
+                    <span style="font-size: 1.1rem; font-weight: 500; opacity:0.9;">Relaciones Exteriores</span>
+                </div>
+            </div>
+            
+            <div class="drawer-menu-list">
+                <div class="drawer-item active" id="drawer-item-dashboard" onclick="drawerNavigate('dashboard-view')">
+                    <!-- Library Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+                    Biblioteca
+                </div>
+                <div class="drawer-item" id="drawer-item-add" onclick="drawerNavigate('new-form')">
+                    <!-- Add Document Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    Añadir resolución
+                </div>
+                <div class="drawer-item" id="drawer-item-sesiones" onclick="drawerNavigate('sesiones-view')">
+                    <!-- Sessions Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
+                    Sesiones
+                </div>
+                <div class="drawer-item" id="drawer-item-stats" onclick="drawerNavigate('stats-view')">
+                    <!-- Stats Chart Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+                    Estadísticas
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── COMMENTS DRAWER (VENTANA COMENTARIOS) ── -->
+    <div class="comments-overlay" id="comments-drawer-overlay" onclick="closeComments()">
+        <div class="comments-panel" onclick="event.stopPropagation()">
+            <h3 class="comments-title">Comentarios</h3>
+            
+            <div class="comments-list" id="comments-panel-list">
+                <!-- Comments populated dynamically -->
+            </div>
+            
+            <div class="comment-input-section">
+                <textarea id="comment-message-input" class="comment-textarea" placeholder="Escribe tu observación o comentario..."></textarea>
+                <button class="comment-send-btn" onclick="addNewComment()">Comentar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── VIEW 1: LOGIN ── -->
+    <section id="login-view" class="view-section active">
+        <div class="login-container">
+            <div class="login-top-bar">
+                Ministerio de Relaciones Exteriores
+            </div>
+            <div class="login-content">
+                <div class="watermark-bg"></div>
+                <div class="login-card">
+                    <!-- Coat of Arms Seal SVG -->
+                    <svg class="minrel-seal-svg" viewBox="0 0 170 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="15" y="10" width="70" height="135" fill="#0C4F9B" />
+                        <rect x="85" y="10" width="70" height="135" fill="#E62725" />
+                        <rect x="15" y="10" width="140" height="135" stroke="#FFFFFF" stroke-width="2"/>
+                        <path d="M85 45 C75 45 67 52 67 60 C67 80 85 95 85 95 C85 95 103 80 103 60 C103 52 95 45 85 45 Z" fill="#F4B400" stroke="#FFFFFF" stroke-width="1.5"/>
+                        <path d="M85 55 C82 55 80 57 80 60 C80 65 85 70 85 70 C85 70 90 65 90 60 C90 57 88 55 85 55 Z" fill="#FFFFFF"/>
+                        <text x="85" y="115" fill="#FFFFFF" font-size="7" font-weight="700" text-anchor="middle">Gobierno de Chile</text>
+                        <text x="85" y="32" fill="#FFFFFF" font-size="8" font-weight="600" text-anchor="middle">Ministerio de</text>
+                        <text x="85" y="42" fill="#FFFFFF" font-size="8" font-weight="600" text-anchor="middle">RREE</text>
+                    </svg>
+                    
+                    <h2 class="login-title">Repositorio Digital</h2>
+                    
+                    <div class="login-form">
+                        <input type="text" id="username" class="login-input" placeholder="Usuario" autocomplete="off" required value="jose.nesvara">
+                        <input type="password" id="password" class="login-input" placeholder="Contraseña" required value="••••••••">
+                        <button class="login-btn" onclick="handleLogin()">Ingresar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── VIEW 2: BIBLIOTECA V2 (DASHBOARD) ── -->
+    <section id="dashboard-view" class="view-section">
+        <header class="main-header">
+            <div class="header-left">
+                <button class="menu-btn" onclick="openDrawer('dashboard-view')">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <span class="logo-text">Ministerio de<br>Relaciones Exteriores</span>
+            </div>
+            
+            <div class="header-right">
+                <button class="icon-btn" onclick="toggleNotifications()" title="Notificaciones">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                </button>
+                
+                <!-- Task Board Icon (Clipboard Check) redirecting directly to Tareas -->
+                <button class="icon-btn" onclick="navigateTo('tareas-view')" title="Tablero de Tareas">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+                        <rect x="9" y="3" width="6" height="4" rx="1" ry="1"></rect>
+                        <path d="M9 14l2 2 4-4"></path>
+                    </svg>
+                </button>
+                
+                <div class="user-profile">
+                    <img class="avatar-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100%25' height='100%25' fill='%2364748B'/%3E%3Ccircle cx='50' cy='35' r='20' fill='%23E2E8F0'/%3E%3Cpath d='M20,80 C20,60 80,60 80,80' fill='%23E2E8F0'/%3E%3C/svg%3E" alt="Avatar">
+                    <div class="user-info">
+                        <span class="user-name" id="profile-name">José Nesvara Vidal</span>
+                        <a href="#" class="logout-link" onclick="handleLogout()">
+                            Cerrar sesión
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notifications Popover (Figma component 332:1491) -->
+            <div class="notification-popover" id="header-notifications">
+                <div class="popover-header">Notificaciones</div>
+                <div class="popover-list">
+                    <div class="popover-item">
+                        <div class="popover-avatar">A</div>
+                        <div class="popover-content">
+                            <span class="popover-text">Llenar año 2024 en la resolución x</span>
+                            <span class="popover-time">Hace 2 horas</span>
+                        </div>
+                    </div>
+                    <div class="popover-item">
+                        <div class="popover-avatar">C</div>
+                        <div class="popover-content">
+                            <span class="popover-text">Rellenar datos cabecera res x</span>
+                            <span class="popover-time">Hace 3 horas</span>
+                        </div>
+                    </div>
+                    <div class="popover-item">
+                        <div class="popover-avatar">H</div>
+                        <div class="popover-content">
+                            <span class="popover-text">Actualizar fichas sesión 60</span>
+                            <span class="popover-time">Hace 6 horas</span>
+                        </div>
+                    </div>
+                    <div class="popover-item">
+                        <div class="popover-avatar">J</div>
+                        <div class="popover-content">
+                            <span class="popover-text">Llenar año 2023 en la resolución x</span>
+                            <span class="popover-time">Hace 18 horas</span>
+                        </div>
+                    </div>
+                    <div class="popover-item">
+                        <div class="popover-avatar">R</div>
+                        <div class="popover-content">
+                            <span class="popover-text">Actualizar fichas sesión 59</span>
+                            <span class="popover-time">Hace 21 horas</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="flex-row">
+            <div class="watermark-bg"></div>
+            
+            <aside class="sidebar">
+                <h2 class="sidebar-title">Categorías</h2>
+                <div class="categories-container">
+                    <button class="tag-pill" onclick="toggleTagFilter('Cambio Climático', this)">Cambio Climático <span>+</span></button>
+                    <button class="tag-pill" onclick="toggleTagFilter('NNA', this)">NNA <span>+</span></button>
+                    <button class="tag-pill" onclick="toggleTagFilter('LGBTQ+', this)">LGBTQ+ <span>+</span></button>
+                    <button class="tag-pill" onclick="toggleTagFilter('Pueblos Indígenas', this)">Pueblos Indígenas <span>+</span></button>
+                    <button class="tag-pill" onclick="toggleTagFilter('PCD', this)">PCD <span>+</span></button>
+                    <button class="tag-pill" onclick="toggleTagFilter('Tortura', this)">Tortura <span>+</span></button>
+                    <button class="tag-pill" onclick="toggleTagFilter('Privacidad', this)">Privacidad <span>+</span></button>
+                    <button class="tag-pill" onclick="toggleTagFilter('Pobreza', this)">Pobreza <span>+</span></button>
+                </div>
+                
+                <h3 class="section-subtitle">Posición de Chile</h3>
+                <select class="select-input" id="posture-filter" onchange="filterData()">
+                    <option value="">Seleccionar</option>
+                    <option value="Core Group">Core Group</option>
+                    <option value="Copatrocinio">Copatrocinio</option>
+                    <option value="Apoyo simple">Apoyo simple</option>
+                    <option value="Abstención">Abstención</option>
+                    <option value="En contra">En contra</option>
+                </select>
+            </aside>
+
+            <main class="main-content">
+                <div class="search-container">
+                    <input type="text" id="main-search" class="search-input" placeholder="Escribe aquí" oninput="filterData()">
+                    <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </div>
+                
+                <div class="results-bar">
+                    <div class="results-count" id="results-count-text">2.000.304 de resultados</div>
+                    <div class="sort-container">
+                        <button class="sort-btn active" id="sort-name" onclick="setSort('name')">Nombre <span>↑</span></button>
+                        <button class="sort-btn" id="sort-sens" onclick="setSort('sensitivity')">Sensibilidad <span>↑</span></button>
+                        <button class="sort-btn" id="sort-year" onclick="setSort('year')">Año <span>↑</span></button>
+                        <button class="sort-btn" id="sort-item" onclick="setSort('item')">Ítem <span>↑</span></button>
+                    </div>
+                </div>
+                
+                <div class="cards-list" id="resolutions-list"></div>
+            </main>
+        </div>
+
+        <button class="add-resolution-btn" onclick="openNewForm()" title="Registrar nueva resolución">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        </button>
+    </section>
+
+    <!-- ── VIEW 3: READ-ONLY DETAILS VIEW (LEER V2) ── -->
+    <section id="details-view" class="view-section">
+        <header class="main-header">
+            <div class="header-left">
+                <button class="menu-btn" onclick="openDrawer('details-view')">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <span class="logo-text">Ministerio de<br>Relaciones Exteriores</span>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn" onclick="toggleNotifications()" title="Notificaciones">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                </button>
+                <button class="icon-btn" onclick="navigateTo('tareas-view')" title="Tablero de Tareas">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+                        <rect x="9" y="3" width="6" height="4" rx="1" ry="1"></rect>
+                        <path d="M9 14l2 2 4-4"></path>
+                    </svg>
+                </button>
+                <div class="user-profile">
+                    <img class="avatar-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100%25' height='100%25' fill='%2364748B'/%3E%3Ccircle cx='50' cy='35' r='20' fill='%23E2E8F0'/%3E%3Cpath d='M20,80 C20,60 80,60 80,80' fill='%23E2E8F0'/%3E%3C/svg%3E" alt="Avatar">
+                    <div class="user-info">
+                        <span class="user-name">José Nesvara Vidal</span>
+                        <a href="#" class="logout-link" onclick="handleLogout()">
+                            Cerrar sesión
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div style="height: calc(100% - 90px); overflow-y: auto; background-color: white; position: relative;">
+            <div class="watermark-bg"></div>
+            
+            <div class="back-nav-container" style="padding: 25px 40px 0 40px;">
+                <button class="back-btn" onclick="navigateTo('dashboard-view')">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                    Volver a la Biblioteca
+                </button>
+            </div>
+
+            <!-- Details top header -->
+            <div class="details-header-bar">
+                <div class="details-title-container">
+                    <h1 class="details-title" id="det-title">Fomento de la Cooperación Técnica y el Desarrollo de Capacidades en la Esfera de los Derechos Humanos</h1>
+                </div>
+                <div class="details-top-boxes">
+                    <div class="details-header-box" id="det-item">ÍTEM L</div>
+                    <div class="details-header-box" id="det-posi">Core Group</div>
+                </div>
+            </div>
+
+            <!-- Details body content -->
+            <div class="details-grid">
+                <div class="details-row">
+                    <div class="details-label">Composicion Core Group:</div>
+                    <div class="details-value" id="det-core-group">Grupo Lorem</div>
+                </div>
+                <div class="details-row">
+                    <div class="details-label">Periodicidad:</div>
+                    <div class="details-value" id="det-periodicity">Anual</div>
+                </div>
+                <div class="details-row">
+                    <div class="details-label" style="min-width: 250px;">Resumen Ejecutivo:</div>
+                    <div class="details-value" id="det-summary">Lorem ipsum dolor sit amet...</div>
+                </div>
+
+                <!-- Mid division banner -->
+                <div class="year-section-banner">
+                    <span>Año</span>
+                    <select class="year-select" id="details-year-select" onchange="handleDetailYearChange()">
+                        <!-- options populated dynamically -->
+                    </select>
+                </div>
+
+                <div class="details-row">
+                    <div class="details-label">Sesión:</div>
+                    <div class="details-value" id="det-session">Lorem</div>
+                </div>
+                <div class="details-row">
+                    <div class="details-label">Nomenclatura:</div>
+                    <div class="details-value" id="det-nomenclature">A/HRC/LOREM/LOREM</div>
+                </div>
+                <div class="details-row">
+                    <div class="details-label">Nomenclatura borrador:</div>
+                    <div class="details-value" id="det-nomenclature-draft">A/HRC/LOREM/LOREM</div>
+                </div>
+                <div class="details-row">
+                    <div class="details-label">Copatrocinio:</div>
+                    <div class="details-value" id="det-copatronage">Lorem</div>
+                </div>
+                <div class="details-row">
+                    <div class="details-label">Tipo de adopción:</div>
+                    <div class="details-value" id="det-adoption">Lorem</div>
+                </div>
+
+                <!-- Observations list from Figma -->
+                <div class="details-row">
+                    <div class="details-label">MISGIN:</div>
+                    <div class="details-value" id="det-misgin" style="white-space: pre-wrap; font-style: italic; color: var(--text-muted);">Sin observaciones</div>
+                </div>
+                <div class="details-row">
+                    <div class="details-label">DIDEHU:</div>
+                    <div class="details-value" id="det-didehu" style="white-space: pre-wrap; font-style: italic; color: var(--text-muted);">Sin observaciones</div>
+                </div>
+                <div class="details-row">
+                    <div class="details-label">OBSERVACIONES (1):</div>
+                    <div class="details-value" id="det-observaciones1" style="white-space: pre-wrap; font-style: italic; color: var(--text-muted);">Sin observaciones</div>
+                </div>
+                <div class="details-row">
+                    <div class="details-label">OBSERVACIONES (2):</div>
+                    <div class="details-value" id="det-observaciones2" style="white-space: pre-wrap; font-style: italic; color: var(--text-muted);">Sin observaciones</div>
+                </div>
+                <div class="details-row">
+                    <div class="details-label">OBSERVACIONES ADICIONALES:</div>
+                    <div class="details-value" id="det-observaciones-adicionales" style="white-space: pre-wrap; font-style: italic; color: var(--text-muted);">Sin observaciones</div>
+                </div>
+            </div>
+
+            <!-- Floating Action Buttons -->
+            <div class="floating-action-container">
+                <button class="floating-circle-btn btn-comment" onclick="openComments(currentDetailsId)" title="Ver comentarios">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                </button>
+                <button class="floating-circle-btn btn-edit" onclick="triggerEditFromDetails()" title="Editar resolución">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── VIEW 4: REGISTRAR V2 (FORM) ── -->
+    <section id="register-view" class="view-section">
+        <header class="main-header">
+            <div class="header-left">
+                <button class="menu-btn" onclick="openDrawer('register-view')">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <span class="logo-text">Ministerio de<br>Relaciones Exteriores</span>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn" onclick="toggleNotifications()" title="Notificaciones">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                </button>
+                <button class="icon-btn" onclick="navigateTo('tareas-view')" title="Tablero de Tareas">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+                        <rect x="9" y="3" width="6" height="4" rx="1" ry="1"></rect>
+                        <path d="M9 14l2 2 4-4"></path>
+                    </svg>
+                </button>
+                <div class="user-profile">
+                    <img class="avatar-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100%25' height='100%25' fill='%2364748B'/%3E%3Ccircle cx='50' cy='35' r='20' fill='%23E2E8F0'/%3E%3Cpath d='M20,80 C20,60 80,60 80,80' fill='%23E2E8F0'/%3E%3C/svg%3E" alt="Avatar">
+                    <div class="user-info">
+                        <span class="user-name">José Nesvara Vidal</span>
+                        <a href="#" class="logout-link" onclick="handleLogout()">
+                            Cerrar sesión
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div style="height: calc(100% - 90px); overflow-y: auto; background-color: white; position: relative;">
+            <div class="watermark-bg"></div>
+            
+            <div class="back-nav-container" style="padding: 25px 40px 0 40px;">
+                <button class="back-btn" onclick="cancelForm()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                    Cancelar y Volver
+                </button>
+            </div>
+
+            <!-- Form header row -->
+            <div class="form-header-bar">
+                <input type="text" id="form-title" class="form-title-input" placeholder="Escribe el nombre de la resolución aquí...">
+                <div class="form-top-dropdowns">
+                    <select class="form-select" id="form-item">
+                        <option value="">Seleccionar ÍTEM</option>
+                        <option value="Ítem 1">Ítem 1</option>
+                        <option value="Ítem 2">Ítem 2</option>
+                        <option value="Ítem 3">Ítem 3</option>
+                        <option value="Ítem L">Ítem L</option>
+                    </select>
+                    <select class="form-select" id="form-posi">
+                        <option value="">Seleccionar grupo</option>
+                        <option value="Core Group">Core Group</option>
+                        <option value="Copatrocinio">Copatrocinio</option>
+                        <option value="Apoyo simple">Apoyo simple</option>
+                        <option value="Abstención">Abstención</option>
+                        <option value="En contra">En contra</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Form fields -->
+            <div class="form-grid">
+                <div class="form-field-row" style="align-items: flex-start;">
+                    <div class="field-label" style="padding-top: 8px;">Composicion Core Group:</div>
+                    <div class="field-input-container">
+                        <!-- Countries dropdown and dynamic tag selection -->
+                        <select class="form-select" id="form-paises-select" onchange="handleAddCountryTag()">
+                            <option value="">Seleccionar país</option>
+                            <option value="Afganistán">Afganistán</option>
+                            <option value="Alemania">Alemania</option>
+                            <option value="Albania">Albania</option>
+                            <option value="Andorra">Andorra</option>
+                            <option value="Angola">Angola</option>
+                            <option value="Antigua y Barbuda">Antigua y Barbuda</option>
+                            <option value="Argentina">Argentina</option>
+                            <option value="Armenia">Armenia</option>
+                            <option value="Australia">Australia</option>
+                            <option value="Austria">Austria</option>
+                            <option value="Azerbaiyán">Azerbaiyán</option>
+                            <option value="Bahamas">Bahamas</option>
+                            <option value="Bangladés">Bangladés</option>
+                            <option value="Barbados">Barbados</option>
+                            <option value="Baréin">Baréin</option>
+                        </select>
+                        <div class="countries-tag-container" id="form-countries-tags">
+                            <!-- Populated dynamically as tag pills (acumulan hacia los lados) -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-field-row">
+                    <div class="field-label">Periodicidad:</div>
+                    <div class="field-input-container">
+                        <select class="form-select" id="form-periodicity">
+                            <option value="">Seleccionar</option>
+                            <option value="Anual">Anual</option>
+                            <option value="Bianual">Bianual</option>
+                            <option value="Trienal">Trienal</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-field-row" style="align-items: flex-start;">
+                    <div class="field-label" style="padding-top: 10px;">Resumen Ejecutivo:</div>
+                    <div class="field-input-container">
+                        <textarea id="form-summary" class="form-textarea" placeholder="Escribe aquí el resumen..."></textarea>
+                    </div>
+                </div>
+
+                <div class="year-section-banner">
+                    <span>Año</span>
+                    <select class="year-select" id="form-year">
+                        <option value="2025">2025</option>
+                        <option value="2026">2026</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                        <option value="2022">2022</option>
+                    </select>
+                </div>
+
+                <div class="form-field-row">
+                    <div class="field-label">Sesión:</div>
+                    <div class="field-input-container">
+                        <select class="form-select" id="form-session">
+                            <option value="">Seleccionar</option>
+                            <option value="61º período de sesiones del Consejo de Derechos Humanos">61º período de sesiones</option>
+                            <option value="EXT 38th special session of the Human Rights Council">EXT 38th special session</option>
+                            <option value="60º período de sesiones del Consejo de Derechos Humanos">60º período de sesiones</option>
+                            <option value="59ª sesión del Consejo de Derechos Humanos">59ª sesión</option>
+                            <option value="58ª sesión del Consejo de Derechos Humanos">58ª sesión</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-field-row">
+                    <div class="field-label">Nomenclatura:</div>
+                    <div class="field-input-container">
+                        <input type="text" id="form-nomenclature" class="form-text-input" placeholder="Añadir nomenclatura">
+                    </div>
+                </div>
+
+                <div class="form-field-row">
+                    <div class="field-label">Nomenclatura borrador:</div>
+                    <div class="field-input-container">
+                        <input type="text" id="form-nomenclature-draft" class="form-text-input" placeholder="Añadir borrador">
+                    </div>
+                </div>
+
+                <div class="form-field-row">
+                    <div class="field-label">Copatrocinio:</div>
+                    <div class="field-input-container">
+                        <input type="text" id="form-copatronage" class="form-text-input" placeholder="Añadir copatrocinio">
+                    </div>
+                </div>
+
+                <div class="form-field-row">
+                    <div class="field-label">Tipo de adopción:</div>
+                    <div class="field-input-container">
+                        <select class="form-select" id="form-adoption">
+                            <option value="">Seleccionar</option>
+                            <option value="Consenso">Consenso</option>
+                            <option value="Votación">Votación</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Observations textareas -->
+                <div class="form-field-row" style="align-items: flex-start;">
+                    <div class="field-label" style="padding-top: 10px;">MISGIN:</div>
+                    <div class="field-input-container">
+                        <textarea id="form-misgin" class="form-textarea" placeholder="Escribe observaciones de MISGIN..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-field-row" style="align-items: flex-start;">
+                    <div class="field-label" style="padding-top: 10px;">DIDEHU:</div>
+                    <div class="field-input-container">
+                        <textarea id="form-didehu" class="form-textarea" placeholder="Escribe observaciones de DIDEHU..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-field-row" style="align-items: flex-start;">
+                    <div class="field-label" style="padding-top: 10px;">OBSERVACIONES (1):</div>
+                    <div class="field-input-container">
+                        <textarea id="form-observaciones1" class="form-textarea" placeholder="Escribe observaciones generales..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-field-row" style="align-items: flex-start;">
+                    <div class="field-label" style="padding-top: 10px;">OBSERVACIONES (2):</div>
+                    <div class="field-input-container">
+                        <textarea id="form-observaciones2" class="form-textarea" placeholder="Escribe observaciones adicionales..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-field-row" style="align-items: flex-start;">
+                    <div class="field-label" style="padding-top: 10px;">OBSERVACIONES ADICIONALES:</div>
+                    <div class="field-input-container">
+                        <textarea id="form-observaciones-adicionales" class="form-textarea" placeholder="Escribe más observaciones..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Save Action Button -->
+            <button class="floating-save-btn" onclick="saveResolutionForm()" title="Guardar cambios">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- ── VIEW 5: SESIONES ── -->
+    <section id="sesiones-view" class="view-section">
+        <header class="main-header">
+            <div class="header-left">
+                <button class="menu-btn" onclick="openDrawer('sesiones-view')">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <span class="logo-text">Ministerio de<br>Relaciones Exteriores</span>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn" onclick="toggleNotifications()" title="Notificaciones">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                </button>
+                <button class="icon-btn" onclick="navigateTo('tareas-view')" title="Tablero de Tareas">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+                        <rect x="9" y="3" width="6" height="4" rx="1" ry="1"></rect>
+                        <path d="M9 14l2 2 4-4"></path>
+                    </svg>
+                </button>
+                <div class="user-profile">
+                    <img class="avatar-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100%25' height='100%25' fill='%2364748B'/%3E%3Ccircle cx='50' cy='35' r='20' fill='%23E2E8F0'/%3E%3Cpath d='M20,80 C20,60 80,60 80,80' fill='%23E2E8F0'/%3E%3C/svg%3E" alt="Avatar">
+                    <div class="user-info">
+                        <span class="user-name">José Nesvara Vidal</span>
+                        <a href="#" class="logout-link" onclick="handleLogout()">
+                            Cerrar sesión
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div style="height: calc(100% - 90px); overflow-y: auto; position: relative;">
+            <div class="watermark-bg"></div>
+            
+            <div class="sesiones-main">
+                <!-- Search bar -->
+                <div class="search-container">
+                    <input type="text" id="session-search" class="search-input" placeholder="Escribe aquí" oninput="filterSessions()">
+                    <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </div>
+
+                <!-- Dropdown -->
+                <select class="select-input sesiones-dropdown" id="session-type-filter" onchange="filterSessions()">
+                    <option value="">Tipo de sesión</option>
+                    <option value="Ordinaria">Sesiones Ordinarias</option>
+                    <option value="Especial">Sesiones Especiales</option>
+                </select>
+
+                <!-- Cards List (Displays accordion downwards when clicked) -->
+                <div class="cards-list" id="sesiones-cards-list">
+                    <!-- Session cards populated dynamically -->
+                </div>
+            </div>
+
+            <!-- Floating blue action button to go to tasks -->
+            <button class="floating-edit-btn" onclick="navigateTo('tareas-view')" title="Ver Tablero de Tareas">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path><rect x="9" y="3" width="6" height="4" rx="1" ry="1"></rect><path d="M9 14l2 2 4-4"></path></svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- ── VIEW 7: TAREAS (KANBAN BOARD) ── -->
+    <section id="tareas-view" class="view-section">
+        <header class="main-header">
+            <div class="header-left">
+                <button class="menu-btn" onclick="openDrawer('tareas-view')">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <span class="logo-text">Ministerio de<br>Relaciones Exteriores</span>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn" onclick="toggleNotifications()" title="Notificaciones">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                </button>
+                <button class="icon-btn" onclick="navigateTo('tareas-view')" title="Tablero de Tareas">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+                        <rect x="9" y="3" width="6" height="4" rx="1" ry="1"></rect>
+                        <path d="M9 14l2 2 4-4"></path>
+                    </svg>
+                </button>
+                <div class="user-profile">
+                    <img class="avatar-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100%25' height='100%25' fill='%2364748B'/%3E%3Ccircle cx='50' cy='35' r='20' fill='%23E2E8F0'/%3E%3Cpath d='M20,80 C20,60 80,60 80,80' fill='%23E2E8F0'/%3E%3C/svg%3E" alt="Avatar">
+                    <div class="user-info">
+                        <span class="user-name">José Nesvara Vidal</span>
+                        <a href="#" class="logout-link" onclick="handleLogout()">
+                            Cerrar sesión
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div style="height: calc(100% - 90px); overflow-y: hidden; position: relative;">
+            <div class="watermark-bg"></div>
+            
+            <div class="kanban-main">
+                <!-- Column 1: Sin empezar -->
+                <div class="kanban-column" id="col-sin-empezar" ondragover="handleDragOver(event, 'col-sin-empezar')" ondragleave="handleDragLeave('col-sin-empezar')" ondrop="handleDrop(event, 'sin-empezar')">
+                    <div class="column-header">
+                        <span class="column-title">Sin empezar</span>
+                        <span class="column-dots">•••</span>
+                    </div>
+                    <div class="column-cards-container" id="tasks-sin-empezar"></div>
+                    <button class="add-task-btn" onclick="addNewTaskPrompt('sin-empezar')">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        Añade una tarea
+                    </button>
+                </div>
+
+                <!-- Column 2: Urgente -->
+                <div class="kanban-column" id="col-urgente" ondragover="handleDragOver(event, 'col-urgente')" ondragleave="handleDragLeave('col-urgente')" ondrop="handleDrop(event, 'urgente')">
+                    <div class="column-header">
+                        <span class="column-title">Urgente</span>
+                        <span class="column-dots">•••</span>
+                    </div>
+                    <div class="column-cards-container" id="tasks-urgente"></div>
+                    <button class="add-task-btn" onclick="addNewTaskPrompt('urgente')">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        Añade una tarea
+                    </button>
+                </div>
+
+                <!-- Column 3: En progreso -->
+                <div class="kanban-column" id="col-en-progreso" ondragover="handleDragOver(event, 'col-en-progreso')" ondragleave="handleDragLeave('col-en-progreso')" ondrop="handleDrop(event, 'en-progreso')">
+                    <div class="column-header">
+                        <span class="column-title">En progreso</span>
+                        <span class="column-dots">•••</span>
+                    </div>
+                    <div class="column-cards-container" id="tasks-en-progreso"></div>
+                    <button class="add-task-btn" onclick="addNewTaskPrompt('en-progreso')">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        Añade una tarea
+                    </button>
+                </div>
+
+                <!-- Column 4: Completado -->
+                <div class="kanban-column" id="col-completado" ondragover="handleDragOver(event, 'col-completado')" ondragleave="handleDragLeave('col-completado')" ondrop="handleDrop(event, 'completado')">
+                    <div class="column-header">
+                        <span class="column-title">Completado</span>
+                        <span class="column-dots">•••</span>
+                    </div>
+                    <div class="column-cards-container" id="tasks-completado"></div>
+                    <button class="add-task-btn" onclick="addNewTaskPrompt('completado')">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        Añade una tarea
+                    </button>
+                </div>
+            </div>
+
+            <!-- Floating action button to return to dashboard -->
+            <button class="floating-edit-btn" onclick="navigateTo('dashboard-view')" title="Volver a la Biblioteca">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- ── VIEW 8: STATS VIEW ── -->
+    <section id="stats-view" class="view-section">
+        <header class="main-header">
+            <div class="header-left">
+                <button class="menu-btn" onclick="openDrawer('stats-view')">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <span class="logo-text">Ministerio de<br>Relaciones Exteriores</span>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn" onclick="toggleNotifications()" title="Notificaciones">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                </button>
+                <button class="icon-btn" onclick="navigateTo('tareas-view')" title="Tablero de Tareas">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+                        <rect x="9" y="3" width="6" height="4" rx="1" ry="1"></rect>
+                        <path d="M9 14l2 2 4-4"></path>
+                    </svg>
+                </button>
+                <div class="user-profile">
+                    <img class="avatar-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100%25' height='100%25' fill='%2364748B'/%3E%3Ccircle cx='50' cy='35' r='20' fill='%23E2E8F0'/%3E%3Cpath d='M20,80 C20,60 80,60 80,80' fill='%23E2E8F0'/%3E%3C/svg%3E" alt="Avatar">
+                    <div class="user-info">
+                        <span class="user-name">José Nesvara Vidal</span>
+                        <a href="#" class="logout-link" onclick="handleLogout()">
+                            Cerrar sesión
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div style="height: calc(100% - 90px); overflow-y: auto; background-color: white; position: relative;">
+            <div class="watermark-bg"></div>
+            
+            <div class="stats-content">
+                <div class="back-nav-container">
+                    <button class="back-btn" onclick="navigateTo('dashboard-view')">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                        Volver a la Biblioteca
+                    </button>
+                </div>
+                
+                <h1 class="stats-title">Resumen de estadistica</h1>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="stats-total-resolutions">5</div>
+                        <div class="stat-label">Total de Resoluciones Registradas</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="stats-high-sens">2</div>
+                        <div class="stat-label">Resoluciones de Alta Sensibilidad</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="stats-support-posture">3</div>
+                        <div class="stat-label">Votos de Apoyo de Chile</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="stats-abstain-posture">2</div>
+                        <div class="stat-label">Votos de Abstención / Rechazo</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── JAVASCRIPT LOGIC ── -->
     <script src="app.js"></script>
-  </body>
+</body>
 </html>
