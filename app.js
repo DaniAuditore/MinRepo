@@ -8,17 +8,17 @@ const POSITION_OPTIONS = ['all', 'Copatrocina', 'Observa', 'Negocia'];
 const SORT_OPTIONS = ['name', 'sensitivity', 'year', 'session', 'item'];
 
 const FIGMA_ASSETS = {
-  loginLogo: 'http://localhost:3845/assets/08352bc11a1717994c2d6e7d13af2a32f3995ef7.png',
-  menu: 'http://localhost:3845/assets/1fb0063cb0938502a7391cad46a23778b9c4f2f7.png',
-  wordmark: 'http://localhost:3845/assets/7f31b5e670345f166ed3d82af760869f230095dd.svg',
-  notification: 'http://localhost:3845/assets/ed2ca8b23cb48f75c1c7ef2affc6ec3ef95b46be.svg',
-  document: 'http://localhost:3845/assets/25a613293b0f57d4220d6de14bc3b5c24cd9d495.svg',
-  logout: 'http://localhost:3845/assets/b0c7257ebd859d2272b21d0334dd5c35a45d1098.svg',
-  avatar: 'http://localhost:3845/assets/58b84a0109789c837aae1ba76df1e37e666302c8.png',
-  clock: 'http://localhost:3845/assets/7dfe124218b50a98908147e54f3d2f95bd58cdc6.svg',
-  star: 'http://localhost:3845/assets/4e3d863200b947a649db2bb366e44aa69acd12f7.svg',
-  plus: 'http://localhost:3845/assets/ae77a07ba9f45ecb25f9f5a600daac36386cca6c.svg',
-  sort: 'http://localhost:3845/assets/2e5b94fceb32fa409d086e538a41ca9acae3bffc.svg',
+  loginLogo: 'assets/figma-beta/ministry-logo-block.svg',
+  menu: 'assets/figma-beta/menu.svg',
+  wordmark: 'assets/figma-beta/wordmark.svg',
+  notification: 'assets/figma-beta/notification.svg',
+  document: 'assets/figma-beta/document.svg',
+  logout: 'assets/figma-beta/logout.svg',
+  avatar: 'assets/figma-beta/avatar.svg',
+  clock: 'assets/figma-beta/clock.svg',
+  star: 'assets/figma-beta/star.svg',
+  plus: 'assets/figma-beta/plus.svg',
+  sort: 'assets/figma-beta/sort.svg',
 };
 
 const sensitivityWeight = { Alta: 3, Media: 2, Baja: 1 };
@@ -185,13 +185,12 @@ function renderAppBar() {
 function renderNavDrawer() {
   const route = parseRoute().name;
   const items = [
-    ['biblioteca', 'Biblioteca'],
-    ['registrar', 'Registrar'],
-    ['sesiones', 'Sesiones'],
-    ['tareas', 'Tareas'],
-    ['stats', 'Estadísticas'],
+    ['biblioteca', 'Biblioteca', 'B'],
+    ['registrar', 'Añadir resolución', '+'],
+    ['sesiones', 'Sesiones', 'S'],
+    ['stats', 'Estadísticas', '%'],
   ];
-  return `<div class="drawer-backdrop hidden" data-drawer-backdrop><aside class="nav-drawer" aria-label="Menú lateral"><div class="drawer-head"><strong>Repositorio Digital</strong><button class="ghost-button drawer-close" type="button" data-drawer-close>Cerrar</button></div><nav>${items.map(([target, label]) => `<button class="drawer-link ${route === target ? 'active' : ''}" data-route="${target}">${label}</button>`).join('')}</nav></aside></div>`;
+  return `<div class="drawer-backdrop hidden" data-drawer-backdrop><aside class="nav-drawer" aria-label="Menú lateral"><nav>${items.map(([target, label, icon]) => `<button class="drawer-link ${route === target ? 'active' : ''}" data-route="${target}"><span class="drawer-icon" aria-hidden="true">${icon}</span><span>${label}</span></button>`).join('')}</nav></aside></div>`;
 }
 
 function renderLogin() {
@@ -235,7 +234,7 @@ function selectSessions() {
 
 function renderResultCard(record) {
   const sessionName = findSession(record.sessionIds[0])?.name || 'Sin sesión';
-  return `<article class="result-card ${record.favorite ? 'is-favorite' : ''}"><button class="result-open" data-route="leer" data-id="${record.id}" aria-label="Abrir ${escapeHtml(record.title)}"><span class="result-stripe" aria-hidden="true"></span><span class="result-body"><h3 class="result-title">${escapeHtml(record.title)}</h3><span class="date-row">${figmaImage('clock', 'clock-icon', 'Fecha de modificación', '◷')}<span>Fecha de ultima modificación: &nbsp;${escapeHtml(record.modifiedDate || '05/10/2025')}</span></span><span class="meta"><span>${escapeHtml(record.item)}</span><span>${escapeHtml(record.group)}</span><span>${record.year}</span><span>Sensibilidad ${escapeHtml(record.sensitivity)}</span><span>${escapeHtml(record.position)}</span><span>${escapeHtml(sessionName)}</span></span></span></button><button class="star ${record.favorite ? 'active' : ''}" data-favorite="${record.id}" aria-label="Favorito">${figmaImage('star', 'star-icon', 'Favorito', record.favorite ? '★' : '☆')}</button></article>`;
+  return `<article class="result-card ${record.favorite ? 'is-favorite' : ''}"><button class="result-open" data-route="leer" data-id="${record.id}" aria-label="Abrir ${escapeHtml(record.title)}"><span class="result-stripe ${statusClass[record.sensitivity] || ''}" aria-hidden="true"></span><span class="result-body"><h3 class="result-title">${escapeHtml(record.title)}</h3><span class="date-row">${figmaImage('clock', 'clock-icon', 'Fecha de modificación', '◷')}<span>Fecha de ultima modificación: &nbsp;${escapeHtml(record.modifiedDate || '05/10/2025')}</span></span><span class="meta"><span>${escapeHtml(record.item)}</span><span>${escapeHtml(record.group)}</span><span>${record.year}</span><span>Sensibilidad ${escapeHtml(record.sensitivity)}</span><span>${escapeHtml(record.position)}</span><span>${escapeHtml(sessionName)}</span></span></span></button><button class="star ${record.favorite ? 'active' : ''}" data-favorite="${record.id}" aria-label="Favorito">${figmaImage('star', 'star-icon', 'Favorito', record.favorite ? '★' : '☆')}</button></article>`;
 }
 function renderSortControls() {
   const labels = { name: 'Nombre', sensitivity: 'Sensibilidad', year: 'Año', session: 'Sesión', item: 'Ítem' };
@@ -266,11 +265,49 @@ function renderSelectField(label, value, name, options, editable) {
   return `<div class="detail-grid"><div class="detail-label">${label}</div><div class="detail-value">${control}</div></div>`;
 }
 
+function renderDetailRow(label, value, name, editable = false, type = 'input') {
+  const safeValue = escapeHtml(value || '');
+  const control = editable ? (type === 'textarea' ? `<textarea class="textarea" name="${name}">${safeValue}</textarea>` : `<input class="input" name="${name}" value="${safeValue}" />`) : escapeHtml(value || '—');
+  return `<div class="form-row"><div class="form-label">${label}</div><div class="form-value">${control}</div></div>`;
+}
+
+function renderDetailSelect(label, value, name, options, editable) {
+  const control = editable
+    ? `<select class="select" name="${name}">${options.map((option) => `<option value="${escapeHtml(option)}" ${value === option ? 'selected' : ''}>${escapeHtml(option)}</option>`).join('')}</select>`
+    : escapeHtml(value || '—');
+  return `<div class="form-row"><div class="form-label">${label}</div><div class="form-value">${control}</div></div>`;
+}
+
+function renderSectionTable(title, rows) {
+  return `<section class="section-table"><h2>${title}</h2>${rows.join('')}</section>`;
+}
+
+function renderSplitCell(value, name, editable = false, type = 'textarea') {
+  const safeValue = escapeHtml(value || '');
+  if (!editable) return safeValue || '—';
+  return type === 'textarea'
+    ? `<textarea class="textarea table-textarea" name="${name}">${safeValue}</textarea>`
+    : `<input class="input table-input" name="${name}" value="${safeValue}" />`;
+}
+
+function renderDualTable(leftTitle, rightTitle, leftContent, rightContent) {
+  return `<section class="split-table"><h2>${leftTitle}</h2><h2>${rightTitle}</h2><div class="split-cell">${leftContent}</div><div class="split-cell">${rightContent}</div></section>`;
+}
+
+function renderSingleBand(title, content) {
+  return `<section class="single-band"><h2>${title}</h2><div class="single-cell">${content}</div></section>`;
+}
+
 function detailPage(record, mode = 'read') {
   const editable = mode !== 'read';
   const relatedSession = findSession(record.sessionIds[0]) || fallbackSession();
   const comments = record.comments || [];
-  return `<main class="screen page">${renderAppBar()}<form class="center" data-record-form="${mode}" data-id="${record.id}"><article class="detail-card"><div class="detail-head"><div class="detail-title">${editable ? `<textarea class="textarea title-editor" name="title">${escapeHtml(record.title)}</textarea>` : escapeHtml(record.title)}</div><div class="detail-cell">${editable ? `<input class="input" name="item" value="${escapeHtml(record.item)}" />` : escapeHtml(record.item)}</div><div class="detail-cell">${editable ? `<input class="input" name="group" value="${escapeHtml(record.group)}" />` : escapeHtml(record.group)}</div></div>${renderField('Composición Core Group', record.composition, 'composition', editable)}${renderField('Países / etiquetas', record.categories.join(', '), 'categories', editable)}${renderField('Periodicidad', record.periodicity, 'periodicity', editable)}${renderField('Resumen Ejecutivo', record.summary, 'summary', editable, 'textarea')}${renderSelectField('Posición de Chile', record.position, 'position', ['Copatrocina', 'Observa', 'Negocia'], editable)}</article><div class="year-band">Año ${editable ? `<select class="select" name="year"><option ${record.year === '2025' ? 'selected' : ''}>2025</option><option ${record.year === '2024' ? 'selected' : ''}>2024</option><option ${record.year === '2023' ? 'selected' : ''}>2023</option></select>` : `<span>${record.year}</span>`}</div><article class="year-card">${renderField('Sesión', relatedSession?.name || 'Sin sesión', 'session', false)}${renderField('Nomenclatura', record.nomenclature, 'nomenclature', editable)}${renderField('Nomenclatura borrador', record.nomenclatureDraft, 'nomenclatureDraft', editable)}${renderSelectField('Copatrocinio', record.copatronage, 'copatronage', ['Sí', 'No', 'En evaluación'], editable)}${renderSelectField('Tipo de adopción', record.adoptionType, 'adoptionType', ['Consenso', 'Votación', 'Pendiente'], editable)}${renderField('MISGIN', record.misgin, 'misgin', editable, 'textarea')}${renderField('DIDEHU', record.didehu, 'didehu', editable, 'textarea')}${renderField('Observaciones', record.observations, 'observations', editable, 'textarea')}${renderField('Estado', record.status, 'status', editable)}${renderField('Comentarios', comments.length ? `${comments.length} comentario(s) registrados` : 'Sin comentarios registrados', 'comments', false)}</article><div class="form-actions">${editable ? '<button class="primary-button" type="submit">Guardar cambios</button>' : `<button class="ghost-button" type="button" data-route="editar" data-id="${record.id}">Editar</button>`}<button class="ghost-button" type="button" data-route="biblioteca">Volver a biblioteca</button></div></form><div class="floating">${mode === 'read' ? `<button class="fab green" data-comment="${record.id}" aria-label="Abrir comentarios">C</button><button class="fab blue" data-route="editar" data-id="${record.id}" aria-label="Editar resolución">E</button>` : '<button class="fab red" data-save-form aria-label="Guardar">V</button>'}</div></main>`;
+  const titleControl = editable ? `<textarea class="textarea title-editor" name="title">${escapeHtml(record.title)}</textarea>` : escapeHtml(record.title);
+  const itemControl = editable ? `<input class="input compact-input" name="item" value="${escapeHtml(record.item)}" />` : escapeHtml(record.item);
+  const groupControl = editable ? `<input class="input compact-input" name="group" value="${escapeHtml(record.group)}" />` : escapeHtml(record.group);
+  const yearControl = editable ? `<select class="select year-select" name="year"><option ${record.year === '2025' ? 'selected' : ''}>2025</option><option ${record.year === '2024' ? 'selected' : ''}>2024</option><option ${record.year === '2023' ? 'selected' : ''}>2023</option></select>` : `<span>${escapeHtml(record.year)}</span>`;
+  const observationsContent = renderSplitCell(record.observations, 'observations', editable, 'textarea');
+  return `<main class="screen page">${renderAppBar()}<form class="detail-shell mode-${mode}" data-record-form="${mode}" data-id="${record.id}"><article class="detail-card"><div class="detail-head"><div class="detail-title">${titleControl}</div><div class="detail-cell"><span class="cell-label">Ítem</span>${itemControl}</div><div class="detail-cell"><span class="cell-label">Grupo</span>${groupControl}</div></div><div class="detail-body detail-body-open">${renderDetailRow('Composición Core Group', record.composition, 'composition', editable)}${renderDetailRow('Países / etiquetas', record.categories.join(', '), 'categories', editable)}${renderDetailRow('Periodicidad', record.periodicity, 'periodicity', editable)}${renderDetailRow('Resumen Ejecutivo', record.summary, 'summary', editable, 'textarea')}${renderDetailSelect('Posición de Chile', record.position, 'position', ['Copatrocina', 'Observa', 'Negocia'], editable)}</div></article><div class="year-band"><span>Año</span>${yearControl}</div><article class="detail-card detail-card-lower"><div class="detail-body detail-body-open">${renderDetailRow('Sesión', relatedSession?.name || 'Sin sesión', 'session', false)}${renderDetailRow('Nomenclatura', record.nomenclature, 'nomenclature', editable)}${renderDetailRow('Nomenclatura borrador', record.nomenclatureDraft, 'nomenclatureDraft', editable)}${renderDetailSelect('Copatrocinio', record.copatronage, 'copatronage', ['Sí', 'No', 'En evaluación'], editable)}${renderDetailSelect('Tipo de adopción', record.adoptionType, 'adoptionType', ['Consenso', 'Votación', 'Pendiente'], editable)}</div></article>${renderDualTable('MISGIN', 'DIDEHU', renderSplitCell(record.misgin, 'misgin', editable, 'textarea'), renderSplitCell(record.didehu, 'didehu', editable, 'textarea'))}${renderDualTable('OBSERVACIONES', 'OBSERVACIONES', observationsContent, editable ? '<span class="muted-note">Campo visual según Figma</span>' : observationsContent)}${renderSingleBand('OBSERVACIONES ADICIONALES', editable ? '<textarea class="textarea table-textarea" aria-label="Observaciones adicionales"></textarea>' : escapeHtml(comments.length ? `${comments.length} comentario(s) registrados` : 'Sin comentarios adicionales'))}<div class="form-actions">${editable ? '<button class="primary-button" type="submit">Guardar cambios</button>' : `<button class="ghost-button" type="button" data-route="editar" data-id="${record.id}">Editar</button>`}<button class="ghost-button" type="button" data-route="biblioteca">Volver a biblioteca</button></div></form><div class="floating">${mode === 'read' ? `<button class="fab green" data-comment="${record.id}" aria-label="Abrir comentarios">☰</button><button class="fab blue" data-route="editar" data-id="${record.id}" aria-label="Editar resolución">✎</button>` : '<button class="fab red" data-save-form aria-label="Guardar">▣</button>'}</div></main>`;
 }
 function renderLeer(route) { const record = route.params.id ? findRecord(route.params.id) : fallbackRecord(); return record ? mount(detailPage(record, 'read')) : renderNotFound('Resolución', 'biblioteca'); }
 function renderRegistrar() { mount(detailPage(emptyRecord(), 'new')); }
@@ -408,6 +445,15 @@ function bindCommonActions() {
 function showToast(message) { document.querySelector('.toast')?.remove(); const toast = document.createElement('div'); toast.className = 'toast'; toast.textContent = message; document.body.appendChild(toast); window.setTimeout(() => toast.remove(), 1800); }
 
 const routes = { login: renderLogin, biblioteca: renderBiblioteca, leer: renderLeer, registrar: renderRegistrar, editar: renderEditar, sesiones: renderSesiones, 'detalle-sesion': renderDetalleSesion, tareas: renderTareas, stats: renderStats };
-function render() { document.querySelector('.comments-backdrop')?.remove(); const route = parseRoute(); (routes[route.name] || routes.login)(route); }
+let lastRouteKey = '';
+function render() {
+  document.querySelector('.comments-backdrop')?.remove();
+  const route = parseRoute();
+  const routeKey = routeTo(route.name, route.params);
+  const changedRoute = routeKey !== lastRouteKey;
+  (routes[route.name] || routes.login)(route);
+  if (changedRoute) window.scrollTo(0, 0);
+  lastRouteKey = routeKey;
+}
 window.addEventListener('hashchange', render);
 render();
