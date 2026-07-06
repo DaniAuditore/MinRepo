@@ -422,3 +422,172 @@ a { color: inherit; }
   .kanban-head { align-items: stretch; flex-direction: column; }
   .stats-grid { grid-template-columns: 1fr; }
 }
+
+/* Role Switcher in Topbar */
+.role-selector-wrap {
+  display: flex;
+  align-items: center;
+  margin-right: 12px;
+}
+.app-role-select {
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--white);
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  min-width: 200px;
+  height: 38px;
+  transition: all 0.2s ease;
+}
+.app-role-select option {
+  background: var(--navy);
+  color: var(--white);
+}
+.app-role-select:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.user-role-lbl {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.7);
+  display: block;
+  margin-top: 1px;
+  white-space: nowrap;
+}
+
+/* Status Banners for Fichas */
+.status-banner {
+  padding: 16px 28px;
+  font-size: 16px;
+  font-weight: 900;
+  border-radius: 12px;
+  margin-bottom: 14px;
+  border: 2px solid;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.banner-green {
+  background: #e8f7f0;
+  color: #1b874b;
+  border-color: #2dbf73;
+}
+.banner-purple {
+  background: #f4effd;
+  color: #603bb0;
+  border-color: #8f6bdc;
+}
+.banner-red {
+  background: #fff5f4;
+  color: #c92a1a;
+  border-color: #ff4731;
+}
+.banner-gray {
+  background: #f1f5f9;
+  color: #475569;
+  border-color: #94a3b8;
+}
+
+/* Accumulative Kanban Tags */
+.acc-tags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  margin-top: 4px;
+}
+.acc-tag {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: inline-block;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+.acc-blue { background: #0f69c4; }
+.acc-red { background: #ff4731; }
+.acc-yellow { background: #f7c948; }
+.acc-green { background: #2dbf73; }
+.acc-check {
+  font-size: 14px;
+  font-weight: bold;
+  color: #2dbf73;
+  margin-left: 2px;
+}
+
+/* Column Drag-Over state */
+.column.drag-over {
+  background: rgba(15, 105, 196, 0.08) !important;
+  border: 2px dashed var(--blue) !important;
+  border-radius: 12px;
+}
+
+/* Workflow Buttons */
+.purple-btn {
+  background: var(--purple) !important;
+  border-color: var(--purple) !important;
+  color: var(--white) !important;
+}
+.purple-btn:hover {
+  background: #7952c4 !important;
+}
+.green-btn {
+  background: var(--green) !important;
+  border-color: var(--green) !important;
+  color: var(--white) !important;
+}
+.green-btn:hover {
+  background: #23a05f !important;
+}
+.red-btn {
+  background: var(--red) !important;
+  border-color: var(--red) !important;
+  color: var(--white) !important;
+}
+.red-btn:hover {
+  background: #e0321d !important;
+}
+
+/* Disabled Form Elements */
+select[disabled], textarea[disabled], input[disabled] {
+  background: #f1f5f9 !important;
+  color: #64748b !important;
+  border-color: #cbd5e1 !important;
+  cursor: not-allowed;
+}
+
+/* Error States */
+.error-msg {
+  animation: fadeIn 0.2s ease-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.error-state {
+  border: 2px solid var(--red);
+  padding: 34px;
+  border-radius: 16px;
+  background: #fff5f4;
+  text-align: center;
+  max-width: 600px;
+  margin: 60px auto;
+}
+.red-text {
+  color: var(--red);
+  font-size: 24px;
+  display: block;
+  margin-bottom: 12px;
+}
+.audit-table th {
+  border-bottom: 2px solid var(--navy-2);
+}
+.audit-table td {
+  border-bottom: 1px solid rgba(42, 69, 94, 0.15);
+}
+
