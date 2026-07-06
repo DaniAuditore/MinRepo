@@ -1,5 +1,12 @@
 const app = document.querySelector('#app');
 
+// -----------------------------------------------------------------------------
+// Static prototype configuration
+// -----------------------------------------------------------------------------
+// The app intentionally runs without a build step or backend. Data, RBAC and
+// workflow evidence are simulated in localStorage so evaluators can exercise the
+// required RF/RNF flows in a browser-only demo.
+
 const STORAGE_VERSION = 1;
 const STORAGE_KEY = 'minrepo:hazlo:v1';
 
@@ -114,6 +121,10 @@ const fixtureRecords = [
   },
 ];
 
+// -----------------------------------------------------------------------------
+// State management helpers
+// -----------------------------------------------------------------------------
+
 const fixtureSessions = [
   { id: 'session-hrc-58', name: '58° Consejo de Derechos Humanos', type: 'Ordinaria', dateRange: '24 febrero - 04 abril 2025', featured: 'featured-yellow', recordIds: ['res-hrc-58-l12'] },
   { id: 'session-cooperation-special', name: 'Sesión especial sobre cooperación técnica', type: 'Especial', dateRange: '16 mayo 2025', featured: 'featured-purple', recordIds: ['res-hrc-58-l12', 'res-regional-followup'] },
@@ -188,6 +199,8 @@ function loadState() {
 let state = loadState();
 function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
 
+// Audit entries provide visible RNF evidence for traceability. They are not a
+// security boundary; this remains a frontend prototype.
 function addAuditLog(recordId, action, stateTransition) {
   const currentRole = state.currentRole || 'director';
   const roleDetails = ROLES[currentRole];
@@ -225,7 +238,6 @@ function figmaImage(name, className, alt, fallback = '') {
 function renderAppBar() {
   const currentRole = state.currentRole || 'director';
   const roleDetails = ROLES[currentRole] || ROLES.director;
-  const roleOptions = Object.keys(ROLES).map(key => `<option value="${key}" ${currentRole === key ? 'selected' : ''}>${ROLES[key].label}</option>`).join('');
   
   return `<header class="topbar">
     <div class="brand">
@@ -233,18 +245,12 @@ function renderAppBar() {
       ${figmaImage('wordmark', 'brand-logo', 'Ministerio de Relaciones Exteriores', '<span class="logo-mark">GOB</span><span class="brand-text">Ministerio de Relaciones Exteriores<br />Subsecretaría de Relaciones Exteriores</span>')}
     </div>
     <nav class="top-actions" aria-label="Navegación principal">
-      <div class="role-selector-wrap">
-        <select class="select app-role-select" data-role-switcher aria-label="Cambiar rol de usuario">
-          ${roleOptions}
-        </select>
-      </div>
       <button class="icon-button image-button" data-notifications title="Notificaciones">${figmaImage('notification', 'top-icon', 'Notificaciones', '⌕')}</button>
       <button class="icon-button image-button" data-route="tareas" title="Tareas">${figmaImage('document', 'top-icon', 'Tareas', '☑')}</button>
       <div class="user-card">
         <span class="avatar">${figmaImage('avatar', 'avatar-asset', roleDetails.name, roleDetails.initials)}</span>
         <span class="user-copy">
           <strong>${roleDetails.name}</strong>
-          <span class="user-role-lbl">${roleDetails.label}</span>
           <button class="logout-button" data-route="login" type="button">Cerrar sesión ${figmaImage('logout', 'logout-icon', 'Cerrar sesión', '↪')}</button>
         </span>
       </div>
@@ -258,9 +264,12 @@ function renderAppBar() {
   ${renderNavDrawer()}`;
 }
 
+// The role switcher lives in the drawer instead of the topbar/login so the demo
+// can prove RBAC without breaking Figma Beta visual fidelity on core screens.
 function renderNavDrawer() {
   const route = parseRoute().name;
   const currentRole = state.currentRole || 'director';
+  const roleOptions = Object.keys(ROLES).map(key => `<option value="${key}" ${currentRole === key ? 'selected' : ''}>${ROLES[key].label}</option>`).join('');
   
   const items = [
     ['biblioteca', 'Biblioteca', 'B']
@@ -276,12 +285,10 @@ function renderNavDrawer() {
     items.push(['stats', 'Estadísticas', '%']);
   }
   
-  return `<div class="drawer-backdrop hidden" data-drawer-backdrop><aside class="nav-drawer" aria-label="Menú lateral"><nav>${items.map(([target, label, icon]) => `<button class="drawer-link ${route === target ? 'active' : ''}" data-route="${target}"><span class="drawer-icon" aria-hidden="true">${icon}</span><span>${label}</span></button>`).join('')}</nav></aside></div>`;
+  return `<div class="drawer-backdrop hidden" data-drawer-backdrop><aside class="nav-drawer" aria-label="Menú lateral"><nav>${items.map(([target, label, icon]) => `<button class="drawer-link ${route === target ? 'active' : ''}" data-route="${target}"><span class="drawer-icon" aria-hidden="true">${icon}</span><span>${label}</span></button>`).join('')}</nav><div class="drawer-demo-role"><span class="drawer-demo-label">Modo demo RBAC</span><select class="select app-role-select" data-role-switcher aria-label="Cambiar rol de usuario">${roleOptions}</select></div></aside></div>`;
 }
 
 function renderLogin() {
-  const roleOptions = Object.keys(ROLES).map(key => `<option value="${key}">${ROLES[key].label}</option>`).join('');
-  
   mount(`<main class="screen login-screen">
     <section class="login-main">
       <form class="login-card" data-login>
@@ -289,12 +296,6 @@ function renderLogin() {
         <h1 class="login-title">REPOSITORIO DIGITAL</h1>
         <label class="field sr-label">Usuario<input class="input" name="user" autocomplete="username" placeholder="Usuario" value="jose.nesvara" /></label>
         <label class="field sr-label">Contraseña<input class="input" name="password" type="password" autocomplete="current-password" placeholder="Contraseña" value="••••••••" /></label>
-        <div class="field login-role-field">
-          <label class="form-label" style="font-size: 15px; font-weight: 700; color: var(--navy-2); display: block; margin-bottom: 6px;">Rol de Acceso</label>
-          <select class="select" name="role" style="width: 100%; border-radius: 8px;">
-            ${roleOptions}
-          </select>
-        </div>
         <button class="primary-button login-submit" type="submit">Ingresar</button>
       </form>
     </section>
@@ -344,6 +345,10 @@ function selectSessions() {
   });
 }
 
+// -----------------------------------------------------------------------------
+// RF-01: search/list/detail rendering
+// -----------------------------------------------------------------------------
+
 function renderResultCard(record) {
   const sessionName = findSession(record.sessionIds[0])?.name || 'Sin sesión';
   return `<article class="result-card ${record.favorite ? 'is-favorite' : ''}"><button class="result-open" data-route="leer" data-id="${record.id}" aria-label="Abrir ${escapeHtml(record.title)}"><span class="result-stripe ${statusClass[record.sensitivity] || ''}" aria-hidden="true"></span><span class="result-body"><h3 class="result-title">${escapeHtml(record.title)}</h3><span class="date-row">${figmaImage('clock', 'clock-icon', 'Fecha de modificación', '◷')}<span>Fecha de ultima modificación: &nbsp;${escapeHtml(record.modifiedDate || '05/10/2025')}</span></span><span class="meta"><span>${escapeHtml(record.item)}</span><span>${escapeHtml(record.group)}</span><span>${record.year}</span><span>Sensibilidad ${escapeHtml(record.sensitivity)}</span><span>${escapeHtml(record.position)}</span><span>${escapeHtml(sessionName)}</span></span></span></button><button class="star ${record.favorite ? 'active' : ''}" data-favorite="${record.id}" aria-label="Favorito">${figmaImage('star', 'star-icon', 'Favorito', record.favorite ? '★' : '☆')}</button></article>`;
@@ -357,6 +362,10 @@ function renderBiblioteca() {
   const records = selectRecords();
   mount(`<main class="screen page">${renderAppBar()}<section class="layout">${renderFilters()}<div class="main-content"><div class="search-row"><input class="input" data-search placeholder="Buscar resolución, sesión o categoría" value="${escapeHtml(state.filters.query)}" /><button class="primary-button" data-route="registrar">Registrar</button></div><p class="count">${records.length} de ${state.records.length} resultados</p>${renderSortControls()}<div class="result-list" data-results>${renderRecordList(records)}</div></div></section></main>`);
 }
+
+// -----------------------------------------------------------------------------
+// RF-02/RF-03: ficha form, audit evidence and certification workflow
+// -----------------------------------------------------------------------------
 
 function renderField(label, value, name, editable = false, type = 'input') {
   const safeValue = escapeHtml(value || '');
@@ -432,11 +441,13 @@ function detailPage(record, mode = 'read') {
     statusBanner = `<div class="status-banner banner-gray">📝 BORRADOR - Ficha editable</div>`;
   }
   
-  // Voto de Chile field (Matriz C/E/D smart logic: active only if adoptionType === 'Votación')
+  // Voto de Chile field (Matriz C/E/D smart logic: visible always, enabled only if adoptionType === 'Votación')
   const adoptionTypeSelect = renderDetailSelect('Tipo de adopción', record.adoptionType, 'adoptionType', ['Consenso', 'Votación', 'Pendiente'], editable);
-  
-  // Conditionally render Voto control
-  const votoControl = renderDetailSelect('Voto de Chile', record.voto || '—', 'voto', ['—', 'A favor', 'En contra', 'Abstención'], editable && record.adoptionType === 'Votación');
+  const voteDisabled = editable && record.adoptionType !== 'Votación';
+  const voteOptions = ['—', 'A favor', 'En contra', 'Abstención'];
+  const votoControl = editable
+    ? `<div class="form-row"><div class="form-label">Voto de Chile</div><div class="form-value"><select class="select" name="voto" ${voteDisabled ? 'disabled aria-disabled="true"' : ''}>${voteOptions.map((option) => `<option value="${escapeHtml(option)}" ${(record.voto || '—') === option ? 'selected' : ''}>${escapeHtml(option)}</option>`).join('')}</select><span class="field-hint">Se habilita sólo cuando el tipo de adopción es “Votación”.</span></div></div>`
+    : renderDetailSelect('Voto de Chile', record.voto || '—', 'voto', voteOptions, false);
 
   // Audit section
   const recordLogs = (state.auditLogs || []).filter(log => log.recordId === record.id);
@@ -755,8 +766,7 @@ function bindCommonActions() {
   // Login
   document.querySelector('[data-login]')?.addEventListener('submit', (event) => {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    state.currentRole = data.get('role') || 'director';
+    state.currentRole = 'director';
     saveState();
     go('biblioteca');
   });
@@ -806,10 +816,12 @@ function bindCommonActions() {
       if (adoptionSelect.value === 'Votación') {
         votoSelect.disabled = false;
         votoSelect.removeAttribute('disabled');
+        votoSelect.removeAttribute('aria-disabled');
       } else {
         votoSelect.value = '—';
         votoSelect.disabled = true;
         votoSelect.setAttribute('disabled', 'true');
+        votoSelect.setAttribute('aria-disabled', 'true');
       }
     };
     adoptionSelect.addEventListener('change', handleAdoptionChange);
@@ -853,6 +865,7 @@ function bindCommonActions() {
         addAuditLog(record.id, 'Envío a revisión (Solicitud de validación)', `${oldStatus} -> En revisión`);
         saveState();
         render();
+        window.scrollTo(0, 0);
         showToast('Ficha enviada a revisión de la jefatura');
       } else if (action === 'certificar') {
         const confirmed = confirm('¿Confirma la validación electrónica de esta resolución para proceder a su certificación e inmovilización definitiva?');
@@ -861,6 +874,7 @@ function bindCommonActions() {
           addAuditLog(record.id, 'Certificación e inmovilización de Ficha', `${oldStatus} -> Certificada`);
           saveState();
           render();
+          window.scrollTo(0, 0);
           showToast('Ficha certificada e inmovilizada con éxito');
         }
       } else if (action === 'rechazar') {
@@ -876,6 +890,7 @@ function bindCommonActions() {
         addAuditLog(record.id, 'Rechazo con observaciones por Dirección', `${oldStatus} -> Rechazada`);
         saveState();
         render();
+        window.scrollTo(0, 0);
         showToast('Ficha rechazada y devuelta para corrección');
       }
     });

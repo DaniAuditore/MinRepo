@@ -31,7 +31,7 @@ a { color: inherit; }
 .screen {
   min-height: 100vh;
   background-color: var(--white);
-  background-image: url("assets/figma-beta/map-dotted-background.svg");
+  background-image: url("assets/figma-beta/map-dotted-background.png");
   background-repeat: no-repeat;
   background-position: center 150px;
   background-size: min(2560px, 168vw) auto;
@@ -423,7 +423,7 @@ a { color: inherit; }
   .stats-grid { grid-template-columns: 1fr; }
 }
 
-/* Role Switcher in Topbar */
+/* Demo role switcher lives in the drawer to preserve Figma topbar fidelity */
 .role-selector-wrap {
   display: flex;
   align-items: center;
@@ -450,6 +450,34 @@ a { color: inherit; }
 .app-role-select:hover {
   background: rgba(255, 255, 255, 0.25);
   border-color: rgba(255, 255, 255, 0.7);
+}
+
+.drawer-demo-role {
+  margin: 34px 32px 0;
+  padding: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--white);
+}
+.drawer-demo-label {
+  display: block;
+  margin-bottom: 10px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.drawer-demo-role .app-role-select {
+  width: 100%;
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.field-hint {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.35;
 }
 
 .user-role-lbl {
@@ -590,4 +618,3 @@ select[disabled], textarea[disabled], input[disabled] {
 .audit-table td {
   border-bottom: 1px solid rgba(42, 69, 94, 0.15);
 }
-

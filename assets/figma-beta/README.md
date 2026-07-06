@@ -5,7 +5,7 @@ Export these assets from the Figma Beta page and place them in this folder using
 
 - `ministry-logo-block.svg`: official red/blue government logo block used on Login. A close placeholder SVG is included; replace it with the Figma export if you need official-brand exactness.
 - `wordmark.svg`: topbar government/ministry wordmark.
-- `map-dotted-background.svg`: dotted world map background for Login/Biblioteca/Leer/Registrar/Editar. A close placeholder SVG is included; replace it with the Figma export for true pixel-perfect map geometry.
+- `map-dotted-background.png`: dotted world map background for Login/Biblioteca/Leer/Registrar/Editar. Replace it with the Figma export for true pixel-perfect map geometry.
 - `menu.svg`: hamburger/menu icon.
 - `notification.svg`: notification/bell icon.
 - `document.svg`: document/task icon.
