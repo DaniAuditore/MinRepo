@@ -11,7 +11,8 @@ const STORAGE_VERSION = 1;
 const STORAGE_KEY = 'minrepo:hazlo:v1';
 
 const CATEGORY_OPTIONS = ['Cambio Climático', 'NNA', 'LGBTQ+', 'Pueblos Indígenas', 'PCD', 'Tortura'];
-const POSITION_OPTIONS = ['all', 'Copatrocina', 'Observa', 'Negocia'];
+const POSITION_VALUES = ['Core Group', 'Copatrocinio', 'Apoyo simple', 'En Contra', 'Abstención'];
+const POSITION_OPTIONS = ['all', ...POSITION_VALUES];
 const SORT_OPTIONS = ['name', 'sensitivity', 'year', 'session', 'item'];
 
 const ROLES = {
@@ -49,7 +50,7 @@ const fixtureRecords = [
     year: '2025',
     sensitivity: 'Alta',
     categories: ['Cambio Climático', 'NNA', 'Pueblos Indígenas'],
-    position: 'Copatrocina',
+    position: 'Core Group',
     status: 'En revisión',
     modifiedDate: '05/10/2025',
     nomenclature: 'A/HRC/58/L.12',
@@ -75,7 +76,7 @@ const fixtureRecords = [
     year: '2024',
     sensitivity: 'Media',
     categories: ['LGBTQ+', 'Tortura'],
-    position: 'Observa',
+    position: 'Apoyo simple',
     status: 'Negociación',
     modifiedDate: '05/10/2025',
     nomenclature: 'A/HRC/57/L.07',
@@ -101,7 +102,7 @@ const fixtureRecords = [
     year: '2023',
     sensitivity: 'Baja',
     categories: ['PCD', 'Pueblos Indígenas'],
-    position: 'Negocia',
+    position: 'Copatrocinio',
     status: 'Archivada',
     modifiedDate: '05/10/2025',
     nomenclature: 'A/HRC/55/L.21',
@@ -144,6 +145,10 @@ const fixtureTasks = [
 ];
 
 function clone(value) { return JSON.parse(JSON.stringify(value)); }
+function normalizePosition(position) {
+  const legacyPositions = { Copatrocina: 'Copatrocinio', Observa: 'Apoyo simple', Negocia: 'Core Group' };
+  return legacyPositions[position] || (POSITION_VALUES.includes(position) ? position : 'Apoyo simple');
+}
 function normalizeRecord(record) {
   return {
     ...record,
@@ -157,6 +162,7 @@ function normalizeRecord(record) {
     misgin: record.misgin || '',
     didehu: record.didehu || '',
     observations: record.observations || record.observacionesAdicionales || '',
+    position: normalizePosition(record.position),
   };
 }
 function defaultState() {
@@ -231,6 +237,20 @@ function findTask(id) { return state.tasks.find((task) => task.id === id); }
 function fallbackRecord() { return state.records[0]; }
 function fallbackSession() { return state.sessions[0]; }
 function mount(html) { app.innerHTML = html; bindCommonActions(); }
+function canEditRecord(record) {
+  const currentRole = state.currentRole || 'director';
+  if (!record || currentRole === 'practicante_pregrado') return false;
+  if (currentRole === 'practicante_acade' && record.sensitivity === 'Alta') return false;
+  return record.status !== 'Certificada';
+}
+function recordRestrictionMessage(record) {
+  const currentRole = state.currentRole || 'director';
+  if (!record) return '';
+  if (currentRole === 'practicante_pregrado') return 'El rol Practicante Pregrado sólo consulta fichas de baja sensibilidad y no registra ni edita resoluciones.';
+  if (currentRole === 'practicante_acade' && record.sensitivity === 'Alta') return 'Practicante ACADE puede apoyar fichas de sensibilidad media o baja; las fichas de sensibilidad alta quedan reservadas a roles superiores.';
+  if (record.status === 'Certificada') return 'La ficha está certificada: se mantiene visible para consulta, pero queda inmovilizada para edición ordinaria.';
+  return '';
+}
 function figmaImage(name, className, alt, fallback = '') {
   return `<span class="${className} figma-asset-wrap"><span class="asset-fallback">${fallback}</span><img src="${FIGMA_ASSETS[name]}" alt="${escapeHtml(alt)}" onload="this.parentElement.classList.add('asset-loaded')" onerror="this.remove()" /></span>`;
 }
@@ -241,17 +261,17 @@ function renderAppBar() {
   
   return `<header class="topbar">
     <div class="brand">
-      <button class="menu-button image-button" data-drawer-open aria-label="Abrir menú de navegación">${figmaImage('menu', 'menu-asset', 'Menú', '☰')}</button>
+      <button class="menu-button image-button" data-drawer-open aria-label="Abrir menú de navegación">${figmaImage('menu', 'menu-asset', 'Menú', '<span class="text-icon">Menú</span>')}</button>
       ${figmaImage('wordmark', 'brand-logo', 'Ministerio de Relaciones Exteriores', '<span class="logo-mark">GOB</span><span class="brand-text">Ministerio de Relaciones Exteriores<br />Subsecretaría de Relaciones Exteriores</span>')}
     </div>
     <nav class="top-actions" aria-label="Navegación principal">
-      <button class="icon-button image-button" data-notifications title="Notificaciones">${figmaImage('notification', 'top-icon', 'Notificaciones', '⌕')}</button>
-      <button class="icon-button image-button" data-route="tareas" title="Tareas">${figmaImage('document', 'top-icon', 'Tareas', '☑')}</button>
+      <button class="icon-button image-button" data-notifications title="Notificaciones">${figmaImage('notification', 'top-icon', 'Notificaciones', '<span class="text-icon">N</span>')}</button>
+      <button class="icon-button image-button" data-route="tareas" title="Tareas">${figmaImage('document', 'top-icon', 'Tareas', '<span class="text-icon">T</span>')}</button>
       <div class="user-card">
         <span class="avatar">${figmaImage('avatar', 'avatar-asset', roleDetails.name, roleDetails.initials)}</span>
         <span class="user-copy">
           <strong>${roleDetails.name}</strong>
-          <button class="logout-button" data-route="login" type="button">Cerrar sesión ${figmaImage('logout', 'logout-icon', 'Cerrar sesión', '↪')}</button>
+          <button class="logout-button" data-route="login" type="button">Cerrar sesión ${figmaImage('logout', 'logout-icon', 'Cerrar sesión', '<span class="text-icon">Salir</span>')}</button>
         </span>
       </div>
     </nav>
@@ -285,7 +305,7 @@ function renderNavDrawer() {
     items.push(['stats', 'Estadísticas', '%']);
   }
   
-  return `<div class="drawer-backdrop hidden" data-drawer-backdrop><aside class="nav-drawer" aria-label="Menú lateral"><nav>${items.map(([target, label, icon]) => `<button class="drawer-link ${route === target ? 'active' : ''}" data-route="${target}"><span class="drawer-icon" aria-hidden="true">${icon}</span><span>${label}</span></button>`).join('')}</nav><div class="drawer-demo-role"><span class="drawer-demo-label">Modo demo RBAC</span><select class="select app-role-select" data-role-switcher aria-label="Cambiar rol de usuario">${roleOptions}</select></div></aside></div>`;
+  return `<div class="drawer-backdrop hidden" data-drawer-backdrop><aside class="nav-drawer" aria-label="Menú lateral"><nav>${items.map(([target, label, icon]) => `<button class="drawer-link ${route === target ? 'active' : ''}" data-route="${target}"><span class="drawer-icon" aria-hidden="true">${icon}</span><span>${label}</span></button>`).join('')}</nav><div class="drawer-demo-role"><span class="drawer-demo-label">Modo demo RBAC</span><select class="select app-role-select" data-role-switcher aria-label="Cambiar rol de usuario">${roleOptions}</select><p class="drawer-demo-help">Permite revisar cómo cambian permisos, visibilidad y acciones según el rol seleccionado.</p></div></aside></div>`;
 }
 
 function renderLogin() {
@@ -310,9 +330,42 @@ function renderFilters() {
 
 function recordMatchesQuery(record, query) {
   if (!query) return true;
-  const haystack = [record.title, record.item, record.group, record.year, record.sensitivity, record.position, record.nomenclature, ...record.categories].join(' ').toLowerCase();
+  const sessionNames = (record.sessionIds || []).map((id) => findSession(id)?.name).filter(Boolean);
+  const haystack = [record.title, record.item, record.group, record.year, record.sensitivity, record.position, record.nomenclature, ...sessionNames, ...record.categories].join(' ').toLowerCase();
   return haystack.includes(query.toLowerCase());
 }
+
+function getSearchSuggestions(query) {
+  const term = query.trim().toLowerCase();
+  if (!term) return [];
+  const suggestions = [];
+  const seen = new Set();
+
+  selectRecords().forEach((record) => {
+    const sessionNames = (record.sessionIds || []).map((id) => findSession(id)?.name).filter(Boolean);
+    [record.title, record.item, record.group, record.year, ...sessionNames, record.sensitivity, record.position, ...record.categories]
+      .filter(Boolean)
+      .forEach((value) => {
+        const label = String(value);
+        const key = `${record.id}:${label.toLowerCase()}`;
+        if (!seen.has(key) && label.toLowerCase().includes(term)) {
+          seen.add(key);
+          suggestions.push({ label, recordId: record.id, title: record.title });
+        }
+      });
+  });
+
+  return suggestions.slice(0, 6);
+}
+
+function renderSearchSuggestions() {
+  const query = state.filters.query.trim();
+  if (!query) return '';
+  const suggestions = getSearchSuggestions(query);
+  if (!suggestions.length) return '';
+  return `<div class="search-suggestions" role="listbox" aria-label="Sugerencias de búsqueda">${suggestions.map((suggestion) => `<button class="suggestion-item" type="button" data-suggestion-record="${escapeHtml(suggestion.recordId)}"><strong>${escapeHtml(suggestion.label)}</strong><span>${escapeHtml(suggestion.title)}</span></button>`).join('')}</div>`;
+}
+
 function selectRecords({ sessionId } = {}) {
   const session = sessionId ? findSession(sessionId) : null;
   const allowedIds = session ? session.recordIds : null;
@@ -351,16 +404,18 @@ function selectSessions() {
 
 function renderResultCard(record) {
   const sessionName = findSession(record.sessionIds[0])?.name || 'Sin sesión';
-  return `<article class="result-card ${record.favorite ? 'is-favorite' : ''}"><button class="result-open" data-route="leer" data-id="${record.id}" aria-label="Abrir ${escapeHtml(record.title)}"><span class="result-stripe ${statusClass[record.sensitivity] || ''}" aria-hidden="true"></span><span class="result-body"><h3 class="result-title">${escapeHtml(record.title)}</h3><span class="date-row">${figmaImage('clock', 'clock-icon', 'Fecha de modificación', '◷')}<span>Fecha de ultima modificación: &nbsp;${escapeHtml(record.modifiedDate || '05/10/2025')}</span></span><span class="meta"><span>${escapeHtml(record.item)}</span><span>${escapeHtml(record.group)}</span><span>${record.year}</span><span>Sensibilidad ${escapeHtml(record.sensitivity)}</span><span>${escapeHtml(record.position)}</span><span>${escapeHtml(sessionName)}</span></span></span></button><button class="star ${record.favorite ? 'active' : ''}" data-favorite="${record.id}" aria-label="Favorito">${figmaImage('star', 'star-icon', 'Favorito', record.favorite ? '★' : '☆')}</button></article>`;
+  return `<article class="result-card ${record.favorite ? 'is-favorite' : ''}"><button class="result-open" data-route="leer" data-id="${record.id}" aria-label="Abrir ${escapeHtml(record.title)}"><span class="result-stripe ${statusClass[record.sensitivity] || ''}" aria-hidden="true"></span><span class="result-body"><h3 class="result-title">${escapeHtml(record.title)}</h3><span class="date-row">${figmaImage('clock', 'clock-icon', 'Fecha de modificación', '<span class="text-icon">Fecha</span>')}<span>Fecha de última modificación: &nbsp;${escapeHtml(record.modifiedDate || '05/10/2025')}</span></span><span class="meta"><span>${escapeHtml(record.item)}</span><span>${escapeHtml(record.group)}</span><span>${record.year}</span><span>Sensibilidad ${escapeHtml(record.sensitivity)}</span><span>${escapeHtml(record.position)}</span><span>${escapeHtml(sessionName)}</span></span></span></button><button class="star ${record.favorite ? 'active' : ''}" data-favorite="${record.id}" aria-label="Favorito">${figmaImage('star', 'star-icon', 'Favorito', record.favorite ? '<span class="favorite-mark active" aria-hidden="true"></span>' : '<span class="favorite-mark" aria-hidden="true"></span>')}</button></article>`;
 }
 function renderSortControls() {
   const labels = { name: 'Nombre', sensitivity: 'Sensibilidad', year: 'Año', session: 'Sesión', item: 'Ítem' };
-  return `<div class="sort-row">${SORT_OPTIONS.map((sort) => `<button class="sort-box ${state.filters.sort === sort ? 'active' : ''}" data-sort="${sort}"><span>${labels[sort]}</span>${figmaImage('sort', 'sort-icon', 'Ordenar', '↕')}</button>`).join('')}</div>`;
+  return `<div class="sort-row">${SORT_OPTIONS.map((sort) => `<button class="sort-box ${state.filters.sort === sort ? 'active' : ''}" data-sort="${sort}"><span>${labels[sort]}</span>${figmaImage('sort', 'sort-icon', 'Ordenar', '<span class="text-icon">Orden</span>')}</button>`).join('')}</div>`;
 }
 function renderRecordList(records) { return records.length ? records.map(renderResultCard).join('') : '<div class="empty-state"><strong>Sin resultados.</strong><span>Ajusta la búsqueda o limpia los filtros para volver al listado base.</span></div>'; }
 function renderBiblioteca() {
   const records = selectRecords();
-  mount(`<main class="screen page">${renderAppBar()}<section class="layout">${renderFilters()}<div class="main-content"><div class="search-row"><input class="input" data-search placeholder="Buscar resolución, sesión o categoría" value="${escapeHtml(state.filters.query)}" /><button class="primary-button" data-route="registrar">Registrar</button></div><p class="count">${records.length} de ${state.records.length} resultados</p>${renderSortControls()}<div class="result-list" data-results>${renderRecordList(records)}</div></div></section></main>`);
+  const currentRole = state.currentRole || 'director';
+  const registrarButton = currentRole !== 'practicante_pregrado' ? '<button class="primary-button" data-route="registrar">Registrar</button>' : '';
+  mount(`<main class="screen page">${renderAppBar()}<section class="layout">${renderFilters()}<div class="main-content"><div class="search-row"><div class="search-box"><input class="input" data-search placeholder="Buscar resolución, sesión o categoría" value="${escapeHtml(state.filters.query)}" />${renderSearchSuggestions()}</div>${registrarButton}</div><p class="count">${records.length} de ${state.records.length} resultados</p>${renderSortControls()}<div class="result-list" data-results>${renderRecordList(records)}</div></div></section></main>`);
 }
 
 // -----------------------------------------------------------------------------
@@ -376,7 +431,7 @@ function renderNotFound(kind, backRoute) {
   mount(`<main class="screen page">${renderAppBar()}<section class="center"><div class="empty-state large"><strong>${kind} no encontrada.</strong><span>La URL apunta a un identificador que no existe en los datos del prototipo.</span><button class="primary-button" data-route="${backRoute}">Volver</button></div></section></main>`);
 }
 function emptyRecord() {
-  return normalizeRecord({ ...clone(fixtureRecords[0]), id: `res-custom-${Date.now().toString(36)}`, title: 'Escribe el nombre de la resolución aquí...', item: 'ÍTEM', group: 'Nuevo grupo', year: '2025', sensitivity: 'Media', categories: [], position: 'Observa', status: 'Borrador', nomenclature: '', nomenclatureDraft: '', copatronage: 'En evaluación', adoptionType: 'Consenso', misgin: '', didehu: '', observations: '', favorite: false, comments: [], sessionIds: [fallbackSession().id] });
+  return normalizeRecord({ ...clone(fixtureRecords[0]), id: `res-custom-${Date.now().toString(36)}`, title: 'Escribe el nombre de la resolución aquí...', item: 'ÍTEM', group: 'Nuevo grupo', year: '2025', sensitivity: 'Media', categories: [], position: 'Apoyo simple', status: 'Borrador', nomenclature: '', nomenclatureDraft: '', copatronage: 'En evaluación', adoptionType: 'Consenso', misgin: '', didehu: '', observations: '', favorite: false, comments: [], sessionIds: [fallbackSession().id] });
 }
 
 function renderSelectField(label, value, name, options, editable) {
@@ -432,13 +487,13 @@ function detailPage(record, mode = 'read') {
   // Status Banner
   let statusBanner = '';
   if (record.status === 'Certificada') {
-    statusBanner = `<div class="status-banner banner-green">🔒 FICHA CERTIFICADA E INMOVILIZADA por Dirección DIDEHU</div>`;
+    statusBanner = `<div class="status-banner banner-green"><span class="status-dot" aria-hidden="true"></span><span>Ficha certificada e inmovilizada por Dirección DIDEHU</span></div>`;
   } else if (record.status === 'En revisión') {
-    statusBanner = `<div class="status-banner banner-purple">📥 PENDIENTE DE REVISIÓN - Enviada a validación de jefatura</div>`;
+    statusBanner = `<div class="status-banner banner-purple"><span class="status-dot" aria-hidden="true"></span><span>Pendiente de revisión: enviada a validación de jefatura</span></div>`;
   } else if (record.status === 'Rechazada') {
-    statusBanner = `<div class="status-banner banner-red">⚠️ RECHAZADA POR DIRECCIÓN: Requiere corrección.</div>`;
+    statusBanner = `<div class="status-banner banner-red"><span class="status-dot" aria-hidden="true"></span><span>Rechazada por Dirección: requiere corrección</span></div>`;
   } else {
-    statusBanner = `<div class="status-banner banner-gray">📝 BORRADOR - Ficha editable</div>`;
+    statusBanner = `<div class="status-banner banner-gray"><span class="status-dot" aria-hidden="true"></span><span>Borrador: ficha editable según permisos del rol</span></div>`;
   }
   
   // Voto de Chile field (Matriz C/E/D smart logic: visible always, enabled only if adoptionType === 'Votación')
@@ -489,12 +544,12 @@ function detailPage(record, mode = 'read') {
   } else {
     // Read mode
     if (record.status !== 'Certificada') {
-      if (currentRole !== 'practicante_pregrado') {
+      if (canEditRecord(record)) {
         actionButtons += `<button class="ghost-button" type="button" data-route="editar" data-id="${record.id}">Editar</button>`;
       }
       
       // Funcionario / ACADE workflow
-      if ((currentRole === 'funcionario' || currentRole === 'practicante_acade') && (record.status === 'Borrador' || record.status === 'Editable' || record.status === 'Rechazada' || !record.status)) {
+      if ((currentRole === 'funcionario' || (currentRole === 'practicante_acade' && record.sensitivity !== 'Alta')) && (record.status === 'Borrador' || record.status === 'Editable' || record.status === 'Rechazada' || !record.status)) {
         actionButtons += `<button class="primary-button purple-btn" type="button" data-workflow-action="enviar_revision" data-id="${record.id}">Enviar a revisión</button>`;
       }
       
@@ -510,6 +565,8 @@ function detailPage(record, mode = 'read') {
     }
   }
 
+  const restrictionMessage = !editable ? recordRestrictionMessage(record) : '';
+  const restrictionNotice = restrictionMessage ? `<div class="permission-note">${escapeHtml(restrictionMessage)}</div>` : '';
   const commentSectionContent = comments.length 
     ? comments.map((c, i) => `<div class="comment-item" style="border-bottom:1px solid rgba(0,0,0,0.1); padding:8px 0;"><strong>Obs ${i+1}:</strong> ${escapeHtml(c)}</div>`).join('')
     : 'Sin comentarios adicionales';
@@ -529,7 +586,7 @@ function detailPage(record, mode = 'read') {
           ${renderDetailRow('Países / etiquetas', record.categories.join(', '), 'categories', editable)}
           ${renderDetailRow('Periodicidad', record.periodicity, 'periodicity', editable)}
           ${renderDetailRow('Resumen Ejecutivo', record.summary, 'summary', editable, 'textarea')}
-          ${renderDetailSelect('Posición de Chile', record.position, 'position', ['Copatrocina', 'Observa', 'Negocia'], editable)}
+          ${renderDetailSelect('Posición de Chile', record.position, 'position', POSITION_VALUES, editable)}
         </div>
       </article>
       
@@ -553,6 +610,7 @@ function detailPage(record, mode = 'read') {
       ${auditSection}
       
       <div class="form-actions">
+        ${restrictionNotice}
         ${actionButtons}
         <button class="ghost-button" type="button" data-route="biblioteca">Volver a biblioteca</button>
       </div>
@@ -560,10 +618,10 @@ function detailPage(record, mode = 'read') {
     
     <div class="floating">
       ${mode === 'read' ? `
-        <button class="fab green" data-comment="${record.id}" aria-label="Abrir comentarios">💬</button>
-        ${(record.status !== 'Certificada' && currentRole !== 'practicante_pregrado') ? `<button class="fab blue" data-route="editar" data-id="${record.id}" aria-label="Editar resolución">✎</button>` : ''}
+        <button class="fab green" data-comment="${record.id}" aria-label="Abrir comentarios"><span class="fab-label">Com</span></button>
+        ${canEditRecord(record) ? `<button class="fab blue" data-route="editar" data-id="${record.id}" aria-label="Editar resolución"><span class="fab-label">Editar</span></button>` : ''}
       ` : `
-        <button class="fab red" data-save-form aria-label="Guardar">▣</button>
+        <button class="fab red" data-save-form aria-label="Guardar"><span class="fab-label">Guardar</span></button>
       `}
     </div>
   </main>`;
@@ -599,9 +657,8 @@ function renderEditar(route) {
   if (currentRole === 'practicante_pregrado') {
     return mount(`<main class="screen page">${renderAppBar()}<section class="center"><div class="empty-state large error-state"><strong class="red-text">Acceso Denegado</strong><span>Su rol no tiene autorización para editar resoluciones.</span><br><br><button class="primary-button" data-route="biblioteca">Volver a biblioteca</button></div></section></main>`);
   }
-  
-  if (currentRole === 'practicante_pregrado' && record.sensitivity !== 'Baja') {
-    return mount(`<main class="screen page">${renderAppBar()}<section class="center"><div class="empty-state large error-state"><strong class="red-text">Acceso Denegado (Mínimo Privilegio)</strong><span>Su rol no tiene permisos para visualizar/editar resoluciones de sensibilidad Media o Alta.</span><br><br><button class="primary-button" data-route="biblioteca">Volver a biblioteca</button></div></section></main>`);
+  if (currentRole === 'practicante_acade' && record.sensitivity === 'Alta') {
+    return mount(`<main class="screen page">${renderAppBar()}<section class="center"><div class="empty-state large error-state"><strong class="red-text">Acceso Denegado</strong><span>Practicante ACADE no tiene autorización para editar resoluciones de sensibilidad Alta.</span><br><br><button class="primary-button" data-route="leer" data-id="${record.id}">Ver ficha</button></div></section></main>`);
   }
   
   // Block editing if certified
@@ -633,6 +690,11 @@ function updateRecordFromForm(form) {
   if (!existing) return;
   const isNew = mode === 'new';
   const oldStatus = existing.status || 'Borrador';
+  
+  if (!isNew && !canEditRecord(existing)) {
+    showToast('Su rol no tiene autorización para editar esta ficha.');
+    return;
+  }
   
   if (existing.status === 'Certificada') {
     showToast('Esta ficha está certificada e inmovilizada.');
@@ -674,9 +736,25 @@ function updateRecordFromForm(form) {
   showToast(isNew ? 'Resolución registrada' : 'Cambios guardados');
 }
 
+function summarizeRecords(records, field) {
+  return records.reduce((counts, record) => {
+    const value = record[field] || 'Sin dato';
+    counts[value] = (counts[value] || 0) + 1;
+    return counts;
+  }, {});
+}
+
+function renderAggregatePills(label, counts) {
+  const entries = Object.entries(counts);
+  if (!entries.length) return '';
+  return `<div class="session-aggregates"><span class="aggregate-label">${label}</span>${entries.map(([name, count]) => `<span class="aggregate-pill">${escapeHtml(name)}: ${count}</span>`).join('')}</div>`;
+}
+
 function renderSessionCard(session) {
   const records = session.recordIds.map(findRecord).filter(Boolean);
-  return `<article class="session-accordion ${session.featured}"><button class="session-card" type="button" data-session-toggle="${session.id}"><span><h2 class="session-name">${escapeHtml(session.name)}</h2><span class="meta"><span>${escapeHtml(session.dateRange)}</span><span>${escapeHtml(session.type)}</span><span>${records.length} resoluciones</span></span></span><span class="chevron">v</span></button><div class="session-panel hidden" data-session-panel="${session.id}"><p>${records.length ? 'Resoluciones asociadas a esta sesión:' : 'Sin resoluciones asociadas.'}</p><div class="session-records">${records.map((record) => `<button class="ghost-button" data-route="leer" data-id="${record.id}">${escapeHtml(record.item)} · ${escapeHtml(record.title)}</button>`).join('')}</div><a class="detail-link" href="#${routeTo('detalle-sesion', { id: session.id })}">Abrir detalle de sesión</a></div></article>`;
+  const itemCounts = renderAggregatePills('Resumen local por ítem', summarizeRecords(records, 'item'));
+  const positionCounts = renderAggregatePills('Resumen local por posición', summarizeRecords(records, 'position'));
+  return `<article class="session-accordion ${session.featured}"><button class="session-card" type="button" data-session-toggle="${session.id}"><div><h2 class="session-name">${escapeHtml(session.name)}</h2><span class="meta"><span>${escapeHtml(session.dateRange)}</span><span>${escapeHtml(session.type)}</span><span>${records.length} resoluciones</span></span><div class="aggregate-inline">${itemCounts}${positionCounts}</div></div><span class="chevron">v</span></button><div class="session-panel hidden" data-session-panel="${session.id}"><p>${records.length ? 'Resoluciones asociadas a esta sesión:' : 'Sin resoluciones asociadas.'}</p>${itemCounts}${positionCounts}<div class="session-records">${records.map((record) => `<button class="ghost-button" data-route="leer" data-id="${record.id}">${escapeHtml(record.item)} · ${escapeHtml(record.title)}</button>`).join('')}</div><a class="detail-link" href="#${routeTo('detalle-sesion', { id: session.id })}">Abrir detalle de sesión</a></div></article>`;
 }
 
 function renderSesiones() {
@@ -692,7 +770,7 @@ function renderStats() {
   }
   const urgentTasks = state.tasks.filter((task) => task.status === 'urgent').length;
   const favorites = state.records.filter((record) => record.favorite).length;
-  mount(`<main class="screen page">${renderAppBar()}<section class="sessions stats-view"><h1>Estadísticas</h1><div class="stats-grid"><article class="stat-card"><strong>${state.records.length}</strong><span>Resoluciones</span></article><article class="stat-card"><strong>${state.sessions.length}</strong><span>Sesiones</span></article><article class="stat-card"><strong>${state.tasks.length}</strong><span>Tareas</span></article><article class="stat-card"><strong>${urgentTasks}</strong><span>Tareas urgentes</span></article><article class="stat-card"><strong>${favorites}</strong><span>Favoritos</span></article></div></section></main>`);
+  mount(`<main class="screen page">${renderAppBar()}<section class="sessions stats-view"><h1>Estadísticas locales</h1><p class="muted-note">Resumen conceptual calculado en el navegador a partir de los datos visibles del prototipo.</p><div class="stats-grid"><article class="stat-card"><strong>${state.records.length}</strong><span>Resoluciones</span></article><article class="stat-card"><strong>${state.sessions.length}</strong><span>Sesiones</span></article><article class="stat-card"><strong>${state.tasks.length}</strong><span>Tareas</span></article><article class="stat-card"><strong>${urgentTasks}</strong><span>Tareas urgentes</span></article><article class="stat-card"><strong>${favorites}</strong><span>Favoritos</span></article></div></section></main>`);
 }
 
 function getAccumulativeTags(status) {
@@ -755,6 +833,7 @@ function bindCommonActions() {
   document.querySelectorAll('[data-sort]').forEach((el) => el.addEventListener('click', () => { state.filters.sort = el.dataset.sort; saveState(); render(); }));
   document.querySelectorAll('[data-filter-chip]').forEach((el) => el.addEventListener('click', () => { const chip = el.dataset.filterChip; state.filters.categories = state.filters.categories.includes(chip) ? state.filters.categories.filter((item) => item !== chip) : [...state.filters.categories, chip]; saveState(); render(); }));
   document.querySelectorAll('[data-favorite]').forEach((el) => el.addEventListener('click', () => { const record = findRecord(el.dataset.favorite); if (!record) return; record.favorite = !record.favorite; saveState(); render(); }));
+  document.querySelectorAll('[data-suggestion-record]').forEach((el) => el.addEventListener('click', () => go('leer', { id: el.dataset.suggestionRecord })));
   document.querySelector('[data-filter-position]')?.addEventListener('change', (event) => { state.filters.position = event.target.value; saveState(); render(); });
   document.querySelector('[data-filter-year]')?.addEventListener('change', (event) => { state.filters.year = event.target.value; saveState(); render(); });
   document.querySelector('[data-search]')?.addEventListener('input', (event) => { state.filters.query = event.target.value; saveState(); renderAndFocus('[data-search]'); });
@@ -861,6 +940,10 @@ function bindCommonActions() {
       const oldStatus = record.status || 'Borrador';
 
       if (action === 'enviar_revision') {
+        if (!canEditRecord(record)) {
+          showToast('Su rol no tiene autorización para modificar esta ficha.');
+          return;
+        }
         record.status = 'En revisión';
         addAuditLog(record.id, 'Envío a revisión (Solicitud de validación)', `${oldStatus} -> En revisión`);
         saveState();
