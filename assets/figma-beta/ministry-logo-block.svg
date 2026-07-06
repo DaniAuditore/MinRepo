@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 161 146" role="img" aria-label="Ministerio de Relaciones Exteriores">
+  <rect width="161" height="146" fill="none"/>
+  <rect x="0" y="0" width="67" height="146" fill="#006cb7"/>
+  <rect x="67" y="0" width="94" height="146" fill="#ef3340"/>
+  <text x="82" y="23" fill="#fff" font-family="Arial, sans-serif" font-size="12" font-weight="700">Ministerio de</text>
+  <text x="82" y="38" fill="#fff" font-family="Arial, sans-serif" font-size="12" font-weight="700">Relaciones</text>
+  <text x="82" y="53" fill="#fff" font-family="Arial, sans-serif" font-size="12" font-weight="700">Exteriores</text>
+  <text x="78" y="136" fill="#fff" font-family="Arial, sans-serif" font-size="9" font-weight="700">Gobierno de Chile</text>
+  <circle cx="32" cy="34" r="16" fill="none" stroke="#fff" stroke-width="3"/>
+  <path d="M20 34h24M32 18v32M23 24c8 7 10 14 0 21M41 24c-8 7-10 14 0 21" stroke="#fff" stroke-width="2" fill="none"/>
+</svg>
