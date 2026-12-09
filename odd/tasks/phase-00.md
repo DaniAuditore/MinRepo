@@ -11,11 +11,11 @@ S5. “Configurar Docker Compose.” Isolated test database, local SonarQube/sca
 S6. “Guardar evidencias reales y sanitizadas.” README and handoff, independent metrics, exact commands and limitations. “CU funcionales implementados durante esta fase: 0.”
 
 ## Tasks
-T1 S1 — inline + read-only source map; auditing; base 54d67ca.
-T2 S2 — inline; pending documentation contract.
-T3 S3 — delegated independent backend unit in isolated worktree; pending. Risk: item 5 (dependencies).
-T4 S4 — delegated independent UI unit in isolated worktree; pending. Risk: item 5 (dependencies).
-T5 S5 — inline after runner interfaces known; pending. Risk: item 5 (CI and environment).
+T1 S1 — inline + read-only map; inventory complete, official source reconciliation blocked; base 54d67ca.
+T2 S2 — inline; instructions, ADRs and provisional matrix written; RF/CP/CT extraction blocked.
+T3 S3 — delegated independent backend in isolated worktree; RED f702a22, HTTP 404 observed. GREEN in progress. Risk: item 5 (dependencies).
+T4 S4 — delegated independent UI in isolated worktree; RED cd96952, two missing-render assertions observed. GREEN in progress. Risk: item 5 (dependencies).
+T5 S5 — inline; pinned Compose/services parse with all profiles, engine unavailable. CI pending. Risk: item 5 (CI and environment).
 T6 S6 — inline plus independent verification for item 5; pending.
 
 ## Log
@@ -833,3 +833,6 @@ No declarar éxito ficticio.
 No detenerte después de presentar un plan: debes materializar la fundación, ejecutar las verificaciones y presentar evidencias reales dentro de los límites establecidos.
 
 Comienza ahora con la auditoría inicial del repositorio. 
+
+L2 — Anonymous HTTPS ref advertisement matched dev/main/prototipoV2; feature did not exist. Human authorized HTTPS without credentials. Unrelated .atl changes preserved. Local history contains July and 2025 documents, not the authoritative SRS/rubric.
+L3 — Parallel backend and frontend use independent isolated worktrees. Parent reproduced and committed both behavioral REDs before authorizing GREEN. Docker client exists; named pipe absent, service stopped. No live DB or gate evidence at this checkpoint.
