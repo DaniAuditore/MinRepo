@@ -12,7 +12,13 @@ from sqlalchemy import Engine
 from app.core.actor import current_account_id
 from app.core.database import get_engine
 from app.records import service
-from app.records.domain import ClassificationRequest, DecisionInput, RequestInput
+from app.records.domain import (
+    ClassificationRequest,
+    DecisionInput,
+    DirectInput,
+    RequestInput,
+    Resolution,
+)
 from app.records.repository import SqlRecordsStore
 from app.records.service import RecordsStore
 
@@ -173,3 +179,70 @@ def decide(
         version_id=result.version_id,
         replayed=result.replayed,
     )
+
+
+class DirectBody(BaseModel):
+    operation_key: UUID
+    name: str | None = None
+    item: str | None = None
+    context: str | None = None
+    reference: str | None = None
+    sensitivity: str | None = None
+    year: int | None = None
+    session_id: UUID | None = None
+
+
+class VersionView(BaseModel):
+    id: UUID
+    year: int
+    session_id: UUID
+    session_label: str
+    work_state: str
+
+
+class ResolutionView(BaseModel):
+    id: UUID
+    name: str
+    item: str
+    context: str
+    reference: str
+    sensitivity: str
+    lifecycle: str
+    locked: bool
+    request_id: UUID | None
+    versions: list[VersionView]
+
+    @classmethod
+    def of(cls, resolution: Resolution) -> "ResolutionView":
+        return cls(
+            **{**vars(resolution), "versions": [vars(v) for v in resolution.versions]}
+        )
+
+
+@router.post("/api/resolutions", status_code=201)
+def create_direct(
+    body: DirectBody, account: Account, run: Run, response: Response
+) -> ResolutionView:
+    data = DirectInput(**body.model_dump(exclude={"operation_key"}))
+    created = run(
+        lambda store: service.create_direct(store, account, body.operation_key, data)
+    )
+    if created.replayed:
+        response.status_code = 200
+    return ResolutionView.of(created.resolution)
+
+
+@router.get("/api/resolutions")
+def list_resolutions(account: Account, run: Run) -> list[ResolutionView]:
+    resolutions = run(lambda store: service.list_resolutions(store, account))
+    return [ResolutionView.of(resolution) for resolution in resolutions]
+
+
+@router.get("/api/resolutions/{resolution_id}")
+def resolution_detail(
+    resolution_id: UUID, account: Account, run: Run
+) -> ResolutionView:
+    resolution = run(
+        lambda store: service.resolution_detail(store, account, resolution_id)
+    )
+    return ResolutionView.of(resolution)

@@ -192,7 +192,25 @@ def approval_sensitivity(data: DecisionInput) -> Sensitivity:
 
 def validate_direct(data: DirectInput) -> ResolutionDraft:
     """RF-06.1/06.2: request minimums plus a fixed sensitivity, all reported."""
-    raise NotImplementedError
+    errors: dict[str, str] = {}
+    draft: RequestDraft | None = None
+    try:
+        draft = validate_request(
+            RequestInput(data.name, data.item, data.context, data.reference, data.year)
+        )
+    except ValidationFailed as error:
+        errors.update(error.fields)
+    if data.sensitivity not in SENSITIVITIES:
+        errors["sensitivity"] = "Fije la sensibilidad baja, media o alta"
+    if errors or draft is None:
+        raise ValidationFailed(errors)
+    return ResolutionDraft(
+        name=draft.name,
+        item=draft.item,
+        context=draft.context,
+        reference=draft.reference,
+        sensitivity=data.sensitivity,  # type: ignore[arg-type]
+    )
 
 
 def can_request_classification(role: Role) -> bool:

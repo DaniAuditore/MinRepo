@@ -16,12 +16,17 @@ from app.records.domain import (
     Period,
     RequestDraft,
     RequestRevision,
+    Resolution,
     ResolutionDraft,
     Sensitivity,
+    VersionSummary,
 )
 
 _REQUEST = (
     "id, author_id, name, item, context, reference, year, session_id, status, revision"
+)
+_RESOLUTION = (
+    "id, name, item, context, reference, sensitivity, lifecycle, locked, request_id"
 )
 _STATUS = {"aprobar": "Aprobada", "devolver": "Devuelta", "rechazar": "Rechazada"}
 
@@ -251,3 +256,70 @@ class SqlRecordsStore:
             {"version": row.id, "actor": actor_id},
         )
         return row.id
+
+    def _resolutions(self, where: str, params: dict[str, object]) -> list[Resolution]:
+        rows = self.connection.execute(
+            text(
+                f"SELECT {_RESOLUTION} FROM resolution WHERE {where} ORDER BY name, id"
+            ),
+            params,
+        ).all()
+        if not rows:
+            return []
+        versions: dict[UUID, list[VersionSummary]] = {row.id: [] for row in rows}
+        for v in self.connection.execute(
+            text(
+                "SELECT v.id, v.resolution_id, v.year, v.session_id, v.work_state, "
+                "s.kind || ' ' || lpad(s.number::text, 2, '0') || '/' || s.year "
+                "AS session_label FROM resolution_version v "
+                "JOIN cdh_session s ON s.id = v.session_id "
+                "WHERE v.resolution_id = ANY(:ids) "
+                "ORDER BY v.year, s.starts_on NULLS LAST, v.created_at"
+            ),
+            {"ids": list(versions)},
+        ):
+            versions[v.resolution_id].append(
+                VersionSummary(
+                    id=v.id,
+                    year=v.year,
+                    session_id=v.session_id,
+                    session_label=v.session_label,
+                    work_state=v.work_state,
+                )
+            )
+        return [
+            Resolution(
+                id=row.id,
+                name=row.name,
+                item=row.item,
+                context=row.context,
+                reference=row.reference,
+                sensitivity=row.sensitivity,
+                lifecycle=row.lifecycle,
+                locked=row.locked,
+                request_id=row.request_id,
+                versions=tuple(versions[row.id]),
+            )
+            for row in rows
+        ]
+
+    def get_resolution(self, resolution_id: UUID) -> Resolution | None:
+        found = self._resolutions("id = :id", {"id": resolution_id})
+        return found[0] if found else None
+
+    def resolution_by_key(self, key: UUID) -> tuple[Resolution, UUID] | None:
+        row = self._one(
+            "SELECT id, created_by FROM resolution WHERE operation_key = :key", key=key
+        )
+        if row is None:
+            return None
+        return self.get_resolution(row.id), row.created_by  # type: ignore[return-value]
+
+    def list_resolutions(
+        self, sensitivities: tuple[Sensitivity, ...]
+    ) -> list[Resolution]:
+        if not sensitivities:
+            return []
+        return self._resolutions(
+            "sensitivity = ANY(:levels)", {"levels": list(sensitivities)}
+        )

@@ -22,10 +22,13 @@ from app.records.domain import (
     ResolutionDraft,
     Sensitivity,
     approval_sensitivity,
+    can_create_directly,
     can_decide_classification,
     can_request_classification,
     validate_decision,
+    validate_direct,
     validate_request,
+    visible_sensitivities,
 )
 
 
@@ -391,18 +394,72 @@ def _record_registration(
     )
 
 
+def _required_period(
+    store: RecordsStore, year: int | None, session_id: UUID | None
+) -> tuple[Period | None, dict[str, str]]:
+    year, session_id, errors = _resolve_period(store, year, session_id)
+    if year is None and "session_id" not in errors:  # a valid session fixes the year
+        errors["year"] = "Indique el año del período"
+    if session_id is None:
+        errors.setdefault("session_id", "Seleccione una sesión existente")
+    if errors:
+        return None, errors
+    return Period(year=year, session_id=session_id), {}  # type: ignore[arg-type]
+
+
 def create_direct(
     store: RecordsStore, account_id: UUID, key: UUID, data: DirectInput
 ) -> Created:
     """CU-06: Dirección creates a classified resolution and its Editable version."""
-    raise NotImplementedError
+    actor = require_actor(store, account_id)
+    if not can_create_directly(actor.role):
+        raise Forbidden(
+            "El alta directa corresponde a Dirección; "
+            "los funcionarios usan la solicitud de clasificación"
+        )
+    existing = store.resolution_by_key(key)
+    if existing is not None:
+        return _replay_creation(existing, actor)
+    errors: dict[str, str] = {}
+    draft: ResolutionDraft | None = None
+    try:
+        draft = validate_direct(data)
+    except ValidationFailed as error:
+        errors.update(error.fields)
+    period, period_errors = _required_period(store, data.year, data.session_id)
+    errors.update(period_errors)
+    if errors or draft is None or period is None:
+        raise ValidationFailed(errors)
+    resolution_id = store.insert_resolution(draft, actor.id, None, key)
+    if resolution_id is None:  # a concurrent retry with the same key committed first
+        return _replay_creation(store.resolution_by_key(key), actor)  # type: ignore[arg-type]
+    version_id = store.insert_version(resolution_id, period, actor.id)
+    if version_id is None:
+        raise Conflict("Ya existe una versión para ese período")
+    _record_registration(store, actor, resolution_id, version_id, draft, period, None)
+    return Created(store.get_resolution(resolution_id), replayed=False)  # type: ignore[arg-type]
+
+
+def _replay_creation(existing: tuple[Resolution, UUID], actor: Actor) -> Created:
+    resolution, created_by = existing
+    if created_by != actor.id:
+        raise Conflict("La clave de operación ya se usó para otra alta")
+    return Created(resolution, replayed=True)
 
 
 def list_resolutions(store: RecordsStore, account_id: UUID) -> list[Resolution]:
-    raise NotImplementedError
+    """Minimal authorized list to operate F03; filtering happens in the query."""
+    actor = require_actor(store, account_id)
+    return store.list_resolutions(visible_sensitivities(actor.role))
 
 
 def resolution_detail(
     store: RecordsStore, account_id: UUID, resolution_id: UUID
 ) -> Resolution:
-    raise NotImplementedError
+    actor = require_actor(store, account_id)
+    resolution = store.get_resolution(resolution_id)
+    if resolution is None or resolution.sensitivity not in visible_sensitivities(
+        actor.role
+    ):
+        raise NotFound("La resolución no existe")
+    return resolution

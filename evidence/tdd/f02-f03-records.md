@@ -67,3 +67,25 @@ uv run --locked pytest tests/integration/test_records_intake.py -k "concurrent o
   return 500. Afterwards the request is still `Pendiente` and there are 0
   resolutions, versions, decisions and audit events.
 - BDD includes the official Annex C scenario `@CU05 @CT02` word for word (p. 86).
+
+## Cycle 3: CU-06 direct creation and minimal consultation (CP-06-01..03)
+
+RED `0b19ea0`:
+
+```text
+uv run --locked pytest tests/unit/test_records_direct_service.py \
+  tests/integration/test_records_direct.py tests/bdd/steps/test_cu06_crear_resolucion.py -q
+18 failed, 1 passed in 1.49s
+```
+
+Failure reasons: 10 `NotImplementedError`, HTTP 404 on `/api/resolutions`.
+The one passing test was the single-origin database constraint that `0004`
+already enforces (it guards against regressions; it was not a RED target).
+
+GREEN: first run 1 failed, 145 passed. A nonexistent session also reported a
+spurious missing `year`. After fixing that: `uv run --locked pytest -q` -> **146 passed in 4.35s**.
+
+The resolution list is filtered in the SQL query by the sensitivities the role
+may consult (Dirección/Funcionario all, ACADE low/medium). Pregrado gets
+nothing until F04 provides assignments. This minimal consultation does **not**
+complete CU-03.
