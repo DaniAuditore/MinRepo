@@ -21,6 +21,7 @@ from app.records.domain import (
     Resolution,
     ResolutionDraft,
     Sensitivity,
+    VersionSummary,
     approval_sensitivity,
     can_create_directly,
     can_decide_classification,
@@ -84,6 +85,8 @@ class RecordsStore(ActorSource, Protocol):
     def resolution_by_key(self, key: UUID) -> tuple[Resolution, UUID] | None: ...
 
     def get_resolution(self, resolution_id: UUID) -> Resolution | None: ...
+
+    def lock_resolution(self, resolution_id: UUID) -> Resolution | None: ...
 
     def list_resolutions(
         self, sensitivities: tuple[Sensitivity, ...]
@@ -463,3 +466,14 @@ def resolution_detail(
     ):
         raise NotFound("La resolución no existe")
     return resolution
+
+
+def add_period(
+    store: RecordsStore,
+    account_id: UUID,
+    resolution_id: UUID,
+    year: int | None,
+    session_id: UUID | None,
+) -> VersionSummary:
+    """CU-07: add an Editable version for a new year/session of a resolution."""
+    raise NotImplementedError

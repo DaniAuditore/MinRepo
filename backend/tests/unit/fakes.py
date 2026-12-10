@@ -268,3 +268,10 @@ class FakeRecordsStore(FakeActors):
         self, sensitivities: tuple[Sensitivity, ...]
     ) -> list[Resolution]:
         return [r for r in self.resolutions.values() if r.sensitivity in sensitivities]
+
+    lock_resolution = get_resolution
+
+    def set_resolution(self, resolution_id: UUID, **changes: object) -> None:
+        self.resolutions[resolution_id] = replace(
+            self.resolutions[resolution_id], **changes
+        )
