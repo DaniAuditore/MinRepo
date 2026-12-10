@@ -89,3 +89,25 @@ The resolution list is filtered in the SQL query by the sensitivities the role
 may consult (Dirección/Funcionario all, ACADE low/medium). Pregrado gets
 nothing until F04 provides assignments. This minimal consultation does **not**
 complete CU-03.
+
+## Cycle 4: CU-07 period versions (CP-07-01..04)
+
+RED `011f2d5`:
+
+```text
+uv run --locked pytest tests/unit/test_records_period_service.py \
+  tests/integration/test_records_period.py tests/bdd/steps/test_cu07_agregar_version.py -q
+19 failed, 2 passed in 1.88s
+```
+
+Failure reasons: 10 `NotImplementedError` and HTTP 404 on
+`/api/resolutions/{id}/versions`. The two passing tests are database guards
+already enforced by `0004`/`0003`: unique resolution/year/session, a year
+coherent with its session, and no session year change while versions
+reference it.
+
+GREEN: `uv run --locked pytest -q` -> **167 passed in 5.12s**. The resolution
+row is locked (`FOR UPDATE`) before the blocked check and the insert. A
+duplicate period resolves through the unique constraint
+(`ON CONFLICT ... DO NOTHING`) and the API answers 409. Earlier versions and
+their first revisions stay byte-for-byte identical (row snapshot comparison).

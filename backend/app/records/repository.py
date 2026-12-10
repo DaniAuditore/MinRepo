@@ -303,6 +303,16 @@ class SqlRecordsStore:
             for row in rows
         ]
 
+    def lock_resolution(self, resolution_id: UUID) -> Resolution | None:
+        if (
+            self._one(
+                "SELECT 1 FROM resolution WHERE id = :id FOR UPDATE", id=resolution_id
+            )
+            is None
+        ):
+            return None
+        return self.get_resolution(resolution_id)
+
     def get_resolution(self, resolution_id: UUID) -> Resolution | None:
         found = self._resolutions("id = :id", {"id": resolution_id})
         return found[0] if found else None

@@ -23,9 +23,11 @@ from app.records.domain import (
     Sensitivity,
     VersionSummary,
     approval_sensitivity,
+    can_add_period,
     can_create_directly,
     can_decide_classification,
     can_request_classification,
+    is_blocked,
     validate_decision,
     validate_direct,
     validate_request,
@@ -476,4 +478,39 @@ def add_period(
     session_id: UUID | None,
 ) -> VersionSummary:
     """CU-07: add an Editable version for a new year/session of a resolution."""
-    raise NotImplementedError
+    actor = require_actor(store, account_id)
+    if not can_add_period(actor.role):
+        raise Forbidden(
+            "Solo Dirección y funcionarios agregan períodos; el acceso de lectura "
+            "o una tarea de edición no habilitan esta operación"
+        )
+    resolution = store.lock_resolution(resolution_id)
+    if resolution is None or resolution.sensitivity not in visible_sensitivities(
+        actor.role
+    ):
+        raise NotFound("La resolución no existe")
+    if is_blocked(resolution):
+        raise Conflict("La resolución está bloqueada: no admite nuevos períodos")
+    period, errors = _required_period(store, year, session_id)
+    if errors or period is None:
+        raise ValidationFailed(errors)
+    version_id = store.insert_version(resolution.id, period, actor.id)
+    if version_id is None:
+        raise Conflict("Ya existe una versión para esa resolución, año y sesión")
+    store.record(
+        actor.id,
+        AuditEntry(
+            "resolution_version.created",
+            "resolution_version",
+            version_id,
+            None,
+            {
+                "resolution_id": str(resolution.id),
+                "year": period.year,
+                "session_id": str(period.session_id),
+                "work_state": "Editable",
+            },
+        ),
+    )
+    updated = store.get_resolution(resolution.id)
+    return next(v for v in updated.versions if v.id == version_id)  # type: ignore[union-attr]

@@ -246,3 +246,20 @@ def resolution_detail(
         lambda store: service.resolution_detail(store, account, resolution_id)
     )
     return ResolutionView.of(resolution)
+
+
+class PeriodBody(BaseModel):
+    year: int | None = None
+    session_id: UUID | None = None
+
+
+@router.post("/api/resolutions/{resolution_id}/versions", status_code=201)
+def add_period(
+    resolution_id: UUID, body: PeriodBody, account: Account, run: Run
+) -> VersionView:
+    version = run(
+        lambda store: service.add_period(
+            store, account, resolution_id, body.year, body.session_id
+        )
+    )
+    return VersionView(**vars(version))
