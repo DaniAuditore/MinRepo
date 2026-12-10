@@ -15,8 +15,8 @@ T1 S1 — inline + read-only map; inventory complete, official source reconcilia
 T2 S2 — inline; instructions, six ADRs and provisional matrix in d534495; RF/CP/CT extraction blocked.
 T3 S3 — isolated backend writer then parent recovery/verification; RED f702a22; GREEN 688bd6d; 11 unit, 2 real integration, 1 infrastructure BDD passed. Risk: item 5 (dependencies).
 T4 S4 — isolated UI writer; RED cd96952; GREEN 4c31950; 5 render tests plus real browser available/unavailable; visual asset and structure refactor 82ca2aa. Risk: item 5 (dependencies).
-T5 S5 — inline; aa590ce pins Compose, CI and scanner; Compose/PG checked live. Local Sonar check in progress; hosted CI not run. Risk: item 5 (CI and environment).
-T6 S6 — inline integration/evidence plus independent verification for item 5; closing checks in progress.
+T5 S5 — inline; aa590ce pins Compose, CI and scanner; Compose/PG and local Sonar checked live at afd9cea. Gate PASSED; hosted CI not run. Risk: item 5 (CI and environment).
+T6 S6 — inline integration/evidence plus independent verification for item 5; 2df4580 runbook; afd9cea adds independently probed liveness boundary. Recheck closed, live Sonar evidence in evidence/sonarqube/baseline.md. Native candidate review subject to separate consent.
 
 ## Log
 L1 — Original request follows.
@@ -837,3 +837,4 @@ Comienza ahora con la auditoría inicial del repositorio.
 L2 — Anonymous HTTPS ref advertisement matched dev/main/prototipoV2; feature did not exist. Human authorized HTTPS without credentials. Unrelated .atl changes preserved. Local history contains July and 2025 documents, not the authoritative SRS/rubric.
 L3 — Parallel backend and frontend use independent isolated worktrees. Parent reproduced and committed both behavioral REDs before authorizing GREEN. Docker client exists; named pipe absent, service stopped. No live DB or gate evidence at this checkpoint.
 L4 — User: “continua”. After a worker usage limit, parent recovered its uncommitted backend implementation, checked both unit locks and exercised actual PostgreSQL. Docker Desktop started without elevation; live migration, Spanish BDD and browser-to-API success/failure observed. Hosted CI was not run; no push.
+L5 — User: “continua”. Isolated SonarQube/CLI completed analysis at afd9cea. Independent review corrected Python patch-pin attribution and documented the contemporaneous pre-GREEN integration run; final integration: 3 passed. Generated lockfiles excluded, >400 authored changed lines; no publication requested. Source authority remains unavailable.
