@@ -60,7 +60,7 @@ def test_identity_storage_enforces_roles_and_preserves_baseline_on_downgrade(
     db = test_db_connection
     config = Config("alembic.ini")
     config.attributes["connection"] = db
-    command.upgrade(config, "head")
+    command.upgrade(config, "0002_identity")
     assert {"account", "auth_session", "audit_event"} <= set(
         inspect(db).get_table_names()
     )
@@ -78,3 +78,73 @@ def test_identity_storage_enforces_roles_and_preserves_baseline_on_downgrade(
     )
     command.downgrade(config, "0001_baseline")
     assert inspect(db).get_table_names() == ["alembic_version"]
+
+
+def test_identity_references_and_temporal_bounds(
+    test_db_connection: Connection,
+) -> None:
+    db = test_db_connection
+    config = Config("alembic.ini")
+    config.attributes["connection"] = db
+    command.upgrade(config, "0002_identity")
+    sql = db.exec_driver_sql
+    fks = sql("""SELECT conrelid::regclass::text, confrelid::regclass::text, confdeltype
+                 FROM pg_constraint WHERE contype = 'f' AND conrelid IN
+                 ('auth_session'::regclass, 'audit_event'::regclass)""").all()
+    assert set(fks) == {
+        ("auth_session", "account", "r"),
+        ("audit_event", "account", "r"),
+    }
+
+    def snapshot():
+        return tuple(
+            sql(f"SELECT to_jsonb(t)::text FROM {table} t ORDER BY 1").scalars().all()
+            for table in ("account", "auth_session", "audit_event")
+        )
+
+    def rejected(statement, params, sqlstate):
+        before = snapshot()
+        with pytest.raises(IntegrityError) as error, db.begin_nested():
+            db.execute(text(statement), params)
+        assert error.value.orig.sqlstate == sqlstate
+        assert snapshot() == before
+
+    before = snapshot()
+    transaction = db.begin_nested()
+    sql("""INSERT INTO account(identifier, role, password_hash) VALUES
+           ('owner','Funcionario','synthetic'), ('actor','ACADE','synthetic'),
+           ('intern','Pregrado','synthetic')""")
+    insert = """INSERT INTO auth_session(digest,account_id,issued_at,expires_at)
+                SELECT :digest,id,now(),now()+:delta * interval '1 microsecond'
+                FROM account WHERE identifier='owner'"""
+    key = bytes(range(32))
+    db.execute(text(insert), {"digest": key, "delta": 1})
+    sql("""INSERT INTO audit_event(actor_id,action,object_type,object_id)
+           SELECT a.id,'created','account',o.id FROM account a, account o
+           WHERE a.identifier='actor' AND o.identifier='owner'""")
+    assert sql("""SELECT s.digest, a.identifier, e.action, o.identifier,
+                         e.changes, s.revoked_at, s.expires_at > s.issued_at
+                  FROM audit_event e JOIN account a ON a.id=e.actor_id
+                  JOIN account o ON o.id=e.object_id JOIN auth_session s ON s.account_id=o.id
+               """).one() == (key, "actor", "created", "owner", {}, None, True)
+    for length in (0, 31, 33):
+        rejected(insert, {"digest": bytes(length), "delta": 1}, "23514")
+    for delta in (-1, 0):
+        rejected(insert, {"digest": bytes(32), "delta": delta}, "23514")
+    rejected(insert, {"digest": key, "delta": 1}, "23505")
+    for identifier in ("owner", "actor"):
+        rejected(
+            "DELETE FROM account WHERE identifier=:id", {"id": identifier}, "23503"
+        )
+    transaction.rollback()
+    assert snapshot() == before
+
+
+def test_fresh_identity_downgrade(test_db_connection: Connection) -> None:
+    db = test_db_connection
+    config = Config("alembic.ini")
+    config.attributes["connection"] = db
+    command.upgrade(config, "0002_identity")
+    command.downgrade(config, "0001_baseline")
+    assert inspect(db).get_table_names() == ["alembic_version"]
+    assert MigrationContext.configure(db).get_current_revision() == "0001_baseline"

@@ -4,6 +4,8 @@ Checked `feature/avance-02` at `efacc928d7e5b062fcc51fbff48fb2955c4165f8`. The t
 
 F01 storage checkpoint: [observed PostgreSQL RED/GREEN](../../evidence/integration/identity-storage.md). RED `5b7bb66` precedes `0002_identity`: account, digest-only session and audit tables, with tested downgrade. Backend regression: 16 passed, one existing deprecation warning. This is storage infrastructure, not working login, administrative authorization or successful audit. F01 BDD, UI, concurrency, coverage and Sonar remain pending.
 
+Independent verification at `25cebf9` confirmed digest length, expiry boundary, duplicate rejection, foreign keys, unchanged data after failed writes, rollback and fresh downgrade. The native review of that revision was approved and acknowledged. Its regression probes now run in the repository: four migration tests and 18 backend tests passed on isolated PostgreSQL, with the existing test-client warning. Downgrade **drops** identity and audit data: a reversible schema is not a data recovery plan. Never run this verification against development or a populated deployment. Next: secure bootstrap, authentication and session lifecycle. Permission to push **subsequent** F01 commits to `origin/feature/avance-02` supersedes the previous local-only instruction, not the ban on publishing the original sources.
+
 ## Historical Phase 00 handoff
 
 Branch `feature/avance-02`; base `54d67ca945672eb5e3e2c817bdef1437253b47e8`; first tracking commit `10c6c0d`. Use `git rev-parse HEAD` for the exact checkout (a commit cannot contain its own SHA). No push or merge.
