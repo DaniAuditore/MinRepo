@@ -4,7 +4,7 @@ from pytest_bdd import scenarios, then, when
 
 from app.main import app
 
-scenarios("health.feature")
+scenarios("../features/health.feature")
 
 
 @when("consulto el recurso de salud de la API", target_fixture="response")

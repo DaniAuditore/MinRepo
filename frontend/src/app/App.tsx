@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { getHealth } from './health'
-import './shell.css'
+import { getHealth } from '../api/health'
+import '../styles/shell.css'
 
 const messages = {
   checking: 'Comprobando la API…',

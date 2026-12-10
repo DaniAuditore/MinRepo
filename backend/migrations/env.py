@@ -1,7 +1,7 @@
 from alembic import context
 from sqlalchemy import Connection
 
-from app.database import database_engine
+from app.core.database import database_engine
 
 
 def migrate(connection: Connection | None = None) -> None:

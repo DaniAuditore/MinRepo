@@ -1,5 +1,6 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
+import { fileURLToPath } from 'node:url'
 
 const port = process.env.PSMR_API_PORT ?? '8000'
 if (!/^[1-9]\d{0,4}$/.test(port) || Number(port) > 65535) {
@@ -16,7 +17,7 @@ export default defineConfig({
     unstubGlobals: true,
     coverage: {
       provider: 'v8',
-      reporter: ['text', 'lcov'],
+      reporter: ['text', ['lcov', { projectRoot: fileURLToPath(new URL('../', import.meta.url)) }]],
       reportsDirectory: 'coverage',
       include: ['src/**/*.{ts,tsx}'],
     },

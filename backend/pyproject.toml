@@ -28,3 +28,7 @@ python-downloads = "never"
 pythonpath = ["."]
 testpaths = ["tests"]
 markers = ["infraestructura: infrastructure contract, not a business use case"]
+
+[tool.coverage.run]
+relative_files = true
+branch = true

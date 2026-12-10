@@ -1,6 +1,6 @@
 import pytest
 
-from app.database import database_engine
+from app.core.database import database_engine
 
 
 def test_sync_engine_uses_configured_database(monkeypatch: pytest.MonkeyPatch) -> None:
