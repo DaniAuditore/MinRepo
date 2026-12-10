@@ -1,6 +1,6 @@
 # Domain constraints to validate before implementation
 
-**Status:** design inputs explicitly named in the phase brief, **not** an extraction of the missing SRS. No rule in this table is implemented by Phase 00. Do not fill in the access matrix, transitions or edge cases by inference.
+**Status:** F00 implemented none of these rules. The delivered SRS is now available; see the [source-linked matrix](../traceability/avance-02.md). Enforce a rule only where the required object and state exist. Missing authorization facts must not grant access.
 
 | Concern | Boundary to preserve |
 |---|---|
@@ -14,4 +14,8 @@
 | Visibility | Global audit is restricted to Dirección. Object history uses **current** object permissions. CU-16 counts authorized certified content, not all rows. |
 | Integrity | Use timezone-aware timestamps, database constraints and atomic mutation/audit. Plan for historical correction without overwriting certified evidence. |
 
-Before F01, extract authoritative alternatives, denial behavior, transitions, actor/object matrix and audit fields with body/diagram references. Missing details are unknown, not implementation defaults.
+F01 boundaries (SRS §§2.3–2.5, pp. 7–9; RF-01/02 p. 10; RN-13 p. 21; RNF-05 p. 23; CU-01/02 pp. 29–30; CU-23 p. 51; D.6 pp. 91–92):
+
+- Dirección and Funcionario may consult all sensitivities; ACADE low/medium; Pregrado only low with authorized assignment. Consultation is not write permission. Even Dirección needs an active compatible task and Editable state to edit. Do not implement resolution or task endpoints in F01.
+- Only Dirección administers accounts. Protect the last **active** Dirección, not all self-deactivations. Preserve identity and prior authorship. Revoking access is not a substitute for task suspension.
+- Business audit identifies actor, time, action, object identity and required reason, without credentials. An unsuccessful transaction must not produce a success event. Future object-history access uses current permissions.

@@ -1,4 +1,8 @@
-# Phase 00 handoff — operational foundation, source reconciliation blocked
+# F01 in progress — F00 source reconciliation closed
+
+Checked `feature/avance-02` at `efacc928d7e5b062fcc51fbff48fb2955c4165f8`. The two private local sources are available. The PDF has 99 physical pages, revision 1.2 dated 25/09/2026 and 24 CU. Source hashes and the actual rubric filename are in the [inventory](../requirements/source-inventory.md). The [traceability matrix](../traceability/avance-02.md) now cites eleven CU. This supersedes the source-absence statements in the historical F00 handoff below. No F01 business tests passed at this checkpoint; **0/24 complete**. Next: security design and observed RED/GREEN cycles on this branch. Do not start F02.
+
+## Historical Phase 00 handoff
 
 Branch `feature/avance-02`; base `54d67ca945672eb5e3e2c817bdef1437253b47e8`; first tracking commit `10c6c0d`. Use `git rev-parse HEAD` for the exact checkout (a commit cannot contain its own SHA). No push or merge.
 

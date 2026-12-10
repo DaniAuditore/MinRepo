@@ -12,4 +12,4 @@ Phase 00 builds the first infrastructure slice of the final product. It delivers
 
 Ten complete cases out of 24 = **41.67%**. Complete CU-16 only if all obligations, including counts of authorized certified content, are verified: 11/24 = **45.83%**. Partial cases count as zero. Remaining semester scope is deferred, not removed.
 
-**Source gap:** obtain the original September SRS and evaluation rubric through an authorized local path. Check revision/date, body pagination, tables, diagrams and Annex C against extracted text. Record per-row citations; do not commit the documents by default.
+**Source gap closed locally:** the [inventory](../requirements/source-inventory.md) identifies the delivered authorities and the [matrix](../traceability/avance-02.md) links the eleven target/dependency rows to their pages. Do not commit the originals. A verified citation is not a completed CU.
