@@ -14,7 +14,7 @@ dependencies = [
 [dependency-groups]
 dev = [
     "httpx>=0.28,<1",
-    "pytest>=8,<10",
+    "pytest>=8,<9",
     "pytest-bdd>=8,<9",
     "pytest-cov>=6,<8",
     "ruff>=0.9,<1",
@@ -27,3 +27,4 @@ python-downloads = "never"
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+markers = ["infraestructura: infrastructure contract, not a business use case"]
