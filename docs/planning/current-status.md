@@ -25,3 +25,12 @@ Debt: reconcile both official documents before F01; verify compatibility before 
 Final tested runtime revision: `afd9cea6de55c92eaa6d7be3ed6ddb1d0b83bbbb`. [Local Sonar evidence](../../evidence/sonarqube/baseline.md): gate PASSED, both coverage reports imported, 85.1% overall coverage. No new-code percentages on the initial baseline. Independent recheck closed the interpreter-pin and evidence chronology findings. The official source reconciliation is the remaining functional-documentation blocker.
 
 The verification containers were stopped, not purged. On the original Windows account, resume the existing dashboard from the repo root with `docker compose --env-file "$env:LOCALAPPDATA\PSMR\phase00-10c6c0d\compose.env" -p psmr-f00-10c6c0d --profile quality up -d sonar`. That user-local directory holds the instance configuration and the account-bound encrypted `local-admin.clixml`; do not publish or log either. A fresh clone on any other machine should follow the README rather than use that path. The scanner token was revoked. The two temporary implementation worktrees were removed; historical branches remain unchanged.
+
+## Final review and follow-ups
+
+The infrastructure slice through `784d01b` was approved and acknowledged after four review lenses, with no blocking findings. This does not authorize publication. Ten advisory findings remain for subsequent work:
+
+- **Local credentials:** keep real `.env` files outside the checkout when scanning (as in the measured run); the scanner currently mounts the whole checkout read-only. Replace all example passwords before first startup. Use three distinct passwords and repeat the corresponding value exactly in each URL.
+- **Environment isolation:** use a unique Compose project name and free ports per checkout. The current PostgreSQL readiness probe checks a local socket; it does not establish that TCP authentication works. The recorded migration exercises the real TCP connection.
+- **CI evidence:** retain LCOV when a later build fails, detect missing reports rather than treating upload warnings as success, and align the API step label with the actual commands.
+- **Liveness evidence:** the regression proves HTTP responses do not require a *successful* database connection. It does not instrument attempts or test configuration at import time in a fresh Python process.
