@@ -3,7 +3,12 @@ from typing import Literal
 from fastapi import FastAPI
 from pydantic import BaseModel
 
+from app.cdh_sessions.api import router as cdh_sessions_router
+from app.core.errors import DomainError, domain_error_response
+
 app = FastAPI()
+app.add_exception_handler(DomainError, domain_error_response)
+app.include_router(cdh_sessions_router)
 
 
 class Health(BaseModel):
