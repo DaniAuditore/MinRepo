@@ -34,3 +34,36 @@ uv run --locked ruff check .   -> All checks passed!
 CP-16-05 (certified counts) and CP-09-07 (confirmed dates before certifying)
 are **not** verified: certification (CU-09/CU-11) does not exist. `dates_confirmed`
 prepares RF-16.3 as a unit-tested rule only. CU-16 stays **partial**.
+
+## Cycle 2: CU-04 requests and CU-05 decisions (CP-04-01..04, CP-05-01..06, CT-02)
+
+RED `45f6abb`:
+
+```text
+uv run --locked pytest tests/unit/test_records_rules.py \
+  tests/unit/test_records_intake_service.py tests/integration/test_records_intake.py \
+  tests/bdd/steps/test_cu04_solicitar_clasificacion.py \
+  tests/bdd/steps/test_cu05_resolver_clasificacion.py -q
+63 failed in 2.58s
+```
+
+Dominant failure reasons: 37 `NotImplementedError`, HTTP 404 for the
+`/api/classification-requests` routes, and missing F03 tables.
+
+GREEN:
+
+```text
+uv run --locked pytest tests/unit -q          -> 77 passed
+uv run --locked pytest -q                     -> 127 passed in 3.60s
+uv run --locked pytest tests/integration/test_records_intake.py -k "concurrent or failure"
+                                              -> 2 passed (repeated 5 times, 5/5)
+```
+
+- CT-02 concurrency uses two independent PostgreSQL transactions: the test
+  waits until `pg_stat_activity` shows the second approval blocked on the row
+  lock, commits the first, then checks: one resolution, one version, one
+  decision, second result `replayed`.
+- Atomicity: a forced failure while auditing the version makes the HTTP call
+  return 500. Afterwards the request is still `Pendiente` and there are 0
+  resolutions, versions, decisions and audit events.
+- BDD includes the official Annex C scenario `@CU05 @CT02` word for word (p. 86).

@@ -1,8 +1,253 @@
-"""PostgreSQL store for F03 (not implemented yet)."""
+"""PostgreSQL store for F03. Row locks serialize decisions on one request."""
 
-from sqlalchemy import Connection
+from uuid import UUID
+
+from sqlalchemy import Connection, Row, text
+
+from app.cdh_sessions.domain import CdhSession
+from app.cdh_sessions.repository import session_from_row
+from app.core.actor import Actor
+from app.core.audit import AuditEntry, write_audit
+from app.core.sql_actor import load_active_actor
+from app.records.domain import (
+    ClassificationRequest,
+    Decision,
+    DecisionKind,
+    Period,
+    RequestDraft,
+    RequestRevision,
+    ResolutionDraft,
+    Sensitivity,
+)
+
+_REQUEST = (
+    "id, author_id, name, item, context, reference, year, session_id, status, revision"
+)
+_STATUS = {"aprobar": "Aprobada", "devolver": "Devuelta", "rechazar": "Rechazada"}
+
+
+def _request(row: Row) -> ClassificationRequest:
+    return ClassificationRequest(
+        id=row.id,
+        author_id=row.author_id,
+        name=row.name,
+        item=row.item,
+        context=row.context,
+        reference=row.reference,
+        year=row.year,
+        session_id=row.session_id,
+        status=row.status,
+        revision=row.revision,
+    )
 
 
 class SqlRecordsStore:
     def __init__(self, connection: Connection) -> None:
         self.connection = connection
+
+    def _one(self, sql: str, **params: object) -> Row | None:
+        return self.connection.execute(text(sql), params).one_or_none()
+
+    def load_active_actor(self, account_id: UUID) -> Actor | None:
+        return load_active_actor(self.connection, account_id)
+
+    def record(self, actor_id: UUID, entry: AuditEntry) -> None:
+        write_audit(self.connection, actor_id, entry)
+
+    def get_session(self, session_id: UUID) -> CdhSession | None:
+        row = self._one(
+            "SELECT id, kind, number, year, topic, date_status, starts_on, ends_on, "
+            "revision FROM cdh_session WHERE id = :id FOR SHARE",
+            id=session_id,
+        )
+        return None if row is None else session_from_row(row)
+
+    # Classification requests -------------------------------------------------
+
+    def request_by_key(self, key: UUID) -> ClassificationRequest | None:
+        row = self._one(
+            f"SELECT {_REQUEST} FROM classification_request WHERE operation_key = :key",
+            key=key,
+        )
+        return None if row is None else _request(row)
+
+    def _snapshot(self, request: ClassificationRequest, actor_id: UUID) -> None:
+        self.connection.execute(
+            text(
+                "INSERT INTO classification_request_revision (request_id, revision, "
+                "name, item, context, reference, year, session_id, submitted_by) "
+                "VALUES (:id, :revision, :name, :item, :context, :reference, :year, "
+                ":session_id, :actor)"
+            ),
+            {**vars(request), "actor": actor_id},
+        )
+
+    def insert_request(
+        self, draft: RequestDraft, author_id: UUID, key: UUID
+    ) -> ClassificationRequest | None:
+        row = self._one(
+            "INSERT INTO classification_request (operation_key, author_id, name, item, "
+            "context, reference, year, session_id) VALUES (:key, :author, :name, "
+            ":item, :context, :reference, :year, :session_id) "
+            f"ON CONFLICT (operation_key) DO NOTHING RETURNING {_REQUEST}",
+            key=key,
+            author=author_id,
+            **vars(draft),
+        )
+        if row is None:
+            return None
+        request = _request(row)
+        self._snapshot(request, author_id)
+        return request
+
+    def lock_request(self, request_id: UUID) -> ClassificationRequest | None:
+        row = self._one(
+            f"SELECT {_REQUEST} FROM classification_request WHERE id = :id FOR UPDATE",
+            id=request_id,
+        )
+        return None if row is None else _request(row)
+
+    def get_request(self, request_id: UUID) -> ClassificationRequest | None:
+        row = self._one(
+            f"SELECT {_REQUEST} FROM classification_request WHERE id = :id",
+            id=request_id,
+        )
+        return None if row is None else _request(row)
+
+    def request_history(
+        self, request_id: UUID
+    ) -> tuple[tuple[RequestRevision, ...], tuple[Decision, ...]]:
+        revisions = self.connection.execute(
+            text(
+                "SELECT revision, name, item, context, reference, year, session_id, "
+                "submitted_at FROM classification_request_revision "
+                "WHERE request_id = :id ORDER BY revision"
+            ),
+            {"id": request_id},
+        )
+        decisions = self.connection.execute(
+            text(
+                "SELECT request_revision, decision, observation, decided_by, decided_at "
+                "FROM classification_decision WHERE request_id = :id "
+                "ORDER BY decided_at, request_revision"
+            ),
+            {"id": request_id},
+        )
+        return (
+            tuple(RequestRevision(**row._mapping) for row in revisions),
+            tuple(Decision(**row._mapping) for row in decisions),
+        )
+
+    def list_requests(self, author_id: UUID | None) -> list[ClassificationRequest]:
+        rows = self.connection.execute(
+            text(
+                f"SELECT {_REQUEST} FROM classification_request "
+                "WHERE CAST(:author AS uuid) IS NULL OR author_id = :author "
+                "ORDER BY created_at, id"
+            ),
+            {"author": author_id},
+        )
+        return [_request(row) for row in rows]
+
+    def correct_request(
+        self, request_id: UUID, draft: RequestDraft, actor_id: UUID
+    ) -> ClassificationRequest:
+        row = self._one(
+            "UPDATE classification_request SET name = :name, item = :item, "
+            "context = :context, reference = :reference, year = :year, "
+            "session_id = :session_id, status = 'Pendiente', revision = revision + 1, "
+            f"updated_at = now() WHERE id = :id RETURNING {_REQUEST}",
+            id=request_id,
+            **vars(draft),
+        )
+        request = _request(row)  # type: ignore[arg-type]
+        self._snapshot(request, actor_id)
+        return request
+
+    def save_decision(
+        self,
+        request: ClassificationRequest,
+        kind: DecisionKind,
+        actor_id: UUID,
+        observation: str | None,
+        sensitivity: Sensitivity | None,
+        period: Period | None,
+    ) -> ClassificationRequest:
+        self.connection.execute(
+            text(
+                "INSERT INTO classification_decision (request_id, request_revision, "
+                "decision, observation, sensitivity, year, session_id, decided_by) "
+                "VALUES (:id, :revision, :decision, :observation, :sensitivity, :year, "
+                ":session_id, :actor)"
+            ),
+            {
+                "id": request.id,
+                "revision": request.revision,
+                "decision": _STATUS[kind],
+                "observation": observation,
+                "sensitivity": sensitivity,
+                "year": period and period.year,
+                "session_id": period and period.session_id,
+                "actor": actor_id,
+            },
+        )
+        row = self._one(
+            "UPDATE classification_request SET status = :status, updated_at = now() "
+            f"WHERE id = :id RETURNING {_REQUEST}",
+            id=request.id,
+            status=_STATUS[kind],
+        )
+        return _request(row)  # type: ignore[arg-type]
+
+    def approval_of(self, request_id: UUID) -> tuple[UUID, UUID] | None:
+        row = self._one(
+            "SELECT r.id AS resolution_id, v.id AS version_id FROM resolution r "
+            "JOIN resolution_version v ON v.resolution_id = r.id "
+            "WHERE r.request_id = :id ORDER BY v.created_at, v.id LIMIT 1",
+            id=request_id,
+        )
+        return None if row is None else (row.resolution_id, row.version_id)
+
+    # Resolutions and period versions ------------------------------------------
+
+    def insert_resolution(
+        self,
+        draft: ResolutionDraft,
+        actor_id: UUID,
+        request_id: UUID | None,
+        key: UUID | None,
+    ) -> UUID | None:
+        row = self._one(
+            "INSERT INTO resolution (request_id, operation_key, name, item, context, "
+            "reference, sensitivity, created_by) VALUES (:request_id, :key, :name, "
+            ":item, :context, :reference, :sensitivity, :actor) "
+            "ON CONFLICT DO NOTHING RETURNING id",
+            request_id=request_id,
+            key=key,
+            actor=actor_id,
+            **vars(draft),
+        )
+        return None if row is None else row.id
+
+    def insert_version(
+        self, resolution_id: UUID, period: Period, actor_id: UUID
+    ) -> UUID | None:
+        row = self._one(
+            "INSERT INTO resolution_version (resolution_id, year, session_id, "
+            "created_by) VALUES (:resolution, :year, :session, :actor) "
+            "ON CONFLICT ON CONSTRAINT resolution_version_period DO NOTHING RETURNING id",
+            resolution=resolution_id,
+            year=period.year,
+            session=period.session_id,
+            actor=actor_id,
+        )
+        if row is None:
+            return None
+        self.connection.execute(
+            text(
+                "INSERT INTO version_revision (version_id, number, author_id) "
+                "VALUES (:version, 1, :actor)"
+            ),
+            {"version": row.id, "actor": actor_id},
+        )
+        return row.id

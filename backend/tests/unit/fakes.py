@@ -151,6 +151,8 @@ class FakeRecordsStore(FakeActors):
     def lock_request(self, request_id: UUID) -> ClassificationRequest | None:
         return self.requests.get(request_id)
 
+    get_request = lock_request
+
     def request_history(
         self, request_id: UUID
     ) -> tuple[tuple[RequestRevision, ...], tuple[Decision, ...]]:
