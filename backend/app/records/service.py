@@ -13,10 +13,12 @@ from app.records.domain import (
     Decision,
     DecisionInput,
     DecisionKind,
+    DirectInput,
     Period,
     RequestDraft,
     RequestInput,
     RequestRevision,
+    Resolution,
     ResolutionDraft,
     Sensitivity,
     approval_sensitivity,
@@ -76,6 +78,14 @@ class RecordsStore(ActorSource, Protocol):
         self, resolution_id: UUID, period: Period, actor_id: UUID
     ) -> UUID | None: ...
 
+    def resolution_by_key(self, key: UUID) -> tuple[Resolution, UUID] | None: ...
+
+    def get_resolution(self, resolution_id: UUID) -> Resolution | None: ...
+
+    def list_resolutions(
+        self, sensitivities: tuple[Sensitivity, ...]
+    ) -> list[Resolution]: ...
+
 
 @dataclass(frozen=True)
 class Submitted:
@@ -88,6 +98,12 @@ class RequestDetail:
     request: ClassificationRequest
     revisions: tuple[RequestRevision, ...]
     decisions: tuple[Decision, ...]
+
+
+@dataclass(frozen=True)
+class Created:
+    resolution: Resolution
+    replayed: bool
 
 
 @dataclass(frozen=True)
@@ -373,3 +389,20 @@ def _record_registration(
             },
         ),
     )
+
+
+def create_direct(
+    store: RecordsStore, account_id: UUID, key: UUID, data: DirectInput
+) -> Created:
+    """CU-06: Dirección creates a classified resolution and its Editable version."""
+    raise NotImplementedError
+
+
+def list_resolutions(store: RecordsStore, account_id: UUID) -> list[Resolution]:
+    raise NotImplementedError
+
+
+def resolution_detail(
+    store: RecordsStore, account_id: UUID, resolution_id: UUID
+) -> Resolution:
+    raise NotImplementedError

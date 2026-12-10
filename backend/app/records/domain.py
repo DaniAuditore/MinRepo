@@ -119,6 +119,7 @@ class VersionSummary:
     id: UUID
     year: int
     session_id: UUID
+    session_label: str
     work_state: WorkState
 
 
@@ -187,6 +188,11 @@ def approval_sensitivity(data: DecisionInput) -> Sensitivity:
             {"sensitivity": "Fije la sensibilidad baja, media o alta"}
         )
     return data.sensitivity  # type: ignore[return-value]
+
+
+def validate_direct(data: DirectInput) -> ResolutionDraft:
+    """RF-06.1/06.2: request minimums plus a fixed sensitivity, all reported."""
+    raise NotImplementedError
 
 
 def can_request_classification(role: Role) -> bool:

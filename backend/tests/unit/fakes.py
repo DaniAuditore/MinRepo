@@ -242,13 +242,29 @@ class FakeRecordsStore(FakeActors):
             for v in resolution.versions
         ):
             return None
+        session = self.sessions[period.session_id]
         version = VersionSummary(
             id=uuid4(),
             year=period.year,
             session_id=period.session_id,
+            session_label=f"{session.kind} {session.number:02d}/{session.year}",
             work_state="Editable",
         )
         self.resolutions[resolution_id] = replace(
             resolution, versions=(*resolution.versions, version)
         )
         return version.id
+
+    def resolution_by_key(self, key: UUID) -> tuple[Resolution, UUID] | None:
+        for resolution_id, (_, origin_key, creator) in self.resolution_meta.items():
+            if origin_key == key:
+                return self.resolutions[resolution_id], creator
+        return None
+
+    def get_resolution(self, resolution_id: UUID) -> Resolution | None:
+        return self.resolutions.get(resolution_id)
+
+    def list_resolutions(
+        self, sensitivities: tuple[Sensitivity, ...]
+    ) -> list[Resolution]:
+        return [r for r in self.resolutions.values() if r.sensitivity in sensitivities]
