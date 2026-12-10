@@ -104,3 +104,35 @@ def audit_actions(engine: Engine, object_type: str) -> list[str]:
                 {"type": object_type},
             ).scalars()
         )
+
+
+def seed_sessions(engine: Engine, created_by: UUID) -> dict[str, UUID]:
+    """F-S (SRS p. 53): synthetic S24, S25 ordinary and S26 extraordinary."""
+    rows = {
+        "S24": ("Ordinaria", 1, 2024, None, "Confirmadas", "2024-04-01", "2024-04-05"),
+        "S25": ("Ordinaria", 1, 2025, None, "Confirmadas", "2025-04-01", "2025-04-05"),
+        "S26": ("Extraordinaria", 1, 2026, "Ensayo", "Por confirmar", None, None),
+    }
+    ids: dict[str, UUID] = {}
+    with engine.begin() as connection:
+        for label, values in rows.items():
+            kind, number, year, topic, status, starts, ends = values
+            ids[label] = connection.execute(
+                text(
+                    "INSERT INTO cdh_session (kind, number, year, topic, date_status, "
+                    "starts_on, ends_on, created_by) VALUES (:kind, :number, :year, "
+                    ":topic, :status, CAST(:starts AS date), CAST(:ends AS date), :actor) "
+                    "RETURNING id"
+                ),
+                {
+                    "kind": kind,
+                    "number": number,
+                    "year": year,
+                    "topic": topic,
+                    "status": status,
+                    "starts": starts,
+                    "ends": ends,
+                    "actor": created_by,
+                },
+            ).scalar_one()
+    return ids

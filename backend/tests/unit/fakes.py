@@ -6,11 +6,24 @@ constraints, atomicity) is verified by the integration suite.
 """
 
 from dataclasses import replace
+from datetime import UTC, date, datetime
 from uuid import UUID, uuid4
 
 from app.cdh_sessions.domain import CdhSession, SessionDraft, SessionKind
 from app.core.actor import Actor
 from app.core.audit import AuditEntry
+from app.records.domain import (
+    ClassificationRequest,
+    Decision,
+    DecisionKind,
+    Period,
+    RequestDraft,
+    RequestRevision,
+    Resolution,
+    ResolutionDraft,
+    Sensitivity,
+    VersionSummary,
+)
 
 
 class FakeActors:
@@ -67,3 +80,173 @@ class FakeSessionStore(FakeActors):
 
     def list_sessions(self, year: int) -> list[CdhSession]:
         return [s for s in self.sessions.values() if s.year == year]
+
+
+class FakeRecordsStore(FakeActors):
+    """Persistence double for F03 orchestration tests."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.sessions: dict[UUID, CdhSession] = {}
+        self.requests: dict[UUID, ClassificationRequest] = {}
+        self.request_keys: dict[UUID, UUID] = {}
+        self.revisions: dict[UUID, list[RequestRevision]] = {}
+        self.decisions: dict[UUID, list[Decision]] = {}
+        self.resolutions: dict[UUID, Resolution] = {}
+        self.resolution_meta: dict[UUID, tuple[UUID | None, UUID | None, UUID]] = {}
+
+    def add_session(self, year: int) -> UUID:
+        session = CdhSession(
+            id=uuid4(),
+            kind="Ordinaria",
+            number=len(self.sessions) + 1,
+            year=year,
+            topic=None,
+            date_status="Confirmadas",
+            starts_on=date(year, 4, 1),
+            ends_on=date(year, 4, 5),
+            revision=1,
+        )
+        self.sessions[session.id] = session
+        return session.id
+
+    def get_session(self, session_id: UUID) -> CdhSession | None:
+        return self.sessions.get(session_id)
+
+    def request_by_key(self, key: UUID) -> ClassificationRequest | None:
+        request_id = self.request_keys.get(key)
+        return None if request_id is None else self.requests[request_id]
+
+    def _revision(self, request: ClassificationRequest) -> None:
+        self.revisions.setdefault(request.id, []).append(
+            RequestRevision(
+                revision=request.revision,
+                name=request.name,
+                item=request.item,
+                context=request.context,
+                reference=request.reference,
+                year=request.year,
+                session_id=request.session_id,
+                submitted_at=datetime.now(UTC),
+            )
+        )
+
+    def insert_request(
+        self, draft: RequestDraft, author_id: UUID, key: UUID
+    ) -> ClassificationRequest | None:
+        if key in self.request_keys:
+            return None
+        request = ClassificationRequest(
+            id=uuid4(),
+            author_id=author_id,
+            status="Pendiente",
+            revision=1,
+            **vars(draft),
+        )
+        self.requests[request.id] = request
+        self.request_keys[key] = request.id
+        self._revision(request)
+        return request
+
+    def lock_request(self, request_id: UUID) -> ClassificationRequest | None:
+        return self.requests.get(request_id)
+
+    def request_history(
+        self, request_id: UUID
+    ) -> tuple[tuple[RequestRevision, ...], tuple[Decision, ...]]:
+        return (
+            tuple(self.revisions.get(request_id, [])),
+            tuple(self.decisions.get(request_id, [])),
+        )
+
+    def list_requests(self, author_id: UUID | None) -> list[ClassificationRequest]:
+        return [
+            r
+            for r in self.requests.values()
+            if author_id is None or r.author_id == author_id
+        ]
+
+    def correct_request(
+        self, request_id: UUID, draft: RequestDraft, actor_id: UUID
+    ) -> ClassificationRequest:
+        current = self.requests[request_id]
+        request = replace(
+            current, status="Pendiente", revision=current.revision + 1, **vars(draft)
+        )
+        self.requests[request_id] = request
+        self._revision(request)
+        return request
+
+    def save_decision(
+        self,
+        request: ClassificationRequest,
+        kind: DecisionKind,
+        actor_id: UUID,
+        observation: str | None,
+        sensitivity: Sensitivity | None,
+        period: Period | None,
+    ) -> ClassificationRequest:
+        status = {
+            "aprobar": "Aprobada",
+            "devolver": "Devuelta",
+            "rechazar": "Rechazada",
+        }
+        decided = replace(request, status=status[kind])
+        self.decisions.setdefault(request.id, []).append(
+            Decision(
+                request_revision=request.revision,
+                decision=decided.status,
+                observation=observation,
+                decided_by=actor_id,
+                decided_at=datetime.now(UTC),
+            )
+        )
+        self.requests[request.id] = decided
+        return decided
+
+    def approval_of(self, request_id: UUID) -> tuple[UUID, UUID] | None:
+        for resolution_id, (origin, _, _) in self.resolution_meta.items():
+            if origin == request_id:
+                return resolution_id, self.resolutions[resolution_id].versions[0].id
+        return None
+
+    def insert_resolution(
+        self,
+        draft: ResolutionDraft,
+        actor_id: UUID,
+        request_id: UUID | None,
+        key: UUID | None,
+    ) -> UUID | None:
+        if key is not None and any(m[1] == key for m in self.resolution_meta.values()):
+            return None
+        resolution = Resolution(
+            id=uuid4(),
+            lifecycle="Activa",
+            locked=False,
+            request_id=request_id,
+            versions=(),
+            **vars(draft),
+        )
+        self.resolutions[resolution.id] = resolution
+        self.resolution_meta[resolution.id] = (request_id, key, actor_id)
+        return resolution.id
+
+    def insert_version(
+        self, resolution_id: UUID, period: Period, actor_id: UUID
+    ) -> UUID | None:
+        resolution = self.resolutions[resolution_id]
+        if any(
+            (v.year, v.session_id) == (period.year, period.session_id)
+            for v in resolution.versions
+        ):
+            return None
+        version = VersionSummary(
+            id=uuid4(),
+            year=period.year,
+            session_id=period.session_id,
+            work_state="Editable",
+        )
+        self.resolutions[resolution_id] = replace(
+            resolution, versions=(*resolution.versions, version)
+        )
+        return version.id
