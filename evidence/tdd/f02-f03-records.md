@@ -111,3 +111,33 @@ row is locked (`FOR UPDATE`) before the blocked check and the insert. A
 duplicate period resolves through the unique constraint
 (`ON CONFLICT ... DO NOTHING`) and the API answers 409. Earlier versions and
 their first revisions stay byte-for-byte identical (row snapshot comparison).
+
+## Cycle 5: Web views for CU-16/04/05/06/07
+
+RED `c3b9222`:
+
+```text
+cd frontend && npm run test -- --run
+Test Files 5 failed | 1 passed (6); Tests 23 failed | 5 passed (28)
+```
+
+The stubs rendered `Pendiente` and `api()` threw `Not implemented`. The 5
+pre-existing health tests passed.
+
+GREEN (Node 22.16 locally; the repository pins 24.14.1, so CI remains the
+reference):
+
+```text
+npm run test -- --run   -> Test Files 6 passed; Tests 28 passed
+npm run lint            -> no findings
+npm run typecheck       -> no errors
+npm run build           -> built (index 239.10 kB, gzip 74.39 kB)
+npm run coverage        -> All files: statements 95.26%, branches 88.41%, lines 95.81%
+```
+
+One intermediate failure: the success notice repeated the session label, which
+made `findByText` ambiguous. The notice text was changed; the test was not.
+Component tests stub only `fetch` and assert what the UI sends: operation keys,
+expected revisions, no role field, and the application header on mutations.
+They also check that form data survives a rejection. Authorization is always
+the server reply.
