@@ -12,7 +12,7 @@
     "dev": "vite",
     "test": "vitest",
     "coverage": "vitest run --coverage",
-    "lint": "eslint src vite.config.ts",
+    "lint": "eslint src tests vite.config.ts",
     "typecheck": "tsc --noEmit",
     "build": "npm run typecheck && vite build"
   },
