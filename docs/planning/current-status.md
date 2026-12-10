@@ -14,10 +14,10 @@ Checked infrastructure commit `aa590ce4825c1f2a4a98e2f112b8bab560b1fc29`. Obtain
 
 | Area | Evidence |
 |---|---|
-| Backend | RED `f702a22` (404), GREEN `688bd6d`; Python 3.12.13, FastAPI 0.166.0, Pydantic 2.14.4, SQLAlchemy 2.1.10, Alembic 1.20.1, psycopg 3.3.10, pytest 8.4.2 and pytest-bdd 8.1.0 pinned in `backend/uv.lock` |
+| Backend | RED `f702a22` (404), GREEN `688bd6d`; tested interpreter and CI pin: Python 3.12.13. `backend/uv.lock` accepts Python 3.12.x and locks FastAPI 0.166.0, Pydantic 2.14.4, SQLAlchemy 2.1.10, Alembic 1.20.1, psycopg 3.3.10, pytest 8.4.2 and pytest-bdd 8.1.0 |
 | Database | Docker Desktop successfully started after initial failure. PostgreSQL 17.12, isolated actual migrations; `0001_baseline` creates no domain tables |
 | Client | RED `cd96952`, GREEN `4c31950`; React 19.3.1, TS 5.9.3 strict, Vite 7.3.8, Vitest 4.1.12; retired root HTML/CSS/JS at `072467f`. React Router deliberately deferred until there is more than one application view |
-| Verification | 11 Python unit, 2 integration, 1 Spanish infrastructure BDD, 5 component tests passed. Real browser showed both API status states. See [integration](../../evidence/integration/foundation.md), [BDD](../../evidence/bdd/infrastructure.md), [unit-only coverage](../../evidence/coverage/foundation.md) and [commands](../../README.md) |
+| Verification | 11 Python unit, 3 integration (including the independent liveness regression), 1 Spanish infrastructure BDD, 5 component tests passed. Real browser showed both API status states. See [integration](../../evidence/integration/foundation.md), [BDD](../../evidence/bdd/infrastructure.md), [unit-only coverage](../../evidence/coverage/foundation.md) and [commands](../../README.md) |
 | Quality | Ruff lint/format, ESLint, TS check and Vite build passed. Local installs from both lockfiles succeeded. Workflow defined, **not run on GitHub**. Python static type checker deferred; no claim of Python type-check success |
 
 Debt: reconcile both official documents before F01; verify compatibility before changing the deprecated HTTPX test adapter or ESLint major; frontend branch coverage is below the internal target. Sonar measurements must come from a real completed analysis, not from the unit reports. No release, push or merge.

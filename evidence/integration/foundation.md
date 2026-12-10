@@ -15,3 +15,5 @@
 | Stop only the verification API; reload browser | Visible `API no disponible`; no simulated fallback data | Tool success |
 
 All DB URLs were injected into the process using disposable local credentials. The test confirms database/user identity and rolls back its transaction. No institutional data or services used. The initial browser load also identified a missing favicon; the shell now uses the existing decorative SVG.
+
+Independent verification exercised GET, POST and an unknown path with deliberately invalid application DB configuration; liveness stayed operational without connecting. Its regression test was **added after GREEN**, not counted as a new TDD cycle. Final `uv run --locked pytest tests/integration -q --junitxml=reports/integration.xml`: **3 passed, 1 adapter warning**, exit 0, including the real DB migration. Final Ruff check and format check passed (15 files).
