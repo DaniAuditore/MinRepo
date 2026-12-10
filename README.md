@@ -1,62 +1,78 @@
-# Repositorio Digital DESIM — Prototipo Beta
+# PSMR · Memoria institucional
 
-Prototipo frontend estático del Repositorio Digital DESIM para consultar, registrar, actualizar, revisar y certificar fichas históricas de resoluciones del Consejo de Derechos Humanos, alineado con el contexto Aliante de fortalecimiento de la postura internacional de Chile en derechos humanos.
+Plataforma académica de la Universidad de La Frontera para resoluciones del Consejo de Derechos Humanos. **Fase 00: infraestructura, 0/24 casos de uso de negocio.** La interfaz consulta una API real; no autentica, no muestra registros simulados y no afirma que PostgreSQL esté listo. El prototipo anterior se conserva en `dev` (`54d67ca`) y en las ramas históricas.
 
-El proyecto está implementado con **HTML, CSS y JavaScript plano**, sin frameworks, sin dependencias y sin paso de build.
+Consulte el [estado verificado](docs/planning/current-status.md), la [matriz de trazabilidad](docs/traceability/avance-02.md) y el [contrato para contribuir](AGENTS.md).
 
-## Cómo ejecutar
+## Ejecutar la aplicación
 
-Opción directa:
+Requisitos probados: Python 3.12, uv 0.10.9, Node 24.14.1, npm 11.11.0. Para persistencia y análisis: Docker con contenedores Linux y Compose. En Windows, utilice `py -3.12` para identificar el intérprete y `npm.cmd` si PowerShell bloquea `npm.ps1`.
 
-```text
-Abrir index.html en un navegador moderno.
+1. Desde la raíz, copie `.env.example` a `.env`. Reemplace las tres contraseñas de ejemplo por valores **distintos, aleatorios y locales**, usando caracteres URL-safe. Actualice también las dos URL. No publique `.env` ni copie sus valores en evidencias.
+2. `docker compose --profile test up -d --wait db test-db`. Desarrollo: `127.0.0.1:5432/psmr`, con volumen persistente. Pruebas: `127.0.0.1:55432/psmr_test`, almacenamiento temporal independiente.
+3. Exporte `DATABASE_URL` y `TEST_DATABASE_URL` al proceso que ejecuta Python. Compose lee `.env`; Python no lo importa automáticamente. En PowerShell, desde la raíz, para un archivo local creado a partir del ejemplo:
+
+   ```powershell
+   $local = ConvertFrom-StringData (Get-Content -Raw .env)
+   $env:DATABASE_URL = $local.DATABASE_URL
+   $env:TEST_DATABASE_URL = $local.TEST_DATABASE_URL
+   ```
+
+4. En una terminal:
+
+   ```sh
+   cd backend
+   uv sync --locked --python 3.12
+   uv run --locked alembic upgrade head
+   uv run --locked uvicorn app.main:app --host 127.0.0.1 --port 8000
+   ```
+
+5. En otra terminal:
+
+   ```sh
+   cd frontend
+   npm ci
+   npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
+   ```
+
+Abra `http://127.0.0.1:5173`. La aplicación debe indicar **API disponible**; `http://127.0.0.1:5173/api/health` debe devolver `{"status":"ok"}` a través del proxy. Detenga la API y recargue: debe indicar **API no disponible**. `PSMR_API_PORT` configura únicamente el puerto loopback del proxy de desarrollo. El servidor de archivos del prototipo ya no es una vía de ejecución.
+
+## Verificación
+
+| Directorio | Comando | Qué prueba |
+|---|---|---|
+| `backend` | `uv run --locked pytest tests/unit` | Comportamiento aislado, sin PostgreSQL |
+| `backend` | `uv run --locked pytest tests/integration -rs` | HTTP y migración real en BD de prueba vacía; sin `TEST_DATABASE_URL`, se omite la prueba de BD |
+| `backend` | `uv run --locked pytest tests/bdd` | Gherkin en español y glue del health check, **no BDD de negocio** |
+| `backend` | `uv run --locked ruff check .` y `uv run --locked ruff format --check .` | Lint y formato |
+| `backend` | `uv run --locked alembic upgrade head --sql` | SQL de la migración, sin sustituir la ejecución real |
+| `frontend` | `npm run test -- --run` | Renderizado y estados de red |
+| `frontend` | `npm run lint`, `npm run typecheck`, `npm run build` | Análisis estático, tipado estricto y compilación |
+| Raíz | `docker compose --env-file .env.example --profile test --profile quality config -q` | Validación de Compose, sin mostrar secretos ni iniciar servicios |
+
+**Cobertura exclusivamente unitaria**, desde la raíz:
+
+```sh
+uv run --project backend --locked pytest backend/tests/unit --cov=backend/app --cov-config=backend/pyproject.toml --cov-branch --cov-report=term-missing --cov-report=xml:backend/coverage.xml --junitxml=backend/reports/unit.xml
+npm --prefix frontend run coverage
 ```
 
-Opción recomendada para demo local:
+Los informes son `backend/coverage.xml` y `frontend/coverage/lcov.info`. Las tablas de terminal separan archivos y ramas. Cero ramas instrumentadas no equivale a demostrar cobertura de decisiones de negocio. CI conserva XML/LCOV como artefactos temporales; no comprueba un SonarQube de `localhost` en un runner remoto.
 
-```bash
-py -m http.server 4173 --bind 127.0.0.1
-```
+## SonarQube local
 
-Luego abrir:
+1. Genere ambos informes sobre el código a analizar. Inicie `docker compose --profile quality up -d sonar`; espere a que `http://127.0.0.1:9000/api/system/status` indique `UP`.
+2. En el dashboard local cambie la contraseña inicial, cree `PSMR` y configure la definición de código nuevo **versión anterior**. La primera ejecución sirve como línea base; registre revisión y versión reales. No reduzca el Quality Gate.
+3. Cree un token de análisis del proyecto e inyéctelo como `SONAR_TOKEN` **solo** en el proceso del scanner. No lo escriba en archivos versionados, argumentos de línea de comandos ni registros. Ejecute:
 
-```text
-http://127.0.0.1:4173/index.html
-```
+   ```sh
+   docker compose --profile quality run --rm --no-deps scanner
+   ```
 
-## Funcionalidades clave demostrables
+4. Verifique la importación de ambos informes y distinga métricas globales de código nuevo, hallazgos por severidad y resultado real del gate. Un scanner que no se ejecutó no da un gate aprobado. Para parar servicios use `docker compose --profile test --profile quality stop`; no elimine volúmenes persistentes.
 
-- Login visual según Figma Beta.
-- Biblioteca de resoluciones con búsqueda predictiva, filtros, ordenamiento y tarjetas de resultados.
-- Consulta de ficha digital con datos constantes, estables y dinámicos.
-- Registro y edición de fichas.
-- Validaciones de formulario: título obligatorio y voto condicionado por tipo de adopción.
-- Control de acceso RBAC simulado para demo: Director DIDEHU, Funcionario DESIM, Practicante ACADE y Practicante Pregrado.
-- Bitácora de auditoría local para cambios y transiciones de estado.
-- Flujo de revisión/certificación: enviar a revisión, certificar e inmovilizar, rechazar con observación.
-- Bloqueo de edición para fichas certificadas.
-- Comentarios, sesiones con agregados locales por ítem/posición, tareas Kanban y estadísticas conceptuales.
+## Estructura y siguiente avance
 
-## Evidencia de requisitos
+`backend/app/` contiene la API y su configuración; `backend/migrations/` versiona el esquema. `backend/tests/` separa unitarias, integración y BDD. `frontend/src/` separa interfaz, cliente HTTP y estilos; `frontend/tests/` queda fuera de las fuentes de producción. `docs/` conserva requisitos, arquitectura, decisiones y planificación; `evidence/` contiene resúmenes verificables, no credenciales ni volcados completos.
 
-| Requisito | Estado en prototipo | Evidencia honesta |
-| --- | --- | --- |
-| RF-01 Consultar memoria histórica | Demostrado | Biblioteca, búsqueda predictiva, filtros, detalle de ficha, sesiones vinculadas y restricciones por sensibilidad para Pregrado. |
-| RF-02 Registrar y actualizar ficha | Demostrado como flujo frontend | Rutas `#registrar` y `#editar`, persistencia en `localStorage`, validación de título, voto condicionado y bitácora local. |
-| RF-03 Solicitar, revisar, certificar e inmovilizar | Demostrado como flujo frontend | Acciones por rol, confirmación de certificación, rechazo con motivo, estado `Certificada` y bloqueo de edición. |
-| RBAC y trazabilidad | Parcial / simulado | Roles, permisos y auditoría se ejercitan en la UI; no constituyen seguridad ni auditoría inmutable de producción. |
-| Estadísticas y agregados | Parcial / conceptual | Conteos locales por sesión, tareas y favoritos; no hay backend analítico ni reportabilidad institucional. |
-| Portabilidad y mantenibilidad | Demostrado | HTML/CSS/JS plano compatible con navegadores modernos; assets locales y separación simple por archivo. |
-| Disponibilidad, HTTPS, RTO/RPO y respaldos | No demostrable sin infraestructura | Requieren despliegue, backend, operación, monitoreo y políticas institucionales fuera del alcance estático. |
-
-## Calidad y estructura
-
-- `index.html`: entrypoint semántico y carga de estilos/scripts.
-- `styles.css`: sistema visual, layout Figma Beta, responsive, estados y componentes.
-- `app.js`: estado local, rutas hash, renderizado, handlers, RBAC simulado y workflow.
-- `assets/figma-beta/`: assets locales y guía para reemplazar placeholders por exports oficiales de Figma.
-- `docs/`: especificación DESIM usada como fuente de requisitos.
-
-## Nota de alcance
-
-Este es un **prototipo frontend**. RBAC, auditoría, certificación, persistencia, estadísticas y agregados están simulados en navegador mediante JavaScript y `localStorage`; en producción deberían respaldarse con backend, autenticación institucional, base de datos, auditoría inmutable, HTTPS, respaldo/recuperación y una capa analítica real. Las estadísticas visibles son locales/conceptuales y no representan un backend completo de analítica institucional.
+Faltan las fuentes oficiales para cerrar RF/CU/CP/CT. El objetivo posterior es 10/24 CU completos, o 11/24 si CU-16 se verifica íntegramente. F01 requiere autorización separada. No hay cuentas, sesiones, RBAC, auditoría de negocio ni cumplimiento de un CU en esta fase.
