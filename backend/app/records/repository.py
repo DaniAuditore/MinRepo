@@ -257,7 +257,9 @@ class SqlRecordsStore:
         )
         return row.id
 
-    def _resolutions(self, where: str, params: dict[str, object]) -> list[Resolution]:
+    def _resolutions(
+        self, where: str, params: dict[str, object], *, assigned_to: UUID | None = None
+    ) -> list[Resolution]:
         rows = self.connection.execute(
             text(
                 f"SELECT {_RESOLUTION} FROM resolution WHERE {where} ORDER BY name, id"
@@ -267,6 +269,17 @@ class SqlRecordsStore:
         if not rows:
             return []
         versions: dict[UUID, list[VersionSummary]] = {row.id: [] for row in rows}
+        version_filter = ""
+        version_params: dict[str, object] = {"ids": list(versions)}
+        if assigned_to is not None:
+            version_params["assignee"] = assigned_to
+            version_filter = """
+                AND EXISTS (
+                    SELECT 1 FROM task t WHERE t.assignee_id = :assignee
+                    AND t.state IN ('En curso', 'Pendiente de revisión')
+                    AND (t.version_id = v.id OR t.resolution_id = v.resolution_id)
+                )
+            """
         for v in self.connection.execute(
             text(
                 "SELECT v.id, v.resolution_id, v.year, v.session_id, v.work_state, "
@@ -274,9 +287,10 @@ class SqlRecordsStore:
                 "AS session_label FROM resolution_version v "
                 "JOIN cdh_session s ON s.id = v.session_id "
                 "WHERE v.resolution_id = ANY(:ids) "
+                f"{version_filter} "
                 "ORDER BY v.year, s.starts_on NULLS LAST, v.created_at"
             ),
-            {"ids": list(versions)},
+            version_params,
         ):
             versions[v.resolution_id].append(
                 VersionSummary(
@@ -333,3 +347,17 @@ class SqlRecordsStore:
         return self._resolutions(
             "sensitivity = ANY(:levels)", {"levels": list(sensitivities)}
         )
+
+    def assigned_resolutions(
+        self, account_id: UUID, resolution_id: UUID | None = None
+    ) -> list[Resolution]:
+        where = """sensitivity = 'baja' AND EXISTS (
+            SELECT 1 FROM task t LEFT JOIN resolution_version v ON v.id = t.version_id
+            WHERE t.assignee_id = :assignee AND t.state IN ('En curso', 'Pendiente de revisión')
+            AND (t.resolution_id = resolution.id OR v.resolution_id = resolution.id)
+        )"""
+        params: dict[str, object] = {"assignee": account_id}
+        if resolution_id is not None:
+            where += " AND id = :resolution_id"
+            params["resolution_id"] = resolution_id
+        return self._resolutions(where, params, assigned_to=account_id)

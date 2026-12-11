@@ -88,6 +88,10 @@ class RecordsStore(ActorSource, Protocol):
 
     def get_resolution(self, resolution_id: UUID) -> Resolution | None: ...
 
+    def assigned_resolutions(
+        self, account_id: UUID, resolution_id: UUID | None = None
+    ) -> list[Resolution]: ...
+
     def lock_resolution(self, resolution_id: UUID) -> Resolution | None: ...
 
     def list_resolutions(
@@ -455,6 +459,8 @@ def _replay_creation(existing: tuple[Resolution, UUID], actor: Actor) -> Created
 def list_resolutions(store: RecordsStore, account_id: UUID) -> list[Resolution]:
     """Minimal authorized list to operate F03; filtering happens in the query."""
     actor = require_actor(store, account_id)
+    if actor.role == "Pregrado":
+        return store.assigned_resolutions(actor.id)
     return store.list_resolutions(visible_sensitivities(actor.role))
 
 
@@ -462,6 +468,11 @@ def resolution_detail(
     store: RecordsStore, account_id: UUID, resolution_id: UUID
 ) -> Resolution:
     actor = require_actor(store, account_id)
+    if actor.role == "Pregrado":
+        assigned = store.assigned_resolutions(actor.id, resolution_id)
+        if not assigned:
+            raise NotFound("La resolución no existe")
+        return assigned[0]
     resolution = store.get_resolution(resolution_id)
     if resolution is None or resolution.sensitivity not in visible_sensitivities(
         actor.role

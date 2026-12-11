@@ -1,5 +1,4 @@
 from typing import Annotated
-from uuid import UUID
 
 from fastapi import APIRouter, Depends, Response
 from sqlalchemy import Engine
@@ -63,8 +62,3 @@ def create_account(data: NewAccount, digest: Session, engine: Database) -> Accou
     return service.create_account(
         engine, digest, data.identifier, data.role, data.password.get_secret_value()
     )
-
-
-@router.post("/accounts/{target}/deactivate", dependencies=_MUTATION)
-def deactivate_account(target: UUID, digest: Session, engine: Database) -> Account:
-    return service.deactivate_account(engine, digest, target)

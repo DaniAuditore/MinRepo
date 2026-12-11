@@ -45,6 +45,8 @@ markers = [
     "CU16: Mantener sesiones del CDH",
     "CP16_01", "CP16_02", "CP16_03", "CP16_04",
     "CT02: Idempotencia de la aprobación",
+    "CU18: Asignar y seguir tareas",
+    "CP18_01: Asignar tarea de versión y consultar avances",
 ]
 
 [tool.coverage.run]

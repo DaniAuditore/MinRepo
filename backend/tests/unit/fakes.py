@@ -275,3 +275,8 @@ class FakeRecordsStore(FakeActors):
         self.resolutions[resolution_id] = replace(
             self.resolutions[resolution_id], **changes
         )
+
+    def assigned_resolutions(
+        self, account_id: UUID, resolution_id: UUID | None = None
+    ) -> list[Resolution]:
+        return []

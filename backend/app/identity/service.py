@@ -1,3 +1,4 @@
+from collections.abc import Callable
 from secrets import token_urlsafe
 from uuid import UUID
 
@@ -119,7 +120,12 @@ def create_account(
     return account
 
 
-def deactivate_account(engine: Engine, digest: bytes, target: UUID) -> Account:
+def deactivate_account(
+    engine: Engine,
+    digest: bytes,
+    target: UUID,
+    suspend_work: Callable[[Connection, UUID, UUID], None],
+) -> Account:
     with engine.begin() as db:
         store.lifecycle_lock(db)
         actor, account = _locked_session(db, digest, target=target)
@@ -139,6 +145,7 @@ def deactivate_account(engine: Engine, digest: bytes, target: UUID) -> Account:
                 "No se puede desactivar la última cuenta activa de Dirección"
             )
         account = store.deactivate_account(db, target)
+        suspend_work(db, actor.id, target)
         write_audit(
             db,
             actor.id,
