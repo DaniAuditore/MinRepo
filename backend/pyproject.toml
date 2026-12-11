@@ -48,6 +48,8 @@ markers = [
     "CU18: Asignar y seguir tareas",
     "CP18_01: Asignar tarea de versión y consultar avances",
     "CU08: Editar versión asignada",
+    "CP08_04: Mantener catálogo de etiquetas",
+    "CP08_05: Aplicar etiqueta autorizada",
     "CT01: Evitar sobrescritura de trabajo ajeno",
     "CU19: Revisar y cerrar tareas",
     "CP19_01: Reportar término y revisar trabajo",

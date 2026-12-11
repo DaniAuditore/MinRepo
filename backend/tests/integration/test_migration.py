@@ -174,3 +174,65 @@ def test_task_progress_key_upgrade_preserves_legacy_audit(test_db_connection):
         db.execute(keyed_insert, params)
     assert duplicate.value.orig.sqlstate == "23505"
     assert db.exec_driver_sql("SELECT count(*) FROM audit_event").scalar_one() == 2
+
+
+def test_certification_upgrade_from_0009_preserves_existing_rows(test_db_connection):
+    db = test_db_connection
+    config = Config("alembic.ini")
+    config.attributes["connection"] = db
+    command.upgrade(config, "0009_task_progress_key")
+    db.exec_driver_sql("""
+        INSERT INTO account (identifier, role, password_hash)
+        VALUES ('D1', 'Dirección', 'synthetic')
+    """)
+    db.exec_driver_sql("""
+        INSERT INTO cdh_session (kind, number, year, date_status, created_by)
+        SELECT 'Ordinaria', 1, 2025, 'Por confirmar', id FROM account
+    """)
+    db.exec_driver_sql("""
+        INSERT INTO resolution (operation_key, name, item, context, reference, sensitivity, created_by)
+        SELECT gen_random_uuid(), 'Ensayo', 'III', 'Contexto', 'SIM/1', 'baja', id FROM account
+    """)
+    db.exec_driver_sql("""
+        INSERT INTO resolution_version (resolution_id, year, session_id, created_by)
+        SELECT r.id, s.year, s.id, r.created_by FROM resolution r CROSS JOIN cdh_session s
+    """)
+    db.exec_driver_sql("""
+        INSERT INTO version_revision (version_id, number, content, author_id)
+        SELECT id, 1, '{"summary":"Antecedente"}', created_by FROM resolution_version
+    """)
+    db.exec_driver_sql("""
+        INSERT INTO audit_event (actor_id, action, object_type, object_id, operation_key, reason)
+        SELECT created_by, 'task.progress', 'task', gen_random_uuid(), gen_random_uuid(), 'Avance'
+        FROM resolution_version
+    """)
+    tables = (
+        "account",
+        "cdh_session",
+        "resolution",
+        "resolution_version",
+        "version_revision",
+        "audit_event",
+    )
+
+    def snapshot():
+        return [
+            db.exec_driver_sql(
+                f"SELECT to_jsonb(t) - 'current_certification_id' FROM {table} t"
+            ).scalar_one()
+            for table in tables
+        ]
+
+    before = snapshot()
+    command.upgrade(config, "head")
+    assert MigrationContext.configure(db).get_current_heads() == (
+        "0010_certified_history",
+    )
+    assert db.exec_driver_sql(
+        "SELECT current_certification_id FROM resolution_version"
+    ).one() == (None,)
+    for table in ("version_submission", "version_certification"):
+        assert db.exec_driver_sql(f"SELECT count(*) FROM {table}").scalar_one() == 0
+    assert snapshot() == before
+    command.downgrade(config, "0009_task_progress_key")
+    assert snapshot() == before
