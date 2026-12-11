@@ -220,21 +220,40 @@ REVIEW_DECISIONS: tuple[ReviewDecision, ...] = ("aprobar", "devolver")
 
 def can_report_completion(actor: Actor, task: Task) -> bool:
     """RF-19.1: the practicante responsible reports the end of an En curso task."""
-    raise NotImplementedError
+    return (
+        actor.role in PRACTICANTES
+        and actor.id == task.assignee_id
+        and task.status == "En curso"
+    )
 
 
 def can_review(actor: Actor, task: Task) -> bool:
-    """RF-19.2: a funcionario reviews a practicante's task."""
-    raise NotImplementedError
+    """RF-19.2: a funcionario reviews a practicante's task.
+
+    CU-19 actors are Funcionario, and Dirección only on its own tasks, so
+    Dirección does not review practicante work; a practicante never reviews.
+    """
+    return (
+        actor.role == "Funcionario"
+        and task.assignee_role in PRACTICANTES
+        and actor.id != task.assignee_id
+    )
 
 
 def can_close_own(actor: Actor, task: Task) -> bool:
     """RF-19.3: funcionarios and Dirección review and close their own tasks."""
-    raise NotImplementedError
+    return actor.role in ("Dirección", "Funcionario") and actor.id == task.assignee_id
 
 
 def validate_review(
     decision: str | None, observation: str | None
 ) -> tuple[ReviewDecision, str | None]:
     """RF-19.2 / CP-19-03: returning a task requires an observation."""
-    raise NotImplementedError
+    if decision not in REVIEW_DECISIONS:
+        raise ValidationFailed({"decision": "Indique aprobar o devolver"})
+    reason = _text(observation)
+    if decision == "devolver" and reason is None:
+        raise ValidationFailed(
+            {"observation": "La observación es obligatoria para devolver"}
+        )
+    return decision, reason  # type: ignore[return-value]

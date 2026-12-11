@@ -156,3 +156,54 @@ def report_progress(
         )
     )
     return TaskView.of(task)
+
+
+class ReviewBody(BaseModel):
+    expected_revision: int
+    decision: str | None = None
+    observation: str | None = None
+
+
+class RevisionBody(BaseModel):
+    expected_revision: int
+
+
+@router.post("/api/tasks/{task_id}/completion-report")
+def report_completion(
+    task_id: UUID, body: RevisionBody, account: Account, run: Run
+) -> TaskView:
+    task = run(
+        lambda store: service.report_completion(
+            store, account, task_id, body.expected_revision
+        )
+    )
+    return TaskView.of(task)
+
+
+@router.post("/api/tasks/{task_id}/review")
+def review_task(
+    task_id: UUID, body: ReviewBody, account: Account, run: Run
+) -> TaskView:
+    task = run(
+        lambda store: service.review_task(
+            store,
+            account,
+            task_id,
+            body.expected_revision,
+            body.decision,
+            body.observation,
+        )
+    )
+    return TaskView.of(task)
+
+
+@router.post("/api/tasks/{task_id}/close")
+def close_own_task(
+    task_id: UUID, body: RevisionBody, account: Account, run: Run
+) -> TaskView:
+    task = run(
+        lambda store: service.close_own_task(
+            store, account, task_id, body.expected_revision
+        )
+    )
+    return TaskView.of(task)

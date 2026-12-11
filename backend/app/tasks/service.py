@@ -8,6 +8,7 @@ from app.core.actor import Actor, ActorSource, require_actor
 from app.core.audit import AuditEntry
 from app.core.errors import Conflict, Forbidden, NotFound, ValidationFailed
 from app.tasks.domain import (
+    PRACTICANTES,
     ObjectType,
     Task,
     TaskDetail,
@@ -15,12 +16,16 @@ from app.tasks.domain import (
     TaskInput,
     TaskStatus,
     WorkObject,
+    can_close_own,
     can_create_tasks,
+    can_report_completion,
     can_report_progress,
+    can_review,
     can_view_task,
     is_compatible,
     may_assign,
     validate_note,
+    validate_review,
     validate_task,
 )
 
@@ -175,11 +180,50 @@ def task_detail(store: TasksStore, account_id: UUID, task_id: UUID) -> TaskDetai
 # CU-19 (F06): review and closure. Closing a task never certifies content (RN-11).
 
 
+def _transition(
+    store: TasksStore,
+    actor: Actor,
+    task: Task,
+    to_status: TaskStatus,
+    action: str,
+    reason: str | None,
+) -> Task:
+    updated = store.change_status(task.id, to_status, actor.id, reason)
+    store.record(
+        actor.id,
+        AuditEntry(
+            action,
+            "task",
+            task.id,
+            reason,
+            {"from_status": task.status, "status": to_status},
+        ),
+    )
+    return updated
+
+
+def _require_state(task: Task, status: TaskStatus) -> None:
+    if task.status != status:
+        raise Conflict(f"La tarea está {task.status}; la operación exige {status}")
+
+
 def report_completion(
     store: TasksStore, account_id: UUID, task_id: UUID, expected_revision: int
 ) -> Task:
     """CU-19 steps 1-2 / CP-19-01: En curso -> Pendiente de revisión."""
-    raise NotImplementedError
+    actor = require_actor(store, account_id)
+    task = _visible_task(store, actor, task_id, lock=True)
+    if not can_report_completion(actor, task):
+        if actor.id == task.assignee_id and actor.role in PRACTICANTES:
+            _require_state(task, "En curso")
+        raise Forbidden(
+            "Solo el practicante responsable reporta término; "
+            "funcionarios y Dirección cierran sus propias tareas"
+        )
+    _expect(task, expected_revision)
+    return _transition(
+        store, actor, task, "Pendiente de revisión", "task.completion_reported", None
+    )
 
 
 def review_task(
@@ -190,12 +234,34 @@ def review_task(
     decision: str | None,
     observation: str | None,
 ) -> Task:
-    """CU-19 steps 3-4, A2, A3 / CP-19-01, 03, 04."""
-    raise NotImplementedError
+    """CU-19 steps 3-4, A2, A3 / CP-19-01, 03, 04.
+
+    Approval completes the task with the funcionario as reviewer; return sends
+    it back to En curso with a mandatory reason. Neither certifies content.
+    """
+    actor = require_actor(store, account_id)
+    task = _visible_task(store, actor, task_id, lock=True)
+    if not can_review(actor, task):
+        raise Forbidden("Solo un funcionario revisa el trabajo de practicantes")
+    _require_state(task, "Pendiente de revisión")
+    kind, reason = validate_review(decision, observation)
+    _expect(task, expected_revision)
+    if kind == "aprobar":
+        return _transition(store, actor, task, "Completada", "task.closed", None)
+    return _transition(store, actor, task, "En curso", "task.returned", reason)
 
 
 def close_own_task(
     store: TasksStore, account_id: UUID, task_id: UUID, expected_revision: int
 ) -> Task:
-    """CU-19 A1, A4 / CP-19-02, 05."""
-    raise NotImplementedError
+    """CU-19 A1, A4 / CP-19-02, 05: own review and closure, no peer required."""
+    actor = require_actor(store, account_id)
+    task = _visible_task(store, actor, task_id, lock=True)
+    if not can_close_own(actor, task):
+        raise Forbidden(
+            "Un practicante reporta término y espera la revisión del funcionario; "
+            "solo el responsable funcionario o Dirección cierra su propia tarea"
+        )
+    _require_state(task, "En curso")
+    _expect(task, expected_revision)
+    return _transition(store, actor, task, "Completada", "task.closed", None)
