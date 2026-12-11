@@ -1,6 +1,6 @@
-# F10 — Candidato de Avance 02
+# F10 — Candidato de Avance 02 integrado
 
-Rama `team/release-hardening`, base `0026f470b732fa192b157036822ecaadebf50034`. La revisión funcional y analizada `ddc7977e908811eaf27bbd05095ce2d4040f67ff` conserva **10/24 CU completos (41,67 %)**. CU-16 queda parcial. La [matriz granular](../traceability/aceptacion-f10.md) documenta los 43 CP de alcance y los 14 CT del SRS. Se comprobó el hash del SRS adjunto. La pauta oficial original sigue pendiente de recuperar para una confirmación independiente.
+Rama `team/recovery-integration`, actualizada por avance rápido a partir de `team/release-hardening` (`5751b51`). La revisión funcional y analizada `ddc7977e908811eaf27bbd05095ce2d4040f67ff` conserva **10/24 CU completos (41,67 %)**. CU-16 queda parcial. La [matriz granular](../traceability/aceptacion-f10.md) documenta los 43 CP de alcance y los 14 CT del SRS. Al retomar el trabajo se compararon los SHA-256 del SRS y la pauta oficial en el checkout original con el [inventario](../requirements/source-inventory.md); ambos coinciden.
 
 | Verificación | Comando y resultado |
 |---|---|
@@ -13,9 +13,9 @@ Rama `team/release-hardening`, base `0026f470b732fa192b157036822ecaadebf50034`. 
 
 Se corrigieron el avance duplicado y la aceptación silenciosa de datos diferentes al repetir un alta o una aprobación. Las [regresiones RED/GREEN](../../evidence/tdd/release-hardening.md) preceden los cambios y se conservaron por separado. Las suites usaron Python 3.12.6, uv 0.10.9, Node 25.9.0 y npm 11.12.0 con los lockfiles existentes. CI usa las versiones fijadas en el workflow. Quedan las advertencias de TestClient y de ESLint 9 sin soporte, y la cobertura de ramas frontend por debajo de la meta interna del 80 %.
 
-El PR histórico #1 ya está incorporado por ancestry. Del #2 se conservaron las adaptaciones de inmutabilidad y la prueba de tarea suspendida. El [informe](../delivery/avance-02-informe.md) y el [guion](../delivery/avance-02-video.md) enlazan al candidato y al [CI remoto de la rama](https://github.com/DaniAuditore/MinRepo/actions?query=branch%3Ateam%2Frelease-hardening). El SHA de la documentación se obtiene con `git rev-parse HEAD`.
+El PR histórico #1 ya está incorporado. Del #2 se conservaron las adaptaciones de inmutabilidad y la prueba de tarea suspendida. El [PR #3](https://github.com/DaniAuditore/MinRepo/pull/3) conserva los commits originales de F10; su [CI en `5751b51`](https://github.com/DaniAuditore/MinRepo/actions/runs/48710938706) aprobó `api` y `web`. El [informe](../delivery/avance-02-informe.md) y el [guion](../delivery/avance-02-video.md) identifican la rama de entrega. El SHA de la documentación se obtiene con `git rev-parse HEAD`.
 
-Publicación autorizada mediante `git push -u origin team/release-hardening`. El [CI del candidato `d172a39`](https://github.com/DaniAuditore/MinRepo/actions/runs/48710697291) terminó con `success` en los jobs `api` y `web`, verificado con `gh run view 48710697291`. El [CI histórico de `0026f47`](https://github.com/DaniAuditore/MinRepo/actions/runs/48695875998) corresponde a la base. El siguiente paso de integración autorizado es abrir un PR borrador hacia `feature/avance-02` después de que pase el CI del último commit documental.
+La rama `feature/avance-02` y los tres PR se mantienen sin cambios. El avance rápido no requiere migrar datos existentes fuera del despliegue normal; `0009_task_progress_key` es aditiva y el cliente de F10 envía `Idempotency-Key` para registrar avances.
 
 **Próxima acción de entrega:** confirmar la sección con la pauta o la nómina, grabar el video, y mantener el SHA comprobado en los enlaces que reciba el evaluador. Etiqueta propuesta `avance-02-v1.0` después de confirmar el commit de entrega. Certificación, CT diferidos y conteos de CU-16 quedan para su fase autorizada.
 

@@ -1,6 +1,6 @@
 # How progress is measured
 
-The brief and the historical source inventory record these thresholds. F10 verified the delivered SRS and did not locate the private rubric original on this checkout. The interpretation of evaluation thresholds remains subject to that original.
+The thresholds below are cross-checked against the private rubric in the original checkout. See the [source inventory](../requirements/source-inventory.md) for both official sources and their verified hashes.
 
 | Measure | Required according to brief | Internal target |
 |---|---|---|

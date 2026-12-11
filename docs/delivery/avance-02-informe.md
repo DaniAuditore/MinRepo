@@ -36,7 +36,7 @@ La [matriz](../traceability/avance-02.md) muestra por qué cada CU se cuenta y d
 
 La auditoría F10 cotejó **43 CP** de los diez CU del avance y cuatro de los cinco CP de la dependencia CU-16. El quinto requiere conteos certificados y permanece pendiente. Los 14 CT se revisaron por aplicabilidad. CT-01, CT-02 y CT-07 tienen evidencia en el alcance actual. CT-03, CT-04, CT-08, CT-10, CT-12 y CT-13 disponen de evidencia parcial. CT-05, CT-06, CT-09, CT-11 y CT-14 requieren operaciones de fases posteriores. [Aceptación por RF, prueba, resultado y estado](../traceability/aceptacion-f10.md).
 
-El SRS adjunto se comprobó por revisión, número de páginas y SHA-256. Los criterios académicos se citan según el inventario de fuentes y el manual de continuidad. La copia original de la pauta no estuvo disponible en esta revisión. [Inventario de fuentes](../requirements/source-inventory.md).
+El SRS se comprobó por revisión, número de páginas y SHA-256. La pauta oficial se consultó en el checkout original y su SHA-256 coincide con el [inventario de fuentes](../requirements/source-inventory.md).
 
 ## 2. Arquitectura implementada
 
@@ -149,5 +149,5 @@ Los diez casos acreditados representan el 41,67 % del total de 24. El ciclo de c
 
 - PSMR-SRS rev. 1.2, 25/09/2026, pp. 10–19, anexos A–D; fuente local privada.
 - Rúbrica oficial Avance 02, secciones ii–iv; fuente local privada. [Inventario de fuentes](../requirements/source-inventory.md).
-- [Rama de entrega `team/release-hardening`](https://github.com/DaniAuditore/MinRepo/tree/team/release-hardening) · [revisión de código verificada](https://github.com/DaniAuditore/MinRepo/commit/ddc7977e908811eaf27bbd05095ce2d4040f67ff) · [CI de la rama](https://github.com/DaniAuditore/MinRepo/actions?query=branch%3Ateam%2Frelease-hardening) · [instrucciones](../../README.md).
+- [Rama de entrega `team/recovery-integration`](https://github.com/DaniAuditore/MinRepo/tree/team/recovery-integration) · [revisión de código verificada](https://github.com/DaniAuditore/MinRepo/commit/ddc7977e908811eaf27bbd05095ce2d4040f67ff) · [CI de la rama](https://github.com/DaniAuditore/MinRepo/actions?query=branch%3Ateam%2Frecovery-integration) · [instrucciones](../../README.md).
 - [Guion de video](avance-02-video.md). Grabar la ejecución local y enlazar el video antes de enviar.

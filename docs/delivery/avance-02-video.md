@@ -1,6 +1,6 @@
 # Guion de video — Avance 02 (4:55)
 
-Antes de grabar, deje listo PostgreSQL aislado y abra dos terminales, la matriz y el dashboard local PSMR. Use únicamente cuentas y datos sintéticos. Mantenga la URL de conexión, la contraseña y el token fuera de la captura. Compruebe la revisión funcional `ddc7977e908811eaf27bbd05095ce2d4040f67ff` y el SHA de `team/release-hardening` que se enviará al evaluador.
+Antes de grabar, deje listo PostgreSQL aislado y abra dos terminales, la matriz y el dashboard local PSMR. Use únicamente cuentas y datos sintéticos. Mantenga la URL de conexión, la contraseña y el token fuera de la captura. Compruebe la revisión funcional `ddc7977e908811eaf27bbd05095ce2d4040f67ff` y el SHA de `team/recovery-integration` que se enviará al evaluador.
 
 | Tiempo | Pantalla y narración |
 |---|---|
