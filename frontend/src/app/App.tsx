@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getHealth } from '../api/health'
+import { Identity } from '../features/identity/Identity'
 import '../styles/shell.css'
 
 const messages = {
@@ -35,6 +36,7 @@ export function App() {
           <p role="status" data-state={status}>{messages[status]}</p>
           <p>Esta comprobación indica si la API responde, no si la base de datos está disponible.</p>
         </section>
+        <Identity />
       </main>
     </>
   )

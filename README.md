@@ -1,6 +1,6 @@
 # PSMR · Memoria institucional
 
-Plataforma académica de la Universidad de La Frontera para resoluciones del Consejo de Derechos Humanos. **Fase 00: infraestructura, 0/24 casos de uso de negocio.** La interfaz consulta una API real; no autentica, no muestra registros simulados y no afirma que PostgreSQL esté listo. El prototipo anterior se conserva en `dev` (`54d67ca`) y en las ramas históricas.
+Plataforma académica de la Universidad de La Frontera para resoluciones del Consejo de Derechos Humanos. La integración actual ofrece cuentas individuales y sesiones revocables sobre PostgreSQL. El estado verificable de cada caso de uso se mantiene en la matriz de trazabilidad.
 
 Consulte el [estado verificado](docs/planning/current-status.md), la [matriz de trazabilidad](docs/traceability/avance-02.md) y el [contrato para contribuir](AGENTS.md).
 
@@ -24,6 +24,7 @@ Requisitos probados: Python 3.12, uv 0.10.9, Node 24.14.1, npm 11.11.0. Para per
    cd backend
    uv sync --locked --python 3.12
    uv run --locked alembic upgrade head
+   uv run --locked python -m app.identity.bootstrap
    uv run --locked uvicorn app.main:app --host 127.0.0.1 --port 8000
    ```
 
@@ -35,7 +36,9 @@ Requisitos probados: Python 3.12, uv 0.10.9, Node 24.14.1, npm 11.11.0. Para per
    npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
    ```
 
-Abra `http://127.0.0.1:5173`. La aplicación debe indicar **API disponible**; `http://127.0.0.1:5173/api/health` debe devolver `{"status":"ok"}` a través del proxy. Detenga la API y recargue: debe indicar **API no disponible**. `PSMR_API_PORT` configura únicamente el puerto loopback del proxy de desarrollo. El servidor de archivos del prototipo ya no es una vía de ejecución.
+La provisión solicita la contraseña (mínimo 12 caracteres) en una terminal interactiva; ejecútela solo al iniciar una base sin cuentas. Antes de arrancar Uvicorn para desarrollo local, exporte `PSMR_TRUSTED_ORIGIN=http://127.0.0.1:5173` y `PSMR_ALLOW_LOOPBACK_HTTP=1`. Con HTTPS, configure el origen exacto y deje desactivada la excepción de loopback para que la cookie sea Secure.
+
+Abra `http://127.0.0.1:5173`, inicie sesión con la cuenta recién creada y use **Administrar cuentas** para registrar las cuentas de ensayo. `PSMR_API_PORT` configura únicamente el puerto loopback del proxy de desarrollo. `/api/health` indica si la API responde; la consulta no comprueba PostgreSQL.
 
 ## Verificación
 
@@ -43,7 +46,7 @@ Abra `http://127.0.0.1:5173`. La aplicación debe indicar **API disponible**; `h
 |---|---|---|
 | `backend` | `uv run --locked pytest tests/unit` | Comportamiento aislado, sin PostgreSQL |
 | `backend` | `uv run --locked pytest tests/integration -rs` | HTTP y migración real en BD de prueba vacía; sin `TEST_DATABASE_URL`, se omite la prueba de BD |
-| `backend` | `uv run --locked pytest tests/bdd` | Gherkin en español y glue del health check, **no BDD de negocio** |
+| `backend` | `uv run --locked pytest tests/bdd -rs` | Gherkin en español; los escenarios de negocio necesitan `TEST_DATABASE_URL` |
 | `backend` | `uv run --locked ruff check .` y `uv run --locked ruff format --check .` | Lint y formato |
 | `backend` | `uv run --locked alembic upgrade head --sql` | SQL de la migración, sin sustituir la ejecución real |
 | `frontend` | `npm run test -- --run` | Renderizado y estados de red |
@@ -75,4 +78,4 @@ Los informes son `backend/coverage.xml` y `frontend/coverage/lcov.info`. Las tab
 
 `backend/app/` contiene la API y su configuración; `backend/migrations/` versiona el esquema. `backend/tests/` separa unitarias, integración y BDD. `frontend/src/` separa interfaz, cliente HTTP y estilos; `frontend/tests/` queda fuera de las fuentes de producción. `docs/` conserva requisitos, arquitectura, decisiones y planificación; `evidence/` contiene resúmenes verificables, no credenciales ni volcados completos.
 
-Faltan las fuentes oficiales para cerrar RF/CU/CP/CT. El objetivo posterior es 10/24 CU completos, o 11/24 si CU-16 se verifica íntegramente. F01 requiere autorización separada. No hay cuentas, sesiones, RBAC, auditoría de negocio ni cumplimiento de un CU en esta fase.
+El alcance del Avance 02 es 10/24 CU completos; CU-16 solo suma si se verifica íntegramente. Las fuentes oficiales se consultan localmente y sus originales quedan fuera del repositorio.
