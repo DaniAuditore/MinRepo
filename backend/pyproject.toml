@@ -4,6 +4,7 @@ version = "0.1.0"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "alembic>=1.13,<2",
+    "argon2-cffi>=25.1,<26",
     "fastapi>=0.115,<1",
     "psycopg[binary]>=3.2,<4",
     "pydantic>=2.9,<3",
@@ -27,7 +28,13 @@ python-downloads = "never"
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
-markers = ["infraestructura: infrastructure contract, not a business use case"]
+markers = [
+    "infraestructura: infrastructure contract, not a business use case",
+    "CU01: Acceder y cerrar sesión",
+    "CP01_01: Iniciar y cerrar sesión",
+    "CU02: Administrar cuentas",
+    "CP02_02: Proteger la última Dirección activa",
+]
 
 [tool.coverage.run]
 relative_files = true

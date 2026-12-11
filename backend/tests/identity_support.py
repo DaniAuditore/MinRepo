@@ -42,6 +42,11 @@ def identity_db(monkeypatch):
             if migrated:
                 with engine.begin() as connection:
                     config.attributes["connection"] = connection
+                    connection.execute(
+                        text(
+                            "DELETE FROM audit_event WHERE action = 'account.bootstrap'"
+                        )
+                    )
                     command.downgrade(config, "base")
                     connection.execute(text("DROP TABLE alembic_version"))
         finally:
