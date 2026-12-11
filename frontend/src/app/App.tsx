@@ -5,6 +5,7 @@ import { RequestsView } from '../features/records/RequestsView'
 import { ResolutionsView } from '../features/records/ResolutionsView'
 import { SessionsView } from '../features/sessions/SessionsView'
 import { TasksView } from '../features/tasks/TasksView'
+import { TagsView } from '../features/versions/TagsView'
 import type { Account } from '../features/identity/account'
 import '../styles/shell.css'
 
@@ -14,7 +15,7 @@ const messages = {
   unavailable: 'API no disponible',
 }
 
-const VIEWS = ['Estado', 'Sesiones', 'Solicitudes', 'Resoluciones', 'Tareas'] as const
+const VIEWS = ['Estado', 'Sesiones', 'Solicitudes', 'Resoluciones', 'Tareas', 'Etiquetas'] as const
 type View = (typeof VIEWS)[number]
 
 function HealthView() {
@@ -68,6 +69,7 @@ function BusinessViews({ account }: { account: Account }) {
         {view === 'Solicitudes' && <RequestsView />}
         {view === 'Resoluciones' && <ResolutionsView />}
         {view === 'Tareas' && <TasksView account={account} />}
+        {view === 'Etiquetas' && <TagsView account={account} />}
       </section>}
     </>
   )

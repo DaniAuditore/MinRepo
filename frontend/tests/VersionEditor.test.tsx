@@ -100,7 +100,7 @@ it('CP-08-03: without an active task the record is read-only', async () => {
   render(<VersionEditor versionId="v25" />)
   expect(await screen.findByText(/Solo lectura/)).toBeTruthy()
   expect(screen.queryByRole('button', { name: 'Guardar revisión' })).toBeNull()
-  expect((screen.getByLabelText('Resumen') as HTMLTextAreaElement).disabled).toBe(true)
+  expect(screen.getByLabelText('Resumen').matches(':disabled')).toBe(true)
   expect(puts(calls)).toHaveLength(0)
 })
 

@@ -15,6 +15,7 @@ import {
 } from '../../api/tasks'
 import type { Account } from '../identity/account'
 import { Alert, Field, feedbackOf, newKey, toText, type Feedback } from '../shared/forms'
+import { VersionEditor } from '../versions/VersionEditor'
 
 /**
  * CU-18 (assign and follow tasks) and CU-19 (review and close tasks).
@@ -155,6 +156,7 @@ function TaskPanel(props: { taskId: string; account: Account; onChanged: () => v
   const [observation, setObservation] = useState('')
   const [feedback, setFeedback] = useState<Feedback>(null)
   const [busy, setBusy] = useState(false)
+  const [ficha, setFicha] = useState(false)
 
   const load = useCallback(async () => {
     try {
@@ -276,6 +278,14 @@ function TaskPanel(props: { taskId: string; account: Account; onChanged: () => v
             </>
           )}
         </fieldset>
+      )}
+      {task.object_type === 'version' && (
+        <>
+          <button type="button" aria-expanded={ficha} onClick={() => setFicha((open) => !open)}>
+            {ficha ? 'Ocultar ficha' : 'Abrir ficha'}
+          </button>
+          {ficha && <VersionEditor versionId={task.object_id} />}
+        </>
       )}
     </article>
   )
