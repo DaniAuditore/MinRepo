@@ -4,11 +4,12 @@ from typing import Literal
 from uuid import UUID
 
 from app.core.actor import Actor, Role
-from app.core.errors import Forbidden
+from app.core.errors import Conflict, Forbidden, ValidationFailed
 from app.records.domain import visible_sensitivities
 
 Priority = Literal["baja", "media", "alta"]
 TaskState = Literal["En curso", "Pendiente de revisión", "Completada", "Suspendida"]
+ReviewDecision = Literal["approve", "return"]
 INTERNS = ("ACADE", "Pregrado")
 MANAGERS = ("Dirección", "Funcionario")
 
@@ -58,3 +59,17 @@ def is_participant(actor: Actor, task: Task) -> bool:
         task.assigned_by,
         task.supervisor_id,
     }
+
+
+def reviewed_state(
+    state: TaskState, decision: ReviewDecision, self_review: bool, note: str | None
+) -> TaskState:
+    if decision == "approve" and (
+        state == "Pendiente de revisión" or (self_review and state == "En curso")
+    ):
+        return "Completada"
+    if decision == "return" and state == "Pendiente de revisión":
+        if not note or not note.strip():
+            raise ValidationFailed({"note": "Indique el motivo de la devolución"})
+        return "En curso"
+    raise Conflict("El estado actual no admite esa revisión")

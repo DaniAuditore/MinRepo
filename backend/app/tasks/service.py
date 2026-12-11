@@ -12,10 +12,13 @@ from app.tasks.domain import (
     INTERNS,
     MANAGERS,
     Assignment,
+    ReviewDecision,
     Task,
+    TaskState,
     authorize_assignment,
     compatible,
     is_participant,
+    reviewed_state,
 )
 
 
@@ -70,6 +73,11 @@ def assign(db: Connection, actor: Actor, draft: Assignment) -> tuple[Task, bool]
                     "supervisor_id": "Seleccione un funcionario activo para supervisar a un practicante"
                 }
             )
+
+    elif responsible.role in INTERNS:
+        raise ValidationFailed(
+            {"supervisor_id": "Designe al funcionario que revisará la tarea"}
+        )
 
     existing = repository.task_by_key(db, draft.operation_key)
     if existing is not None:
@@ -131,3 +139,54 @@ def report_progress(db: Connection, actor: Actor, task_id: UUID, note: str) -> T
         raise Conflict("La tarea no está disponible para registrar avances")
     write_audit(db, actor.id, AuditEntry("task.progress", "task", task.id, note))
     return task
+
+
+def _transition(
+    db: Connection,
+    actor: Actor,
+    task: Task,
+    state: TaskState,
+    action: str,
+    note: str | None,
+) -> Task:
+    changed = repository.set_state(db, task.id, state)
+    write_audit(
+        db,
+        actor.id,
+        AuditEntry(
+            action,
+            "task",
+            task.id,
+            note,
+            {"previous_state": task.state, "state": changed.state},
+        ),
+    )
+    return changed
+
+
+def finish(db: Connection, actor: Actor, task_id: UUID, note: str | None) -> Task:
+    task = visible_task(db, actor, task_id, lock=True)
+    if actor.id != task.assignee_id or actor.role not in INTERNS:
+        raise Forbidden("Solo el practicante responsable informa el término")
+    if task.state != "En curso" or repository.target(db, task).blocked:
+        raise Conflict("La tarea no está en curso")
+    return _transition(db, actor, task, "Pendiente de revisión", "task.finish", note)
+
+
+def review(
+    db: Connection,
+    actor: Actor,
+    task_id: UUID,
+    decision: ReviewDecision,
+    note: str | None,
+) -> Task:
+    task = visible_task(db, actor, task_id, lock=True)
+    self_review = actor.id == task.assignee_id and actor.role in MANAGERS
+    supervisor = actor.role == "Funcionario" and task.supervisor_id == actor.id
+    if not self_review and not supervisor:
+        raise Forbidden("No puede revisar esta tarea")
+    if repository.target(db, task).blocked:
+        raise Conflict("El objeto de trabajo está bloqueado")
+    state = reviewed_state(task.state, decision, self_review, note)
+    action = "task.close" if state == "Completada" else "task.return"
+    return _transition(db, actor, task, state, action, note)

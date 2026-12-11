@@ -13,7 +13,7 @@ from app.core.errors import NotAuthenticated
 from app.core.sql_actor import load_active_actor
 from app.identity.store import lifecycle_lock
 from app.tasks import repository, service
-from app.tasks.domain import Assignment, Priority, Task
+from app.tasks.domain import Assignment, Priority, ReviewDecision, Task
 
 router = APIRouter(prefix="/api/tasks")
 Database = Annotated[Engine, Depends(get_engine)]
@@ -62,6 +62,23 @@ class ProgressBody(BaseModel):
     note: Annotated[
         str, StringConstraints(strip_whitespace=True, min_length=1, max_length=4000)
     ]
+
+
+class CompletionBody(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    note: (
+        Annotated[
+            str,
+            StringConstraints(
+                strip_whitespace=True, max_length=4000, pattern=r"^[^\x00]*$"
+            ),
+        ]
+        | None
+    ) = None
+
+
+class ReviewBody(CompletionBody):
+    decision: ReviewDecision
 
 
 class EventView(BaseModel):
@@ -123,4 +140,26 @@ def progress(
         engine,
         authorize,
         lambda db, actor: service.report_progress(db, actor, task_id, body.note),
+    )
+
+
+@router.post("/{task_id}/finish")
+def finish(
+    task_id: UUID, body: CompletionBody, engine: Database, authorize: Authorization
+) -> Task:
+    return _run(
+        engine,
+        authorize,
+        lambda db, actor: service.finish(db, actor, task_id, body.note),
+    )
+
+
+@router.post("/{task_id}/review")
+def review(
+    task_id: UUID, body: ReviewBody, engine: Database, authorize: Authorization
+) -> Task:
+    return _run(
+        engine,
+        authorize,
+        lambda db, actor: service.review(db, actor, task_id, body.decision, body.note),
     )

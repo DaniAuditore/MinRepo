@@ -3,7 +3,7 @@ from uuid import UUID
 from sqlalchemy import Connection, text
 
 from app.core.audit import AuditEntry, write_audit
-from app.tasks.domain import Assignment, Task
+from app.tasks.domain import Assignment, Task, TaskState
 
 _FIELDS = """id, operation_key, title, description, priority, due_date,
 assignee_id, assigned_by, supervisor_id, version_id, resolution_id, session_id,
@@ -51,6 +51,18 @@ def get_task(db: Connection, task_id: UUID, *, lock: bool = False) -> Task | Non
         .one_or_none()
     )
     return Task(**row) if row is not None else None
+
+
+def set_state(db: Connection, task_id: UUID, state: TaskState) -> Task:
+    row = (
+        db.execute(
+            text(f"UPDATE task SET state = :state WHERE id = :id RETURNING {_FIELDS}"),
+            {"id": task_id, "state": state},
+        )
+        .mappings()
+        .one()
+    )
+    return Task(**row)
 
 
 def target(db: Connection, task: Assignment, *, locked: bool = False):

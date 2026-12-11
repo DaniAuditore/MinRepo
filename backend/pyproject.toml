@@ -49,6 +49,8 @@ markers = [
     "CP18_01: Asignar tarea de versión y consultar avances",
     "CU08: Editar versión asignada",
     "CT01: Evitar sobrescritura de trabajo ajeno",
+    "CU19: Revisar y cerrar tareas",
+    "CP19_01: Reportar término y revisar trabajo",
 ]
 
 [tool.coverage.run]
