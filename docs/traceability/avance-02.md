@@ -1,11 +1,11 @@
 # Avance 02 — traceability against delivered revision 1.2
 
-Source identity: [local inventory](../requirements/source-inventory.md). Page numbers use the delivered PDF. The CP ranges below are inclusive; see B.2 (pp. 82–85) for individual links. **No business CU counted (0/24).** An SRS case design is not evidence of execution.
+Source identity: [local inventory](../requirements/source-inventory.md). Page numbers use the delivered PDF. The CP ranges below are inclusive; see B.2 (pp. 82–85) for individual links. **1/24 complete.** An SRS case design is not evidence of execution.
 
 | RF (page) | CU (Annex A page) | Annex B cases (pages) | Priority | Scope / expected result | Execution |
 |---|---|---|---|---|---|
-| RF-01 (10) | CU-01 (29) | CP-01-01–03 (54) | High | Active account, current role; logout invalidates access; inactive/incorrect denied | Pending |
-| RF-02 (10) | CU-02 (30) | CP-02-01–04 (55) | High | Create/list, last active Dirección, denial, deactivation with history and suspension | Pending; task integration in F04 |
+| RF-01 (10) | CU-01 (29) | CP-01-01–03 (54) | High | Active account, current role; logout invalidates access; inactive/incorrect denied | Complete; [F01 evidence](../../evidence/tdd/f01-identity.md) |
+| RF-02 (10) | CU-02 (30) | CP-02-01–04 (55) | High | Create/list, last active Dirección, denial, deactivation with history and suspension | Partial; CP-02-04 still needs task suspension and editing denial |
 | RF-04 (11) | CU-04 (32) | CP-04-01–04 (57–58); RF-04.2 also CP-05-06 | High | Prior classification request | Future |
 | RF-05 (12) | CU-05 (33) | CP-05-01–06 (58–60); CT-02 | High | Resolve request and prevent duplicate creation | Future |
 | RF-06 (12) | CU-06 (34) | CP-06-01–03 (60) | High | Authorized direct creation | Future |

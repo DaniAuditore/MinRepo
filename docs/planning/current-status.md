@@ -1,4 +1,14 @@
-# F01 in progress — F00 source reconciliation closed
+# Hito A — Identidad operativa
+
+Rama `team/recovery-integration`. Revisión funcional verificada: `8fba3ab` (backend `45c4422`). Fuentes privadas comprobadas contra los hashes del [inventario](../requirements/source-inventory.md). **1/24 completo (CU-01); CU-02 parcial**: la revocación funciona; faltan suspensión de tareas y rechazo de edición en CP-02-04. CU-16 aún no integrado.
+
+- PostgreSQL aislado: 34 pruebas backend aprobadas (incluye 2 BDD de identidad); Ruff lint y formato aprobados. Unitarias: 19, 60,78 % líneas / 15,62 % ramas.
+- Frontend: 7 pruebas, 85,83 % líneas / 63,21 % ramas; ESLint, TypeScript y build aprobados. Navegador real: acceso de Dirección, lista de cuentas, restauración tras recarga y cierre; desarrollo usa otra base.
+- Evidencia: [F01](../../evidence/tdd/f01-identity.md). Bootstrap registra procedencia local sin actor autenticado. El downgrade de esa revisión requiere una base donde no existan eventos de bootstrap.
+- Pendientes del hito: regresiones adicionales de espera y rollback; cobertura unitaria backend por debajo del umbral oficial. Sonar consolidado pendiente.
+- Próximo paso: incorporar `origin/team/f02-f03-records` (`518eaab`) conservando commits y conectar autenticación y CSRF a sus transacciones. Los cambios previos de `.atl/` permanecen en el checkout original; no hay cambios funcionales pendientes en este checkpoint.
+
+## Historial de reconciliación documental de F01
 
 Checked `feature/avance-02` at `efacc928d7e5b062fcc51fbff48fb2955c4165f8`. The two private local sources are available. The PDF has 99 physical pages, revision 1.2 dated 25/09/2026 and 24 CU. Source hashes and the actual rubric filename are in the [inventory](../requirements/source-inventory.md). The [traceability matrix](../traceability/avance-02.md) now cites eleven CU. This supersedes the source-absence statements in the historical F00 handoff below. No F01 business tests passed at this checkpoint; **0/24 complete**. Next: security design and observed RED/GREEN cycles on this branch. Do not start F02.
 
