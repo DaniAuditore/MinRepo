@@ -1,0 +1,121 @@
+import { useEffect, useState } from 'react'
+import type { FormEvent } from 'react'
+import { api, errorOf } from '../../api/http'
+import type { Account } from '../identity/account'
+import { AssignmentForm } from './AssignmentForm'
+
+export type Task = {
+  id: string
+  title: string
+  description: string
+  priority: string
+  state: 'En curso' | 'Pendiente de revisión' | 'Suspendida' | 'Completada'
+  assignee_id: string
+  supervisor_id: string | null
+  assigned_by: string
+  due_date: string | null
+  version_id: string | null
+}
+
+type Detail = { task: Task; history: {
+  actor: string; occurred_at: string; reason: string | null; action: string
+}[] }
+
+const ACTIONS: Record<string, string> = {
+  'task.assign': 'Asignación',
+  'task.progress': 'Avance',
+  'task.suspend': 'Suspensión',
+}
+
+export function TasksView({ account }: { account: Account }) {
+  const [tasks, setTasks] = useState<Task[]>([])
+  const [detail, setDetail] = useState<Detail>()
+  const [notice, setNotice] = useState('')
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+
+  useEffect(() => {
+    let ignore = false
+    void api<Task[]>('/api/tasks')
+      .then((results) => { if (!ignore) setTasks(results) })
+      .catch((failure: unknown) => { if (!ignore) setError(errorOf(failure).message) })
+    return () => { ignore = true }
+  }, [])
+
+  async function open(id: string) {
+    setBusy(true)
+    setError('')
+    setNotice('')
+    setDetail(undefined)
+    try {
+      setDetail(await api<Detail>(`/api/tasks/${id}`))
+    } catch (failure) {
+      setError(errorOf(failure).message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function progress(event: FormEvent<HTMLFormElement>, task: Task) {
+    event.preventDefault()
+    const form = event.currentTarget
+    setBusy(true)
+    setError('')
+    setNotice('')
+    try {
+      const body = Object.fromEntries(new FormData(form))
+      await api(`/api/tasks/${task.id}/progress`, { method: 'POST', body })
+      form.reset()
+      setNotice('Avance registrado.')
+      setDetail(await api<Detail>(`/api/tasks/${task.id}`))
+    } catch (failure) {
+      setError(errorOf(failure).message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  function assigned(task: Task) {
+    setTasks((current) => [task, ...current.filter((entry) => entry.id !== task.id)])
+    setNotice('Tarea asignada.')
+  }
+
+  return (
+    <>
+      <h1>Tareas</h1>
+      {(account.role === 'Funcionario' || account.role === 'Dirección') && (
+        <AssignmentForm account={account} onAssigned={assigned} />
+      )}
+      {error && <p role="alert">{error}</p>}
+      {notice && <p role="status">{notice}</p>}
+      <ul aria-label="Tareas autorizadas">
+        {tasks.map((task) => <li key={task.id}>
+          <button disabled={busy} onClick={() => void open(task.id)}>{task.title}</button> · {task.state}
+        </li>)}
+      </ul>
+      {detail && (
+        <section aria-label="Detalle de tarea">
+          <h2>{detail.task.title}</h2>
+          <p>{detail.task.description}</p>
+          <p>{detail.task.state} · Prioridad {detail.task.priority}{detail.task.due_date && ` · Vence ${detail.task.due_date}`}</p>
+          <h3>Historial</h3>
+          <ol>
+            {detail.history.map((event, index) => <li key={`${event.occurred_at}:${index}`}>
+              {ACTIONS[event.action] ?? event.action} · {event.actor} ·{' '}
+              <time dateTime={event.occurred_at}>{new Date(event.occurred_at).toLocaleString('es-CL')}</time>
+              {event.reason && ` · ${event.reason}`}
+            </li>)}
+          </ol>
+          {detail.task.assignee_id === account.id && detail.task.state === 'En curso' && (
+            <form onSubmit={(event) => void progress(event, detail.task)}>
+              <fieldset disabled={busy}>
+                <label>Avance <textarea name="note" required maxLength={4000} /></label>
+                <button type="submit">Registrar avance</button>
+              </fieldset>
+            </form>
+          )}
+        </section>
+      )}
+    </>
+  )
+}

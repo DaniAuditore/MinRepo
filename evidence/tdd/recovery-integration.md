@@ -13,3 +13,5 @@ El merge `c15a3d0` preservó los ciclos de Martín y unió las dos historias de 
 - **RED:** desde `backend`, `uv run --locked pytest -xq tests/integration/test_tasks.py tests/unit/test_task_rules.py tests/bdd/steps/test_cu18_tasks.py`, PostgreSQL aislado: 1 fallo esperado, `POST /api/tasks` devolvió 404 en vez de validar el título (CP-18-01). La ejecución se detuvo al primer fallo.
 - **GREEN backend:** mismo comando, 12 pruebas aprobadas (9 unitarias, 2 de integración con sesión real, 1 BDD). Ruff lint aprobado.
 - **RED frontend:** `npm run test -- --run tests/TasksView.test.tsx`: un fallo esperado, faltaba la navegación a Tareas.
+- **GREEN frontend:** `npm run coverage`: 32 aprobadas, 90,90 % líneas / 76,83 % ramas; asignación y registro de avance verificados por componentes. ESLint, TypeScript y build aprobados.
+- Regresión backend: 201 aprobadas; 118 unitarias, 77,45 % líneas / 63,24 % ramas. Ruff lint y formato aprobados. La desactivación suspende tareas abiertas con un evento en la misma transacción; CP-02-04 sigue parcial hasta verificar rechazo de guardado.

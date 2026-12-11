@@ -1,4 +1,12 @@
-# Hito B — Identidad, clasificación y resoluciones integradas
+# Hito C — Asignación y seguimiento de tareas
+
+Rama `team/recovery-integration`; backend dirigido `612c097`. **6/24 completos (25 %): CU-01/04/05/06/07/18.** CU-02 y CU-16 siguen parciales.
+
+- Backend: 201 aprobadas, con 118 unitarias (77,45 % líneas / 63,24 % ramas), integración y BDD sobre PostgreSQL aislado. Frontend: 32 aprobadas, 90,90 % líneas / 76,83 % ramas. Linters, formato Python, TypeScript y build aprobados.
+- [Evidencia de tareas](../../evidence/tdd/recovery-integration.md). Una tarea tiene un único objetivo tipado; Pregrado solo ve resoluciones de sensibilidad baja ligadas a tareas abiertas y no obtiene acceso a otros períodos. Desactivar suspende tareas abiertas y revoca sesiones junto con su auditoría.
+- Siguiente: implementar CU-08 sobre `version_revision`, verificar CP-02-04 de extremo a extremo y actualizar matriz. Después, revisión y cierre de tareas. Sin cambios funcionales pendientes en el checkpoint.
+
+## Hito B — Identidad, clasificación y resoluciones integradas
 
 Rama `team/recovery-integration`; revisión funcional `37f5a44`. **5/24 completos (20,83 %): CU-01/04/05/06/07.** CU-02 y CU-16 siguen parciales.
 

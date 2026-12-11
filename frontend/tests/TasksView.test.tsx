@@ -25,3 +25,27 @@ it('presents assigned work and records progress through the backend', async () =
   expect(await screen.findByText('Avance registrado.')).toBeTruthy()
   expect(calls.some((call) => call.method === 'POST' && call.url === '/api/tasks/t1/progress')).toBe(true)
 })
+
+it('lets a funcionario assign a version to a practitioner with a stable operation key', async () => {
+  const task = { id: 't1', title: 'Revisar ficha', state: 'En curso', assignee_id: 'a1' }
+  const calls = stubApi(
+    on('GET', '/api/health', { body: { status: 'ok' } }),
+    on('GET', '/api/auth/me', { body: { id: 'f1', identifier: 'F1', role: 'Funcionario', active: true } }),
+    on('GET', '/api/tasks', { body: [] }),
+    on('GET', '/api/tasks/assignees', { body: [{ id: 'a1', identifier: 'A1', role: 'ACADE' }] }),
+    on('GET', '/api/resolutions', { body: [{ id: 'r1', name: 'Agua', versions: [{ id: 'v1', session_label: 'Ordinaria 01/2025' }] }] }),
+    on('POST', '/api/tasks', { body: task, status: 201 }),
+  )
+  render(<App />)
+  fireEvent.click(await screen.findByRole('button', { name: 'Tareas' }))
+  await screen.findByRole('option', { name: 'Agua · Ordinaria 01/2025' })
+  fireEvent.change(screen.getByLabelText('Título'), { target: { value: 'Revisar ficha' } })
+  fireEvent.change(screen.getByLabelText('Descripción'), { target: { value: 'Completar campos' } })
+  fireEvent.change(screen.getByLabelText('Responsable'), { target: { value: 'a1' } })
+  fireEvent.change(screen.getByLabelText('Objeto', { exact: true }), { target: { value: 'v1' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Asignar tarea' }))
+  expect(await screen.findByText('Tarea asignada.')).toBeTruthy()
+  expect(calls.find((call) => call.method === 'POST')?.body).toMatchObject({
+    operation_key: expect.any(String), version_id: 'v1', assignee_id: 'a1', due_date: null,
+  })
+})
