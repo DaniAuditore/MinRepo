@@ -7,3 +7,7 @@ El merge `c15a3d0` preservó los ciclos de Martín y unió las dos historias de 
 - Regresión: `uv run --locked pytest -q`, 189 aprobadas. `uv run --locked ruff check .` y `uv run --locked ruff format --check .`, aprobados.
 - Cobertura unitaria: backend 109 pruebas, 82,21 % líneas y 75,23 % ramas (`uv run --locked pytest tests/unit --cov=app --cov-branch --cov-report=xml -q`); frontend 30 pruebas, 93,52 % líneas y 82,03 % ramas (`npm run coverage`). ESLint y build con TypeScript aprobados.
 - Navegador, base de desarrollo separada: login real como Dirección y pantallas de sesiones, solicitudes y resoluciones con respuestas 200; el cierre ocultó la navegación de negocio.
+
+## CU-18 — Asignación y progreso
+
+- **RED:** desde `backend`, `uv run --locked pytest -xq tests/integration/test_tasks.py tests/unit/test_task_rules.py tests/bdd/steps/test_cu18_tasks.py`, PostgreSQL aislado: 1 fallo esperado, `POST /api/tasks` devolvió 404 en vez de validar el título (CP-18-01). La ejecución se detuvo al primer fallo.
