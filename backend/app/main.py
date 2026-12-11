@@ -12,6 +12,7 @@ from app.identity.api import router as identity_router
 from app.records.api import router as records_router
 from app.records.version_api import router as version_router
 from app.tasks.api import router as tasks_router
+from app.traceability.api import router as traceability_router
 
 app = FastAPI()
 app.add_exception_handler(DomainError, domain_error_response)
@@ -21,6 +22,7 @@ app.include_router(cdh_sessions_router)
 app.include_router(records_router)
 app.include_router(version_router)
 app.include_router(tasks_router)
+app.include_router(traceability_router)
 
 
 @app.exception_handler(RequestValidationError)

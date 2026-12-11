@@ -6,7 +6,7 @@ from app.core.errors import Forbidden, ValidationFailed
 
 
 def test_account_scope_and_valid_period():
-    from app.traceability.service import validate_period, require_auditor
+    from app.traceability.service import require_auditor, validate_period
 
     require_auditor("Dirección")
     with pytest.raises(Forbidden):

@@ -35,3 +35,4 @@ El merge `c15a3d0` preservó los ciclos de Martín y unió las dos historias de 
 ## CU-23 — Auditoría global e historial autorizado
 
 - **RED:** `uv run --locked pytest -xq tests/integration/test_traceability.py tests/unit/test_audit_rules.py tests/bdd/steps/test_cu23_trace.py`, desde `backend` con PostgreSQL aislado: un fallo esperado; no existía la auditoría global (404 en vez de 403 para un funcionario).
+- **GREEN backend:** mismo comando, 5 aprobadas. Verifica filtros y paginación, denegación global, eventos de versiones dentro de su resolución y pérdida de acceso al cerrar la tarea, desactivar la cuenta o aumentar la sensibilidad.

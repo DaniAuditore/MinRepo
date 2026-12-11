@@ -51,6 +51,9 @@ markers = [
     "CT01: Evitar sobrescritura de trabajo ajeno",
     "CU19: Revisar y cerrar tareas",
     "CP19_01: Reportar término y revisar trabajo",
+    "CU23: Consultar trazabilidad",
+    "CP23_02: Denegar auditoría global a Funcionario",
+    "CP23_04: Consultar historial de objeto autorizado",
 ]
 
 [tool.coverage.run]
