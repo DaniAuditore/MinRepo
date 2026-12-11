@@ -9,6 +9,7 @@ from app.core.audit import AuditEntry
 from app.core.errors import Conflict, Forbidden, NotFound, ValidationFailed
 from app.tasks.domain import (
     PRACTICANTES,
+    AccountRef,
     ObjectType,
     Task,
     TaskDetail,
@@ -56,6 +57,8 @@ class TasksStore(ActorSource, Protocol):
     def list_tasks(self) -> list[Task]: ...
 
     def add_progress(self, task_id: UUID, note: str, author_id: UUID) -> Task: ...
+
+    def active_accounts(self) -> list[AccountRef]: ...
 
     def change_status(
         self,
@@ -164,6 +167,11 @@ def report_progress(
         AuditEntry("task.progress_reported", "task", task.id, None, {"note": text}),
     )
     return updated
+
+
+def assignable_accounts(store: TasksStore, account_id: UUID) -> list[AccountRef]:
+    """RF-18.1: active accounts the actor may assign (CU-18 step 1 input)."""
+    raise NotImplementedError
 
 
 def list_tasks(store: TasksStore, account_id: UUID) -> list[Task]:

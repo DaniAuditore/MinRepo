@@ -11,6 +11,7 @@ from uuid import UUID, uuid4
 from app.core.actor import Actor
 from app.records.domain import Sensitivity
 from app.tasks.domain import (
+    AccountRef,
     Assignment,
     ObjectType,
     Progress,
@@ -50,6 +51,18 @@ class FakeTasksStore(FakeActors):
         )
         return object_id
 
+    def identifier(self, account_id: UUID) -> str:
+        """Synthetic identifier: role plus creation order (e.g. ACADE-4)."""
+        order = list(self.actors).index(account_id) + 1
+        return f"{self.actors[account_id].role}-{order}"
+
+    def active_accounts(self) -> list[AccountRef]:
+        return [
+            AccountRef(actor.id, self.identifier(actor.id), actor.role)
+            for actor in self.actors.values()
+            if actor.id not in self.inactive
+        ]
+
     def load_assignee(self, account_id: UUID) -> Actor | None:
         return self.load_active_actor(account_id)
 
@@ -80,6 +93,7 @@ class FakeTasksStore(FakeActors):
             status="En curso",
             revision=1,
             created_by=actor_id,
+            assignee_identifier=self.identifier(draft.assignee_id),
         )
         self.tasks[task.id] = task
         self.keys[key] = task.id

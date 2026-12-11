@@ -76,6 +76,16 @@ class Task:
     status: TaskStatus
     revision: int
     created_by: UUID
+    assignee_identifier: str = ""
+
+
+@dataclass(frozen=True)
+class AccountRef:
+    """An active account offered as a possible responsible (no credentials)."""
+
+    id: UUID
+    identifier: str
+    role: Role
 
 
 @dataclass(frozen=True)

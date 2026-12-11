@@ -357,3 +357,22 @@ def test_rf_02_3_suspension_hook_keeps_responsible_and_progress(
         f"/api/tasks/{task_id}/progress", json={"expected_revision": 3, "note": "Tarde"}
     )
     assert denied.status_code == 401
+
+
+def test_rf_18_1_candidates_and_responsible_identifier(
+    db_engine: Engine, world: dict[str, UUID]
+) -> None:
+    """The assignment form offers only accounts the actor may assign."""
+    offered = ApiAs(db_engine, world["F1"]).get("/api/tasks/candidates")
+    assert offered.status_code == 200
+    assert sorted((a["identifier"], a["role"]) for a in offered.json()) == [
+        ("A1", "ACADE"),
+        ("F1", "Funcionario"),
+        ("P1", "Pregrado"),
+    ]
+    everyone = ApiAs(db_engine, world["D1"]).get("/api/tasks/candidates").json()
+    assert {a["identifier"] for a in everyone} == {"D1", "D2", "F1", "F2", "A1", "P1"}
+    assert all("password" not in key for a in everyone for key in a)
+    assert ApiAs(db_engine, world["A1"]).get("/api/tasks/candidates").status_code == 403
+    task = create(db_engine, world, "F1", f_t(world, "A1")).json()
+    assert task["assignee_identifier"] == "A1"

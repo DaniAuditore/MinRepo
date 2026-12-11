@@ -13,7 +13,13 @@ from app.core.errors import (
     ValidationFailed,
 )
 from app.tasks.domain import TaskInput
-from app.tasks.service import create_task, list_tasks, report_progress, task_detail
+from app.tasks.service import (
+    assignable_accounts,
+    create_task,
+    list_tasks,
+    report_progress,
+    task_detail,
+)
 from tests.unit.task_fakes import FakeTasksStore
 
 
@@ -260,3 +266,27 @@ def test_current_sensitivity_prevails_over_the_assignment(
     assert list_tasks(store, team["P1"]) == []
     with pytest.raises(NotFound):
         report_progress(store, team["P1"], task.id, 1, "Sin acceso vigente")
+
+
+def test_rf_18_1_assignable_accounts_follow_the_assignment_rule(
+    store: FakeTasksStore, team: dict[str, UUID]
+) -> None:
+    """Offer only active accounts the actor may assign; X1 is inactive."""
+
+    def offered(who: str) -> set[UUID]:
+        return {ref.id for ref in assignable_accounts(store, team[who])}
+
+    people = {team[name] for name in ("D1", "F1", "F2", "A1", "P1")}
+    assert offered("D1") == people
+    assert offered("F1") == {team["F1"], team["A1"], team["P1"]}
+    with pytest.raises(Forbidden):
+        assignable_accounts(store, team["A1"])
+    refs = {ref.id: ref for ref in assignable_accounts(store, team["F1"])}
+    assert (refs[team["A1"]].role, refs[team["A1"]].identifier) == ("ACADE", "ACADE-4")
+
+
+def test_task_carries_the_responsible_identifier(
+    store: FakeTasksStore, team: dict[str, UUID]
+) -> None:
+    task = create_task(store, team["F1"], uuid4(), f_t(team, "A1")).task
+    assert task.assignee_identifier == "ACADE-4"
