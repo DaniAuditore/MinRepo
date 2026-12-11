@@ -1,3 +1,5 @@
+from concurrent.futures import ThreadPoolExecutor
+from threading import Barrier
 from uuid import uuid4
 
 import pytest
@@ -161,3 +163,51 @@ def test_pregrado_visibility_is_scoped_and_deactivation_suspends_open_work(
             "task.progress",
             "task.suspend",
         ]
+
+
+def test_concurrent_progress_retry_persists_one_event(
+    identity_db, browser, task_context
+):
+    accounts, _, data = task_context
+    assignment = browser.post(
+        "/api/tasks", json={**data, "supervisor_id": accounts["F1"]}, headers=MUTATION
+    )
+    assert assignment.status_code == 201
+    task_id = assignment.json()["id"]
+    path = f"/api/tasks/{task_id}/progress"
+    headers = {**MUTATION, "Idempotency-Key": str(uuid4())}
+    note = {"note": "Revisé los campos"}
+    start = Barrier(2)
+
+    def submit(_):
+        with TestClient(app, base_url=ORIGIN) as intern:
+            assert login(intern, "A1").status_code == 200
+            start.wait(timeout=10)
+            return intern.post(path, json=note, headers=headers)
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        responses = list(pool.map(submit, range(2)))
+
+    where = "action = 'task.progress' AND object_type = 'task' AND object_id = :id"
+    assert count(identity_db, "audit_event", where, id=task_id) == 1
+    assert sorted(response.status_code for response in responses) == [200, 201]
+    assert all(response.json()["id"] == task_id for response in responses)
+    assert browser.post(path, json=note, headers=headers).status_code == 403
+
+    with TestClient(app, base_url=ORIGIN) as intern:
+        assert login(intern, "A1").status_code == 200
+        assert (
+            intern.post(path, json={"note": "Otra nota"}, headers=headers).status_code
+            == 409
+        )
+        assert count(identity_db, "audit_event", where, id=task_id) == 1
+        next_headers = {**headers, "Idempotency-Key": str(uuid4())}
+        assert intern.post(path, json=note, headers=next_headers).status_code == 201
+        assert count(identity_db, "audit_event", where, id=task_id) == 2
+
+        finish = intern.post(f"/api/tasks/{task_id}/finish", json={}, headers=MUTATION)
+        assert finish.status_code == 200
+        replay = intern.post(path, json=note, headers=headers)
+        assert replay.status_code == 200
+        assert replay.json()["state"] == "Pendiente de revisión"
+        assert count(identity_db, "audit_event", where, id=task_id) == 2

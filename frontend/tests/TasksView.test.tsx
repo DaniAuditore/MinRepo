@@ -26,6 +26,42 @@ it('presents assigned work and records progress through the backend', async () =
   expect(calls.some((call) => call.method === 'POST' && call.url === '/api/tasks/t1/progress')).toBe(true)
 })
 
+it('reuses the progress key after an uncertain result and starts a new operation after success', async () => {
+  const task = { id: 't1', title: 'Completar ficha', state: 'En curso', assignee_id: 'a1' }
+  const path = '/api/tasks/t1/progress'
+  let attempt = 0
+  const calls = stubApi(
+    on('GET', '/api/health', { body: { status: 'ok' } }),
+    on('GET', '/api/auth/me', { body: { id: 'a1', identifier: 'A1', role: 'ACADE', active: true } }),
+    on('GET', '/api/tasks', { body: [task] }),
+    on('GET', '/api/tasks/t1', { body: { task, history: [] } }),
+    on('POST', path, () => {
+      if (attempt++ === 0) throw new TypeError('Connection lost')
+      return { body: task, status: 200 }
+    }),
+  )
+  render(<App />)
+  fireEvent.click(await screen.findByRole('button', { name: 'Tareas' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Completar ficha' }))
+  const note = await screen.findByLabelText('Avance')
+  const submit = screen.getByRole('button', { name: 'Registrar avance' })
+  fireEvent.change(note, { target: { value: 'Revisé los campos' } })
+  fireEvent.click(submit)
+  expect((await screen.findByRole('alert')).textContent).toContain('No se pudo confirmar')
+  fireEvent.click(submit)
+  expect(await screen.findByText('Avance registrado.')).toBeTruthy()
+  fireEvent.change(note, { target: { value: 'Revisé los campos' } })
+  fireEvent.click(submit)
+  expect(await screen.findByText('Avance registrado.')).toBeTruthy()
+
+  const keys = calls.filter((call) => call.url === path).map((call) => call.headers.get('Idempotency-Key'))
+  expect(keys).toHaveLength(3)
+  expect(String(keys[0])).toMatch(/^[0-9a-f-]{36}$/)
+  expect(keys[1]).toBe(keys[0])
+  expect(String(keys[2])).toMatch(/^[0-9a-f-]{36}$/)
+  expect(keys[2]).not.toBe(keys[0])
+})
+
 it('lets a funcionario assign a version to a practitioner with a stable operation key', async () => {
   const task = { id: 't1', title: 'Revisar ficha', state: 'En curso', assignee_id: 'a1' }
   const calls = stubApi(
