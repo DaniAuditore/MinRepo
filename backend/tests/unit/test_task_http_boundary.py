@@ -13,7 +13,6 @@ import pytest
 from fastapi.testclient import TestClient
 from httpx import Response
 
-from app.core.actor import current_account_id
 from app.main import app
 from app.tasks.api import tasks_transactor
 from tests.unit.task_fakes import FakeTasksStore
@@ -26,11 +25,14 @@ class Client:
     def call(
         self, account: UUID | None, method: str, url: str, **kwargs: Any
     ) -> Response:
-        app.dependency_overrides[tasks_transactor] = lambda: (
-            lambda work: work(self.store)
-        )
+        """Replace only the authenticated transactor; rules run in services.
+
+        Without an account the real session dependency runs and answers 401.
+        """
         if account is not None:
-            app.dependency_overrides[current_account_id] = lambda: account
+            app.dependency_overrides[tasks_transactor] = lambda: (
+                lambda work: work(self.store, account)
+            )
         try:
             with TestClient(app) as client:
                 return client.request(method, url, **kwargs)

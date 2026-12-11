@@ -11,8 +11,8 @@ RF-18/19 (SRS pp. 17-18); dictionary 3.2.26; D.8 Cuenta-Tarea (p. 94):
 
 from alembic import op
 
-revision = "0005_tasks"
-down_revision = "0004_records"
+revision = "0006_tasks"
+down_revision = "0005_integrate_identity_records"
 branch_labels = None
 depends_on = None
 

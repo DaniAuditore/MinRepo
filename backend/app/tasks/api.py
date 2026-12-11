@@ -9,7 +9,7 @@ from fastapi import APIRouter, Depends, Response
 from pydantic import BaseModel
 from sqlalchemy import Engine
 
-from app.core.actor import current_account_id
+from app.core.actor import Authorization, run_authorized
 from app.core.database import get_engine
 from app.tasks import service
 from app.tasks.domain import Task, TaskDetail, TaskInput
@@ -17,20 +17,26 @@ from app.tasks.repository import SqlTasksStore
 from app.tasks.service import TasksStore
 
 T = TypeVar("T")
-Transactor = Callable[[Callable[[TasksStore], T]], T]
+Transactor = Callable[[Callable[[TasksStore, UUID], T]], T]
 
 router = APIRouter(tags=["tasks"])
 
 
-def tasks_transactor(engine: Annotated[Engine, Depends(get_engine)]) -> Transactor:
-    def run(work: Callable[[TasksStore], T]) -> T:
+def tasks_transactor(
+    authorize: Authorization, engine: Annotated[Engine, Depends(get_engine)]
+) -> Transactor:
+    """Authenticate the session inside the same transaction (ADR 007)."""
+
+    def run(work: Callable[[TasksStore, UUID], T]) -> T:
         with engine.begin() as connection:
-            return work(SqlTasksStore(connection))
+            store = SqlTasksStore(connection)
+            return run_authorized(
+                connection, authorize, lambda account: work(store, account)
+            )
 
     return run
 
 
-Account = Annotated[UUID, Depends(current_account_id)]
 Run = Annotated[Transactor, Depends(tasks_transactor)]
 
 
@@ -119,11 +125,9 @@ class TaskDetailView(TaskView):
 
 
 @router.post("/api/tasks", status_code=201)
-def create_task(
-    body: TaskBody, response: Response, account: Account, run: Run
-) -> TaskView:
+def create_task(body: TaskBody, response: Response, run: Run) -> TaskView:
     created = run(
-        lambda store: service.create_task(
+        lambda store, account: service.create_task(
             store, account, body.operation_key, body.to_input()
         )
     )
@@ -133,25 +137,23 @@ def create_task(
 
 
 @router.get("/api/tasks")
-def list_tasks(account: Account, run: Run) -> list[TaskView]:
+def list_tasks(run: Run) -> list[TaskView]:
     return [
         TaskView.of(task)
-        for task in run(lambda store: service.list_tasks(store, account))
+        for task in run(lambda store, account: service.list_tasks(store, account))
     ]
 
 
 @router.get("/api/tasks/{task_id}")
-def task_detail(task_id: UUID, account: Account, run: Run) -> TaskDetailView:
-    detail = run(lambda store: service.task_detail(store, account, task_id))
+def task_detail(task_id: UUID, run: Run) -> TaskDetailView:
+    detail = run(lambda store, account: service.task_detail(store, account, task_id))
     return TaskDetailView.of_detail(detail)
 
 
 @router.post("/api/tasks/{task_id}/progress")
-def report_progress(
-    task_id: UUID, body: ProgressBody, account: Account, run: Run
-) -> TaskView:
+def report_progress(task_id: UUID, body: ProgressBody, run: Run) -> TaskView:
     task = run(
-        lambda store: service.report_progress(
+        lambda store, account: service.report_progress(
             store, account, task_id, body.expected_revision, body.note
         )
     )
@@ -169,11 +171,9 @@ class RevisionBody(BaseModel):
 
 
 @router.post("/api/tasks/{task_id}/completion-report")
-def report_completion(
-    task_id: UUID, body: RevisionBody, account: Account, run: Run
-) -> TaskView:
+def report_completion(task_id: UUID, body: RevisionBody, run: Run) -> TaskView:
     task = run(
-        lambda store: service.report_completion(
+        lambda store, account: service.report_completion(
             store, account, task_id, body.expected_revision
         )
     )
@@ -181,11 +181,9 @@ def report_completion(
 
 
 @router.post("/api/tasks/{task_id}/review")
-def review_task(
-    task_id: UUID, body: ReviewBody, account: Account, run: Run
-) -> TaskView:
+def review_task(task_id: UUID, body: ReviewBody, run: Run) -> TaskView:
     task = run(
-        lambda store: service.review_task(
+        lambda store, account: service.review_task(
             store,
             account,
             task_id,
@@ -198,11 +196,9 @@ def review_task(
 
 
 @router.post("/api/tasks/{task_id}/close")
-def close_own_task(
-    task_id: UUID, body: RevisionBody, account: Account, run: Run
-) -> TaskView:
+def close_own_task(task_id: UUID, body: RevisionBody, run: Run) -> TaskView:
     task = run(
-        lambda store: service.close_own_task(
+        lambda store, account: service.close_own_task(
             store, account, task_id, body.expected_revision
         )
     )
