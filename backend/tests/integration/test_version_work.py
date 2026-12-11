@@ -2,8 +2,10 @@ from concurrent.futures import ThreadPoolExecutor
 from threading import Barrier
 from uuid import uuid4
 
+import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import text
+from sqlalchemy.exc import IntegrityError
 
 from app.main import app
 from tests.identity_support import MUTATION, ORIGIN, browser, identity_db, login
@@ -85,7 +87,8 @@ def test_tag_permissions_and_previous_snapshot(identity_db, browser, task_contex
     with identity_db.begin() as db:
         # Synthetic prior snapshot; does not simulate a working certification operation.
         db.execute(
-            text("""UPDATE version_revision SET content = CAST(:content AS jsonb)
+            text("""INSERT INTO version_revision(version_id, number, content, author_id)
+            SELECT version_id, 2, CAST(:content AS jsonb), author_id FROM version_revision
             WHERE version_id = :id AND number = 1"""),
             {
                 "id": assignment["version_id"],
@@ -100,8 +103,8 @@ def test_tag_permissions_and_previous_snapshot(identity_db, browser, task_contex
             ).status_code
             == 403
         )
-        assert save(staff, path, 1, tag_ids=[str(uuid4())]).status_code == 422
-        result = save(staff, path, 1, tag_ids=[tag_id], summary="Borrador nuevo")
+        assert save(staff, path, 2, tag_ids=[str(uuid4())]).status_code == 422
+        result = save(staff, path, 2, tag_ids=[tag_id], summary="Borrador nuevo")
         assert result.status_code == 200
         assert result.json()["content"]["tags"] == [tag.json()]
     with identity_db.connect() as db:
@@ -115,8 +118,48 @@ def test_tag_permissions_and_previous_snapshot(identity_db, browser, task_contex
             .scalars()
             .all()
         )
-        assert rows[0] == snapshot
-        assert rows[1]["summary"] == "Borrador nuevo"
+        assert rows[1] == snapshot
+        assert rows[2]["summary"] == "Borrador nuevo"
+
+
+@pytest.mark.parametrize(
+    "statement",
+    [
+        "UPDATE version_revision SET content = '{}' WHERE version_id = :id",
+        "DELETE FROM version_revision WHERE version_id = :id",
+    ],
+)
+def test_postgresql_rejects_rewriting_saved_revisions(
+    identity_db, task_context, statement
+):
+    _, _, assignment = task_context
+    with pytest.raises(IntegrityError), identity_db.begin() as db:
+        db.execute(text(statement), {"id": assignment["version_id"]})
+
+
+def test_suspended_assignment_blocks_edit_even_with_session(
+    identity_db, browser, task_context
+):
+    from app.tasks.repository import suspend_open_tasks
+
+    accounts, _, assignment = task_context
+    director = browser.get("/api/auth/me").json()["id"]
+    grant(browser, assignment, accounts["F1"])
+    assert login(browser, "F1").status_code == 200
+    path = work_path(assignment)
+    assert browser.get(path).status_code == 200
+    with identity_db.begin() as db:
+        db.execute(
+            text("SELECT id FROM account WHERE id = :id FOR UPDATE"),
+            {"id": accounts["F1"]},
+        )
+        suspend_open_tasks(db, director, accounts["F1"])
+    assert browser.get("/api/auth/me").status_code == 200
+    assert save(browser, path, 1, summary="Tarea suspendida").status_code == 403
+    with identity_db.connect() as db:
+        assert (
+            db.execute(text("SELECT count(*) FROM version_revision")).scalar_one() == 1
+        )
 
 
 def test_parallel_saves_allow_only_one_revision(identity_db, browser, task_context):

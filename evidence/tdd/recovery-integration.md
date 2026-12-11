@@ -39,3 +39,8 @@ El merge `c15a3d0` preservó los ciclos de Martín y unió las dos historias de 
 - **RED frontend:** `npm run test -- --run tests/TraceView.test.tsx`: un fallo esperado; faltaba navegación a «Trazabilidad».
 - **GREEN frontend:** `npm run coverage`: 36 aprobadas; 86,01 % líneas / 74,36 % ramas. ESLint, TypeScript y build aprobados.
 - Regresión backend: 125 unitarias (73,82 % líneas / 54,62 % ramas), 64 de integración y 29 BDD, todas aprobadas. Alembic tiene un único head `0007_tags`; Ruff lint y formato aprobados.
+
+## Consolidación — Revisiones inmutables
+
+- Adaptación de la guarda PostgreSQL de Esteban (`b4d03cd`) y de la prueba que aísla el efecto de suspender una tarea de la revocación de sesión (`ef7e701`), de `origin/team/f04-f06-work`.
+- **RED:** `uv run --locked pytest -q tests/integration/test_version_work.py -k "rewriting or suspended"`: PostgreSQL todavía aceptaba modificar y borrar revisiones (2 fallos esperados); la guarda de edición por tarea suspendida ya pasó.
