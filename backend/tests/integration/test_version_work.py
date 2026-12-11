@@ -44,9 +44,13 @@ def save(client, path, number, **changes):
 def test_task_required_even_for_direction_and_deactivation_denies_save(
     identity_db, browser, task_context
 ):
-    accounts, _, assignment = task_context
+    accounts, resolution, assignment = task_context
     path = work_path(assignment)
     assert save(browser, path, 1, summary="Dirección sin tarea").status_code == 403
+    with TestClient(app, base_url=ORIGIN) as staff:
+        assert login(staff, "F1").status_code == 200
+        assert staff.get(f"/api/resolutions/{resolution['id']}").status_code == 200
+        assert save(staff, path, 1, summary="Funcionario sin tarea").status_code == 403
     task_id = grant(
         browser, {**assignment, "supervisor_id": accounts["F1"]}, accounts["A1"]
     )
@@ -108,6 +112,7 @@ def test_tag_permissions_and_previous_snapshot(identity_db, browser, task_contex
         assert result.status_code == 200
         assert result.json()["content"]["tags"] == [tag.json()]
     with identity_db.connect() as db:
+        assert db.execute(text("SELECT count(*) FROM thematic_tag")).scalar_one() == 1
         rows = (
             db.execute(
                 text(
@@ -120,6 +125,28 @@ def test_tag_permissions_and_previous_snapshot(identity_db, browser, task_contex
         )
         assert rows[1] == snapshot
         assert rows[2]["summary"] == "Borrador nuevo"
+
+
+def test_ct07_consensus_clears_only_the_current_vote(
+    identity_db, browser, task_context
+):
+    accounts, _, assignment = task_context
+    grant(browser, assignment, accounts["F1"])
+    path = work_path(assignment)
+    assert login(browser, "F1").status_code == 200
+    assert (
+        save(browser, path, 1, adoption="Votación", chile_vote="A favor").status_code
+        == 200
+    )
+    assert save(browser, path, 2, adoption="Consenso").status_code == 200
+    with identity_db.connect() as db:
+        voted, consensus = db.execute(
+            text("""SELECT content FROM version_revision
+            WHERE version_id = :id AND number IN (2, 3) ORDER BY number"""),
+            {"id": assignment["version_id"]},
+        ).scalars()
+    assert (voted["adoption"], voted["chile_vote"]) == ("Votación", "A favor")
+    assert (consensus["adoption"], consensus.get("chile_vote")) == ("Consenso", None)
 
 
 @pytest.mark.parametrize(

@@ -47,6 +47,7 @@ def test_practitioner_reports_supervisor_returns_and_closes(identity_db, task_co
         assert login(other, "F2").status_code == 200
         task = new_task(staff, assignment)
         assert review(intern, task, "approve").status_code == 403
+        assert intern.get(f"/api/tasks/{task}").json()["task"]["state"] == "En curso"
         assert (
             intern.post(
                 f"/api/tasks/{task}/progress",
@@ -58,6 +59,10 @@ def test_practitioner_reports_supervisor_returns_and_closes(identity_db, task_co
         assert finish(intern, task).json()["state"] == "Pendiente de revisión"
         assert review(other, task, "approve").status_code == 404
         assert review(staff, task, "return", " ").status_code == 422
+        assert (
+            staff.get(f"/api/tasks/{task}").json()["task"]["state"]
+            == "Pendiente de revisión"
+        )
         assert (
             review(staff, task, "return", "Completar resumen").json()["state"]
             == "En curso"
@@ -87,7 +92,9 @@ def test_practitioner_reports_supervisor_returns_and_closes(identity_db, task_co
         )
 
 
-def test_staff_and_direction_can_close_their_own_task(browser, task_context):
+def test_staff_and_direction_can_close_their_own_task(
+    identity_db, browser, task_context
+):
     accounts, _, assignment = task_context
     director = browser.get("/api/auth/me").json()["id"]
     assert (
@@ -97,9 +104,18 @@ def test_staff_and_direction_can_close_their_own_task(browser, task_context):
         == "Completada"
     )
     assert login(browser, "F1").status_code == 200
-    assert (
-        review(
-            browser, new_task(browser, assignment, accounts["F1"]), "approve"
-        ).json()["state"]
-        == "Completada"
-    )
+    task = new_task(browser, assignment, accounts["F1"])
+    assert review(browser, task, "approve").json()["state"] == "Completada"
+    history = browser.get(f"/api/tasks/{task}").json()["history"]
+    assert [(event["actor"], event["action"]) for event in history] == [
+        ("F1", "task.assign"),
+        ("F1", "task.close"),
+    ]
+    with identity_db.connect() as db:
+        assert (
+            db.execute(
+                text("SELECT work_state FROM resolution_version WHERE id=:id"),
+                {"id": assignment["version_id"]},
+            ).scalar_one()
+            == "Editable"
+        )

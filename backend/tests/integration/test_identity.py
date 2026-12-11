@@ -98,6 +98,11 @@ def test_session_lifecycle_and_generic_denials(identity_db, browser):
         denied = login(browser, identifier, password)
         assert denied.status_code == 401
         assert "set-cookie" not in denied.headers
+    with identity_db.connect() as connection:
+        assert (
+            connection.execute(text("SELECT count(*) FROM auth_session")).scalar_one()
+            == 0
+        )
     response = login(browser, "D1")
     assert response.status_code == 200
     assert response.json()["role"] == "Dirección"
@@ -167,7 +172,10 @@ def test_account_creation_denial_and_deactivation_preserve_audit(identity_db, br
         assert browser.post(path).status_code == 403
         assert browser.post(path, headers=MUTATION).json()["active"] is False
         assert staff.get("/api/auth/me").status_code == 401
-        assert login(staff, "F1").json() == login(staff, "missing").json()
+        inactive = login(staff, "F1")
+        assert inactive.status_code == 401
+        assert "set-cookie" not in inactive.headers
+        assert inactive.json() == login(staff, "missing").json()
     with identity_db.connect() as connection:
         events = connection.execute(
             text("""SELECT a.identifier, e.action
@@ -184,6 +192,36 @@ def test_account_creation_denial_and_deactivation_preserve_audit(identity_db, br
             FROM auth_session s WHERE s.account_id = :id"""),
             {"id": account["id"]},
         ).scalar_one()
+        assert (
+            connection.execute(
+                text("SELECT active FROM account WHERE id = :id"), {"id": account["id"]}
+            ).scalar_one()
+            is False
+        )
+
+
+def test_direction_creates_an_active_academic_account_with_timestamped_audit(
+    identity_db, browser
+):
+    director = bootstrap(identity_db)
+    assert login(browser, "D1").status_code == 200
+    created = create_account(browser, "A2", "ACADE")
+    assert created.status_code == 201
+    account = created.json()
+    assert (account["identifier"], account["role"], account["active"]) == (
+        "A2",
+        "ACADE",
+        True,
+    )
+    assert account in browser.get("/api/accounts").json()
+    with identity_db.connect() as connection:
+        actor, occurred_at = connection.execute(
+            text("""SELECT actor_id, occurred_at FROM audit_event
+            WHERE object_id = :id AND action = 'account.create'"""),
+            {"id": account["id"]},
+        ).one()
+    assert actor == director.id
+    assert occurred_at.utcoffset() is not None
 
 
 def test_two_self_deactivations_leave_one_active_director(identity_db, browser):

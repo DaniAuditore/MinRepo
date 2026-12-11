@@ -4,10 +4,11 @@ from unittest.mock import Mock
 from uuid import uuid4
 
 import pytest
+from fastapi import Response
 
 from app.core.actor import Actor
-from app.core.errors import Forbidden, NotFound, ValidationFailed
-from app.traceability import repository, service
+from app.core.errors import Forbidden, NotAuthenticated, NotFound, ValidationFailed
+from app.traceability import api, repository, service
 from app.traceability.projection import public_changes
 from app.traceability.repository import AuditFilter, EventPage
 
@@ -182,3 +183,52 @@ def test_projection_restricts_revision_diffs_and_nested_tags():
             "tags": {"before": [], "after": [{"id": "tag", "name": "Demo"}]},
         },
     }
+
+
+def test_http_audit_maps_parameters_and_does_not_cache_authorized_history(
+    events, monkeypatch
+):
+    account = Actor(uuid4(), "Dirección")
+    db, object_id, moment = object(), uuid4(), datetime.now(UTC)
+    engine = SimpleNamespace(begin=lambda: nullcontext(db))
+    monkeypatch.setattr(api, "load_active_actor", Mock(return_value=account))
+    monkeypatch.setattr(repository, "lock_scope_object", Mock(return_value=True))
+    response = Response()
+    authorize = Mock(return_value=account.id)
+
+    api.audit(
+        response,
+        engine,
+        authorize,
+        account.id,
+        "cdh_session",
+        object_id,
+        moment,
+        moment,
+        10,
+        1,
+    )
+    assert response.headers["Cache-Control"] == "no-store"
+    events.assert_called_once_with(
+        db, AuditFilter(account.id, "cdh_session", object_id, moment, moment, 10, 1)
+    )
+    assert authorize.call_count == 2
+
+    events.reset_mock()
+    response = Response()
+    api.history("cdh_session", object_id, response, engine, authorize, 10, 1)
+    assert response.headers["Cache-Control"] == "no-store"
+    events.assert_called_once_with(
+        db, AuditFilter(before=10, limit=1), {"cdh_session": [object_id]}
+    )
+
+
+def test_http_audit_rejects_a_missing_active_actor(events, monkeypatch):
+    engine = SimpleNamespace(begin=lambda: nullcontext(object()))
+    monkeypatch.setattr(api, "load_active_actor", Mock(return_value=None))
+    with pytest.raises(NotAuthenticated):
+        api.audit(Response(), engine, Mock(return_value=uuid4()))
+    events.assert_not_called()
+
+
+from contextlib import nullcontext
