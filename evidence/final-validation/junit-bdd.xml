@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="bdd" tests="29" errors="0" failures="0" skipped="0" time="13.323">
+  <testcase classname="tests.bdd.steps.test_cu04_solicitar_clasificacion" name="test_solicitar_clasificación_sin_año_ni_sesión" time="0.755" />
+  <testcase classname="tests.bdd.steps.test_cu04_solicitar_clasificacion" name="test_rechazar_una_solicitud_sin_referencia" time="0.070" />
+  <testcase classname="tests.bdd.steps.test_cu04_solicitar_clasificacion" name="test_denegar_la_solicitud_de_un_practicante" time="0.058" />
+  <testcase classname="tests.bdd.steps.test_cu04_solicitar_clasificacion" name="test_corregir_y_reenviar_una_solicitud_devuelta" time="0.258" />
+  <testcase classname="tests.bdd.steps.test_cu05_resolver_clasificacion" name="test_repetir_una_aprobación_sin_duplicar_el_alta" time="0.380" />
+  <testcase classname="tests.bdd.steps.test_cu05_resolver_clasificacion" name="test_aprobar_y_crear_automáticamente" time="0.138" />
+  <testcase classname="tests.bdd.steps.test_cu05_resolver_clasificacion" name="test_exigir_motivo_de_devolución" time="0.198" />
+  <testcase classname="tests.bdd.steps.test_cu05_resolver_clasificacion" name="test_denegar_aprobación_de_funcionario" time="0.227" />
+  <testcase classname="tests.bdd.steps.test_cu05_resolver_clasificacion" name="test_devolver_con_observación" time="0.199" />
+  <testcase classname="tests.bdd.steps.test_cu05_resolver_clasificacion" name="test_rechazar_con_observación" time="0.192" />
+  <testcase classname="tests.bdd.steps.test_cu05_resolver_clasificacion" name="test_exigir_sesión_al_aprobar" time="0.221" />
+  <testcase classname="tests.bdd.steps.test_cu06_crear_resolucion" name="test_crear_directamente" time="0.242" />
+  <testcase classname="tests.bdd.steps.test_cu06_crear_resolucion" name="test_impedir_alta_sin_clasificación" time="0.060" />
+  <testcase classname="tests.bdd.steps.test_cu06_crear_resolucion" name="test_denegar_alta_directa_de_funcionario" time="0.143" />
+  <testcase classname="tests.bdd.steps.test_cu07_agregar_version" name="test_agregar_período" time="0.321" />
+  <testcase classname="tests.bdd.steps.test_cu07_agregar_version" name="test_impedir_duplicado" time="0.099" />
+  <testcase classname="tests.bdd.steps.test_cu07_agregar_version" name="test_denegar_alta_por_practicante" time="0.089" />
+  <testcase classname="tests.bdd.steps.test_cu07_agregar_version" name="test_rechazar_sesión_inexistente" time="0.174" />
+  <testcase classname="tests.bdd.steps.test_cu08_work" name="test_evitar_sobrescritura_de_trabajo_ajeno" time="1.636" />
+  <testcase classname="tests.bdd.steps.test_cu16_sesiones" name="test_registrar_una_sesión_extraordinaria_futura_con_fechas_por_confirmar" time="0.359" />
+  <testcase classname="tests.bdd.steps.test_cu16_sesiones" name="test_rechazar_un_rango_de_fechas_cuyo_término_precede_al_inicio" time="0.076" />
+  <testcase classname="tests.bdd.steps.test_cu16_sesiones" name="test_denegar_la_gestión_de_sesiones_a_un_practicante" time="0.141" />
+  <testcase classname="tests.bdd.steps.test_cu16_sesiones" name="test_exigir_tema_en_una_sesión_extraordinaria" time="0.165" />
+  <testcase classname="tests.bdd.steps.test_cu18_tasks" name="test_asignar_tarea_de_versión_y_consultar_el_avance" time="1.373" />
+  <testcase classname="tests.bdd.steps.test_cu19_review" name="test_un_practicante_reporta_término_sin_cerrar_la_tarea" time="1.563" />
+  <testcase classname="tests.bdd.steps.test_cu23_trace" name="test_diferenciar_auditoría_global_de_historial_autorizado" time="1.165" />
+  <testcase classname="tests.bdd.steps.test_health_scenario" name="test_consultar_si_la_api_está_activa" time="0.015" />
+  <testcase classname="tests.bdd.steps.test_identity_scenarios" name="test_proteger_la_última_cuenta_activa_de_dirección" time="0.759" />
+  <testcase classname="tests.bdd.steps.test_identity_scenarios" name="test_iniciar_y_cerrar_sesión" time="0.820" />
+</testsuite>

@@ -1,0 +1,26 @@
+.playwright-mcp/
+.vscode/
+.idea/
+*.log
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+.scannerwork/
+node_modules/
+.venv/
+.uv-cache/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+/frontend/coverage/
+dist/
+*.tsbuildinfo
+reports/
+# Private academic authorities: keep the local originals available, never stage them.
+/docs/requirements/*.pdf
+/docs/requirements/Avance_02_Proyecto_Semestral.md

@@ -1,0 +1,107 @@
+{
+  "component": {
+    "key": "PSMR",
+    "name": "PSMR",
+    "qualifier": "TRK",
+    "measures": [
+      {
+        "metric": "coverage",
+        "value": "82.4",
+        "bestValue": false
+      },
+      {
+        "metric": "reliability_rating",
+        "value": "1.0",
+        "bestValue": true
+      },
+      {
+        "metric": "duplicated_lines_density",
+        "value": "0.6",
+        "bestValue": false
+      },
+      {
+        "metric": "code_smells",
+        "value": "0",
+        "bestValue": true
+      },
+      {
+        "metric": "security_rating",
+        "value": "1.0",
+        "bestValue": true
+      },
+      {
+        "metric": "new_coverage",
+        "period": {
+          "index": 1,
+          "value": "82.5",
+          "bestValue": false
+        }
+      },
+      {
+        "metric": "new_branch_coverage",
+        "period": {
+          "index": 1,
+          "value": "76.8",
+          "bestValue": false
+        }
+      },
+      {
+        "metric": "security_hotspots",
+        "value": "0",
+        "bestValue": true
+      },
+      {
+        "metric": "sqale_index",
+        "value": "0",
+        "bestValue": true
+      },
+      {
+        "metric": "sqale_rating",
+        "value": "1.0",
+        "bestValue": true
+      },
+      {
+        "metric": "new_line_coverage",
+        "period": {
+          "index": 1,
+          "value": "84.3",
+          "bestValue": false
+        }
+      },
+      {
+        "metric": "bugs",
+        "value": "0",
+        "bestValue": true
+      },
+      {
+        "metric": "branch_coverage",
+        "value": "76.6",
+        "bestValue": false
+      },
+      {
+        "metric": "vulnerabilities",
+        "value": "0",
+        "bestValue": true
+      },
+      {
+        "metric": "line_coverage",
+        "value": "84.2",
+        "bestValue": false
+      },
+      {
+        "metric": "new_duplicated_lines_density",
+        "period": {
+          "index": 1,
+          "value": "0.30935",
+          "bestValue": false
+        }
+      }
+    ]
+  },
+  "period": {
+    "index": 1,
+    "mode": "SPECIFIC_ANALYSIS",
+    "date": "2026-12-10T00:00:00+0000",
+    "parameter": "3cc91d64-2fbf-46f5-9cbf-dbe6c33c0275"
+  }
+}

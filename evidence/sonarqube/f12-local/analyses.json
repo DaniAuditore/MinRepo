@@ -1,0 +1,87 @@
+﻿{
+    "paging":  {
+                   "pageIndex":  1,
+                   "pageSize":  100,
+                   "total":  5
+               },
+    "analyses":  [
+                     {
+                         "key":  "683217fa-52b8-436a-8e2e-3ee4c1522bb3",
+                         "date":  "2026-12-11T15:47:27+0000",
+                         "events":  [
+                                        {
+                                            "key":  "696f402b-fdbe-4f70-8a86-71e90343c1bb",
+                                            "category":  "VERSION",
+                                            "name":  "0.2.0"
+                                        }
+                                    ],
+                         "projectVersion":  "0.2.0",
+                         "manualNewCodePeriodBaseline":  false,
+                         "revision":  "ac51229eb51b9003773e923dc769ea585b880e6a",
+                         "detectedCI":  "undetected"
+                     },
+                     {
+                         "key":  "fbab05db-f6bc-48c1-952c-b8a62c9123ce",
+                         "date":  "2026-12-11T14:55:27+0000",
+                         "events":  [
+                                        {
+                                            "key":  "6e14f89b-7aae-42e3-ad23-5066cf2854cf",
+                                            "category":  "QUALITY_GATE",
+                                            "name":  "Passed",
+                                            "description":  ""
+                                        }
+                                    ],
+                         "projectVersion":  "0.2.0",
+                         "manualNewCodePeriodBaseline":  false,
+                         "revision":  "36a965bd440147876713c952db21df925fe08481",
+                         "detectedCI":  "undetected"
+                     },
+                     {
+                         "key":  "1ced7103-9b7c-46b4-b318-da78919fe389",
+                         "date":  "2026-12-11T02:03:19+0000",
+                         "events":  [
+
+                                    ],
+                         "projectVersion":  "0.2.0",
+                         "manualNewCodePeriodBaseline":  false,
+                         "revision":  "2730c46f89c6ba2dafb4e90fe75f2fc9db93e5c6",
+                         "detectedCI":  "undetected"
+                     },
+                     {
+                         "key":  "b36b6623-891c-491c-ac8e-2e61788959a7",
+                         "date":  "2026-12-11T01:56:48+0000",
+                         "events":  [
+                                        {
+                                            "key":  "db47bae7-4adc-431d-be00-b6b36eb4b5e2",
+                                            "category":  "QUALITY_GATE",
+                                            "name":  "Failed",
+                                            "description":  "New Issues \u003e 0, Coverage on New Code \u003c 80"
+                                        }
+                                    ],
+                         "projectVersion":  "0.2.0",
+                         "manualNewCodePeriodBaseline":  false,
+                         "revision":  "021d9fffe9dd3c517a6b0a4d69ff8094278c977c",
+                         "detectedCI":  "undetected"
+                     },
+                     {
+                         "key":  "119f8675-e1d1-402b-9092-5a079cf3c5bd",
+                         "date":  "2026-12-10T02:00:27+0000",
+                         "events":  [
+                                        {
+                                            "key":  "af7162ec-22f9-4540-bfbd-4b0704616f34",
+                                            "category":  "SQ_UPGRADE",
+                                            "name":  "26.12.0.136340"
+                                        },
+                                        {
+                                            "key":  "b273868b-2834-4778-86fe-3bfea227cc53",
+                                            "category":  "VERSION",
+                                            "name":  "0.1.0"
+                                        }
+                                    ],
+                         "projectVersion":  "0.1.0",
+                         "manualNewCodePeriodBaseline":  true,
+                         "revision":  "afd9cea6de55c92eaa6d7be3ed6ddb1d0b83bbbb",
+                         "detectedCI":  "undetected"
+                     }
+                 ]
+}

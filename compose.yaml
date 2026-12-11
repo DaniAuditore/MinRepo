@@ -1,0 +1,67 @@
+name: psmr
+
+x-postgres: &postgres
+  image: postgres:17.12-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+    interval: 5s
+    timeout: 3s
+    retries: 20
+
+services:
+  db:
+    <<: *postgres
+    ports: ["127.0.0.1:5432:5432"]
+    environment:
+      POSTGRES_USER: psmr
+      POSTGRES_DB: psmr
+      POSTGRES_PASSWORD: ${PSMR_DB_PASSWORD:?set PSMR_DB_PASSWORD}
+    volumes: [db-data:/var/lib/postgresql/data]
+  test-db:
+    <<: *postgres
+    profiles: [test]
+    ports: ["127.0.0.1:55432:5432"]
+    environment:
+      POSTGRES_USER: psmr_test
+      POSTGRES_DB: psmr_test
+      POSTGRES_PASSWORD: ${PSMR_TEST_PASSWORD:?set PSMR_TEST_PASSWORD}
+    tmpfs: [/var/lib/postgresql/data]
+  sonar-db:
+    <<: *postgres
+    profiles: [quality]
+    environment:
+      POSTGRES_USER: sonar
+      POSTGRES_DB: sonar
+      POSTGRES_PASSWORD: ${SONAR_DB_PASSWORD:?set SONAR_DB_PASSWORD}
+    volumes: [sonar-db-data:/var/lib/postgresql/data]
+  sonar:
+    image: sonarqube:26.12.0.136340-community@sha256:94ee8e7807f7eabc591eb00000a71d6d4e13327e631a3af0cd9b8abe2d3d6be6
+    profiles: [quality]
+    depends_on:
+      sonar-db:
+        condition: service_healthy
+    ports: ["127.0.0.1:9000:9000"]
+    environment:
+      SONAR_JDBC_URL: jdbc:postgresql://sonar-db:5432/sonar
+      SONAR_JDBC_USERNAME: sonar
+      SONAR_JDBC_PASSWORD: ${SONAR_DB_PASSWORD:?set SONAR_DB_PASSWORD}
+    volumes:
+      - sonar-data:/opt/sonarqube/data
+      - sonar-extensions:/opt/sonarqube/extensions
+      - sonar-logs:/opt/sonarqube/logs
+  scanner:
+    image: sonarsource/sonar-scanner-cli:12.5.0.4351_8.5.0@sha256:8bb84373f00346f9a579adb7ccb2999f8cd050ab7167fa9ae08a16069de03c84
+    profiles: [quality]
+    working_dir: /usr/src
+    environment:
+      SONAR_HOST_URL: http://sonar:9000
+      SONAR_TOKEN:
+    volumes: [".:/usr/src:ro"]
+    command: ["-Dsonar.working.directory=/tmp/psmr-scan", "-Dsonar.qualitygate.wait=true"]
+
+volumes:
+  db-data:
+  sonar-db-data:
+  sonar-data:
+  sonar-extensions:
+  sonar-logs:
