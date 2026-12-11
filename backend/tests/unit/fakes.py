@@ -206,10 +206,18 @@ class FakeRecordsStore(FakeActors):
         self.requests[request.id] = decided
         return decided
 
-    def approval_of(self, request_id: UUID) -> tuple[UUID, UUID] | None:
+    def approval_of(
+        self, request_id: UUID, sensitivity: Sensitivity, period: Period
+    ) -> tuple[UUID, UUID] | None:
         for resolution_id, (origin, _, _) in self.resolution_meta.items():
             if origin == request_id:
-                return resolution_id, self.resolutions[resolution_id].versions[0].id
+                resolution = self.resolutions[resolution_id]
+                first = resolution.versions[0]
+                if (
+                    resolution.sensitivity == sensitivity
+                    and Period(first.year, first.session_id) == period
+                ):
+                    return resolution_id, first.id
         return None
 
     def insert_resolution(
@@ -255,10 +263,12 @@ class FakeRecordsStore(FakeActors):
         )
         return version.id
 
-    def resolution_by_key(self, key: UUID) -> tuple[Resolution, UUID] | None:
+    def resolution_by_key(self, key: UUID) -> tuple[Resolution, UUID, Period] | None:
         for resolution_id, (_, origin_key, creator) in self.resolution_meta.items():
             if origin_key == key:
-                return self.resolutions[resolution_id], creator
+                resolution = self.resolutions[resolution_id]
+                first = resolution.versions[0]
+                return resolution, creator, Period(first.year, first.session_id)
         return None
 
     def get_resolution(self, resolution_id: UUID) -> Resolution | None:

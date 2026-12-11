@@ -204,12 +204,20 @@ class SqlRecordsStore:
         )
         return _request(row)  # type: ignore[arg-type]
 
-    def approval_of(self, request_id: UUID) -> tuple[UUID, UUID] | None:
+    def approval_of(
+        self, request_id: UUID, sensitivity: Sensitivity, period: Period
+    ) -> tuple[UUID, UUID] | None:
         row = self._one(
-            "SELECT r.id AS resolution_id, v.id AS version_id FROM resolution r "
+            "SELECT r.id AS resolution_id, v.id AS version_id FROM classification_decision d "
+            "JOIN resolution r ON r.request_id = d.request_id "
             "JOIN resolution_version v ON v.resolution_id = r.id "
-            "WHERE r.request_id = :id ORDER BY v.created_at, v.id LIMIT 1",
+            "AND v.year = d.year AND v.session_id = d.session_id "
+            "WHERE d.request_id = :id AND d.decision = 'Aprobada' "
+            "AND d.sensitivity = :sensitivity AND d.year = :year AND d.session_id = :session",
             id=request_id,
+            sensitivity=sensitivity,
+            year=period.year,
+            session=period.session_id,
         )
         return None if row is None else (row.resolution_id, row.version_id)
 
@@ -331,13 +339,19 @@ class SqlRecordsStore:
         found = self._resolutions("id = :id", {"id": resolution_id})
         return found[0] if found else None
 
-    def resolution_by_key(self, key: UUID) -> tuple[Resolution, UUID] | None:
+    def resolution_by_key(self, key: UUID) -> tuple[Resolution, UUID, Period] | None:
         row = self._one(
-            "SELECT id, created_by FROM resolution WHERE operation_key = :key", key=key
+            "SELECT r.id, r.created_by, v.year, v.session_id FROM resolution r "
+            "JOIN LATERAL (SELECT year, session_id FROM resolution_version "
+            "WHERE resolution_id = r.id ORDER BY created_at, id LIMIT 1) v ON TRUE "
+            "WHERE r.operation_key = :key",
+            key=key,
         )
         if row is None:
             return None
-        return self.get_resolution(row.id), row.created_by  # type: ignore[return-value]
+        resolution = self.get_resolution(row.id)
+        assert resolution is not None
+        return resolution, row.created_by, Period(row.year, row.session_id)
 
     def list_resolutions(
         self, sensitivities: tuple[Sensitivity, ...]

@@ -198,6 +198,9 @@ def test_ct_02_repeated_approval_returns_existing_result(
     assert len(store.resolutions) == 1
     with pytest.raises(Conflict):
         decide_request(store, d1, q1, DecisionInput("rechazar", 1, "Tarde"))
+    with pytest.raises(Conflict):
+        decide_request(store, d1, q1, replace(approve(2025, s25), sensitivity="alta"))
+    assert len(store.decisions[q1]) == 1
 
 
 def test_approval_uses_year_and_session_from_request(store: FakeRecordsStore) -> None:

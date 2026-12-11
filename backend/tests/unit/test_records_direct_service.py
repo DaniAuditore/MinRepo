@@ -116,6 +116,9 @@ def test_retry_with_same_key_returns_the_same_resolution(
     assert len(store.resolutions) == 1
     with pytest.raises(Conflict):
         create_direct(store, d2, key, data)
+    with pytest.raises(Conflict):
+        create_direct(store, d1, key, replace(data, name="Otro registro"))
+    assert store.actions().count("resolution.created") == 1
 
 
 def seeded(store: FakeRecordsStore) -> dict[str, UUID]:

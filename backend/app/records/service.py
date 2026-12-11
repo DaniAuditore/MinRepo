@@ -70,7 +70,9 @@ class RecordsStore(ActorSource, Protocol):
         period: Period | None,
     ) -> ClassificationRequest: ...
 
-    def approval_of(self, request_id: UUID) -> tuple[UUID, UUID] | None: ...
+    def approval_of(
+        self, request_id: UUID, sensitivity: Sensitivity, period: Period
+    ) -> tuple[UUID, UUID] | None: ...
 
     def insert_resolution(
         self,
@@ -84,7 +86,9 @@ class RecordsStore(ActorSource, Protocol):
         self, resolution_id: UUID, period: Period, actor_id: UUID
     ) -> UUID | None: ...
 
-    def resolution_by_key(self, key: UUID) -> tuple[Resolution, UUID] | None: ...
+    def resolution_by_key(
+        self, key: UUID
+    ) -> tuple[Resolution, UUID, Period] | None: ...
 
     def get_resolution(self, resolution_id: UUID) -> Resolution | None: ...
 
@@ -281,8 +285,11 @@ def decide_request(
         request.status == "Aprobada"
         and kind == "aprobar"
         and request.revision == data.expected_revision
-        and (existing := store.approval_of(request.id)) is not None
     ):
+        sensitivity, period = _approval_fields(store, request, data)
+        existing = store.approval_of(request.id, sensitivity, period)
+        if existing is None:
+            raise Conflict("La aprobación registrada tiene otros datos")
         return DecisionResult(request, existing[0], existing[1], replayed=True)
     if request.status != "Pendiente":
         raise Conflict("La solicitud no está pendiente de decisión")
@@ -305,12 +312,9 @@ def decide_request(
     return _approve(store, actor, request, data)
 
 
-def _approve(
-    store: RecordsStore,
-    actor: Actor,
-    request: ClassificationRequest,
-    data: DecisionInput,
-) -> DecisionResult:
+def _approval_fields(
+    store: RecordsStore, request: ClassificationRequest, data: DecisionInput
+) -> tuple[Sensitivity, Period]:
     errors: dict[str, str] = {}
     sensitivity: Sensitivity | None = None
     try:
@@ -329,7 +333,17 @@ def _approve(
         errors.setdefault("session_id", "Seleccione la sesión antes de aprobar")
     if errors:
         raise ValidationFailed(errors)
-    period = Period(year=year, session_id=session_id)  # type: ignore[arg-type]
+    assert sensitivity is not None and year is not None and session_id is not None
+    return sensitivity, Period(year=year, session_id=session_id)
+
+
+def _approve(
+    store: RecordsStore,
+    actor: Actor,
+    request: ClassificationRequest,
+    data: DecisionInput,
+) -> DecisionResult:
+    sensitivity, period = _approval_fields(store, request, data)
     decided = store.save_decision(
         request, "aprobar", actor.id, None, sensitivity, period
     )
@@ -338,7 +352,7 @@ def _approve(
         item=request.item,
         context=request.context,
         reference=request.reference,
-        sensitivity=sensitivity,  # type: ignore[arg-type]
+        sensitivity=sensitivity,
     )
     resolution_id = store.insert_resolution(draft, actor.id, request.id, None)
     if resolution_id is None:
@@ -426,9 +440,6 @@ def create_direct(
             "El alta directa corresponde a Dirección; "
             "los funcionarios usan la solicitud de clasificación"
         )
-    existing = store.resolution_by_key(key)
-    if existing is not None:
-        return _replay_creation(existing, actor)
     errors: dict[str, str] = {}
     draft: ResolutionDraft | None = None
     try:
@@ -439,9 +450,14 @@ def create_direct(
     errors.update(period_errors)
     if errors or draft is None or period is None:
         raise ValidationFailed(errors)
+    existing = store.resolution_by_key(key)
+    if existing is not None:
+        return _replay_creation(existing, actor, draft, period)
     resolution_id = store.insert_resolution(draft, actor.id, None, key)
     if resolution_id is None:  # a concurrent retry with the same key committed first
-        return _replay_creation(store.resolution_by_key(key), actor)  # type: ignore[arg-type]
+        existing = store.resolution_by_key(key)
+        assert existing is not None
+        return _replay_creation(existing, actor, draft, period)
     version_id = store.insert_version(resolution_id, period, actor.id)
     if version_id is None:
         raise Conflict("Ya existe una versión para ese período")
@@ -449,9 +465,20 @@ def create_direct(
     return Created(store.get_resolution(resolution_id), replayed=False)  # type: ignore[arg-type]
 
 
-def _replay_creation(existing: tuple[Resolution, UUID], actor: Actor) -> Created:
-    resolution, created_by = existing
-    if created_by != actor.id:
+def _replay_creation(
+    existing: tuple[Resolution, UUID, Period],
+    actor: Actor,
+    draft: ResolutionDraft,
+    period: Period,
+) -> Created:
+    resolution, created_by, initial_period = existing
+    if (
+        created_by != actor.id
+        or initial_period != period
+        or any(
+            getattr(resolution, field) != value for field, value in vars(draft).items()
+        )
+    ):
         raise Conflict("La clave de operación ya se usó para otra alta")
     return Created(resolution, replayed=True)
 
