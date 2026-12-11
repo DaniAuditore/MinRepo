@@ -20,3 +20,4 @@ El merge `c15a3d0` preservó los ciclos de Martín y unió las dos historias de 
 
 - **RED:** `uv run --locked pytest -xq tests/integration/test_version_work.py tests/unit/test_version_content.py tests/bdd/steps/test_cu08_work.py`, desde `backend` con PostgreSQL aislado: 1 fallo esperado, el guardado sin tarea devolvió 404 porque no existía la ruta; se esperaba una denegación 403.
 - **GREEN backend:** mismo comando: 8 aprobadas, incluido el escenario oficial `@CU08 @CT01`. Dos conexiones con la misma revisión producen un guardado y un 409. La verificación de CP-02-04 conserva la revisión previa, suspende la tarea y niega el guardado desde la sesión revocada. Ruff lint aprobado.
+- **RED frontend:** `npm run test -- --run tests/VersionEditor.test.tsx`: un fallo esperado; no existía la acción «Editar versión asignada».
