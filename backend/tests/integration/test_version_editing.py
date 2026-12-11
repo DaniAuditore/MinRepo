@@ -372,3 +372,23 @@ def test_database_keeps_revisions_and_tags_immutable(
                 text("INSERT INTO tag (name, created_by) VALUES (:n, :a)"),
                 {"n": name, "a": world["D1"]},
             )
+
+
+def test_cp_02_04_suspended_task_denies_saving(
+    db_engine: Engine, world: dict[str, UUID]
+) -> None:
+    """RF-02.3 task side: after the deactivation hook, no save is accepted.
+
+    The account stays active here so the denial comes from the suspended task,
+    not from authentication; F01 must call the hook inside deactivation.
+    """
+    from app.tasks.repository import suspend_open_tasks
+
+    assign(db_engine, world, "F1")
+    with db_engine.begin() as connection:
+        connection.execute(
+            text("SELECT 1 FROM account WHERE id = :id FOR UPDATE"), {"id": world["F1"]}
+        )
+        assert len(suspend_open_tasks(connection, world["F1"], world["D1"])) == 1
+    assert put(db_engine, world["F1"], world["V25"], body()).status_code == 403
+    assert count(db_engine, "version_revision", "version_id = :v", v=world["V25"]) == 1
