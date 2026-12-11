@@ -34,6 +34,17 @@ markers = [
     "CP01_01: Iniciar y cerrar sesión",
     "CU02: Administrar cuentas",
     "CP02_02: Proteger la última Dirección activa",
+    "CU04: Solicitar clasificación previa",
+    "CP04_01", "CP04_02", "CP04_03", "CP04_04",
+    "CU05: Resolver clasificación y crear registro",
+    "CP05_01", "CP05_02", "CP05_03", "CP05_04", "CP05_05", "CP05_06",
+    "CU06: Crear directamente una resolución",
+    "CP06_01", "CP06_02", "CP06_03",
+    "CU07: Agregar versión de período",
+    "CP07_01", "CP07_02", "CP07_03", "CP07_04",
+    "CU16: Mantener sesiones del CDH",
+    "CP16_01", "CP16_02", "CP16_03", "CP16_04",
+    "CT02: Idempotencia de la aprobación",
 ]
 
 [tool.coverage.run]
