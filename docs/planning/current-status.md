@@ -1,4 +1,12 @@
-# Hito E — Revisión y cierre de tareas
+# Hito F — Trazabilidad operativa
+
+Rama `team/recovery-integration`; backend dirigido `2d5bec0`. **10/24 completos (41,67 %): CU-01/02/04/05/06/07/08/18/19/23.** CU-16 sigue parcial.
+
+- Backend: 125 unitarias (73,82 % líneas / 54,62 % ramas), 64 de integración y 29 BDD, todas aprobadas. Frontend: 36 aprobadas (86,01 % líneas / 74,36 % ramas). Alembic: head único `0007_tags`. Ruff, ESLint, TypeScript y build aprobados.
+- [Evidencia CU-23](../../evidence/tdd/recovery-integration.md): filtros globales de Dirección, paginación, historial de objeto con eventos de versiones y pérdida de acceso verificada. CT-04/05 completo requiere el ciclo de certificación fuera de alcance.
+- Siguiente: consolidar el análisis SonarQube contra la línea base F00, corregir hallazgos bloqueantes/críticos y preparar el informe y el guion. Sin cambios locales de este hito pendientes.
+
+## Hito E — Revisión y cierre de tareas
 
 Rama `team/recovery-integration`; backend dirigido `ae82511`. **9/24 completos (37,50 %): CU-01/02/04/05/06/07/08/18/19.** CU-16 parcial.
 

@@ -37,3 +37,5 @@ El merge `c15a3d0` preservó los ciclos de Martín y unió las dos historias de 
 - **RED:** `uv run --locked pytest -xq tests/integration/test_traceability.py tests/unit/test_audit_rules.py tests/bdd/steps/test_cu23_trace.py`, desde `backend` con PostgreSQL aislado: un fallo esperado; no existía la auditoría global (404 en vez de 403 para un funcionario).
 - **GREEN backend:** mismo comando, 5 aprobadas. Verifica filtros y paginación, denegación global, eventos de versiones dentro de su resolución y pérdida de acceso al cerrar la tarea, desactivar la cuenta o aumentar la sensibilidad.
 - **RED frontend:** `npm run test -- --run tests/TraceView.test.tsx`: un fallo esperado; faltaba navegación a «Trazabilidad».
+- **GREEN frontend:** `npm run coverage`: 36 aprobadas; 86,01 % líneas / 74,36 % ramas. ESLint, TypeScript y build aprobados.
+- Regresión backend: 125 unitarias (73,82 % líneas / 54,62 % ramas), 64 de integración y 29 BDD, todas aprobadas. Alembic tiene un único head `0007_tags`; Ruff lint y formato aprobados.
