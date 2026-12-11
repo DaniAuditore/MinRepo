@@ -1,4 +1,25 @@
-# Hito H — Avance 02 preparado para entrega
+# F10 — Candidato de Avance 02
+
+Rama `team/release-hardening`, base `0026f470b732fa192b157036822ecaadebf50034`. La revisión funcional y analizada `ddc7977e908811eaf27bbd05095ce2d4040f67ff` conserva **10/24 CU completos (41,67 %)**. CU-16 queda parcial. La [matriz granular](../traceability/aceptacion-f10.md) documenta los 43 CP de alcance y los 14 CT del SRS. Se comprobó el hash del SRS adjunto. La pauta oficial original sigue pendiente de recuperar para una confirmación independiente.
+
+| Verificación | Comando y resultado |
+|---|---|
+| Backend unitario | `uv run --project backend --locked pytest backend/tests/unit --cov=backend/app --cov-config=backend/pyproject.toml --cov-branch`: **139** pruebas, **82,63 %** líneas, **75,00 %** ramas. |
+| PostgreSQL aislado | Desde `backend`, `uv run --locked pytest tests/integration -q -rs` y `uv run --locked pytest tests/bdd -q -rs`: **70** integración, **29** BDD, sin omisiones. |
+| Alembic y calidad estática | `uv run --locked alembic heads` muestra `0009_task_progress_key`. `alembic upgrade head --sql`, Ruff y formato aprobados. Migración desde base vacía y desde 0008 con auditoría histórica comprobadas. |
+| Frontend | `npm --prefix frontend run coverage`: **40** pruebas, **91,72 %** líneas y **78,07 %** ramas. ESLint, TypeScript y build aprobados. |
+| Compose y navegador | `docker compose --env-file .env.example --profile test --profile quality config -q` pasó. En Edge se comprobó el flujo de cuentas, sesiones, solicitud, aprobación, períodos, tareas, revisión, historial y cierre con otro PostgreSQL sintético. |
+| SonarQube | Gate aprobado con **82,5 %** cobertura nueva, **0,30935 %** duplicación nueva y cero hallazgos abiertos. [Resultados y metodología](../../evidence/sonarqube/final/README.md). |
+
+Se corrigieron el avance duplicado y la aceptación silenciosa de datos diferentes al repetir un alta o una aprobación. Las [regresiones RED/GREEN](../../evidence/tdd/release-hardening.md) preceden los cambios y se conservaron por separado. Las suites usaron Python 3.12.6, uv 0.10.9, Node 25.9.0 y npm 11.12.0 con los lockfiles existentes. CI usa las versiones fijadas en el workflow. Quedan las advertencias de TestClient y de ESLint 9 sin soporte, y la cobertura de ramas frontend por debajo de la meta interna del 80 %.
+
+El PR histórico #1 ya está incorporado por ancestry. Del #2 se conservaron las adaptaciones de inmutabilidad y la prueba de tarea suspendida. El [informe](../delivery/avance-02-informe.md) y el [guion](../delivery/avance-02-video.md) enlazan al candidato y al [CI remoto de la rama](https://github.com/DaniAuditore/MinRepo/actions?query=branch%3Ateam%2Frelease-hardening). El SHA de la documentación se obtiene con `git rev-parse HEAD`.
+
+El [CI histórico comprobado](https://github.com/DaniAuditore/MinRepo/actions/runs/48695875998) pertenece a `0026f47`. Al cerrar la verificación local, la primera publicación de F10 y su CI seguían pendientes de autorización expresa de publicación.
+
+**Próxima acción de entrega:** confirmar la sección con la pauta o la nómina, grabar el video, y mantener el SHA comprobado en los enlaces que reciba el evaluador. Etiqueta propuesta `avance-02-v1.0` después de confirmar el commit de entrega. Certificación, CT diferidos y conteos de CU-16 quedan para su fase autorizada.
+
+## Hito H — Avance 02 preparado para entrega
 
 **10/24 CU completos (41,67 %)** en `team/recovery-integration`: CU-01/02/04/05/06/07/08/18/19/23. CU-16 sigue parcial. Revisión de código verificada y analizada: `2730c46f89c6ba2dafb4e90fe75f2fc9db93e5c6`. El último commit de continuidad puede consultarse con `git log -1 -- docs/planning/current-status.md`.
 

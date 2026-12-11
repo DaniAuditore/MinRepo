@@ -16,12 +16,14 @@ Source identity: [local inventory](../requirements/source-inventory.md). Page nu
 | RF-19 (17–18) | CU-19 (47) | CP-19-01–05 (74–75) | High | Review and closure, distinct from certification | Complete; executable Annex C scenario and alternate-flow integration |
 | RF-23 (19) | CU-23 (51) | CP-23-01–04 (79–80); RF-23.4 → CT-04/05 | High | Global audit restricted to Dirección; object history requires current access | Complete; CP-23-01–04, no functional deletion; full CT-04/05 deferred with certification |
 
-### F01 acceptance and deferred work
+La [matriz granular F10](aceptacion-f10.md) registra el resultado por CP y el alcance de cada CT.
+
+### Evidencia de identidad y cuentas
 
 - RF-01.1/01.3 → CP-01-01: authenticate, read current role, close and deny reuse. RF-01.2 → CP-01-02 (inactive), CP-01-03 (incorrect credential). Annex C does not supply CU-01 glue.
 - RF-02.1/02.2 → CP-02-01: active new account, valid role, creator/time and operational lookup. CP-02-03 checks a Funcionario at the service boundary and absence of an inserted account.
 - RF-02.4 → CP-02-02, RN-13, Annex C `@CU02 @CP02_02` (p. 86): D1 alone active as Dirección, D2 inactive; after the attempted self-deactivation D1 is still active **and** still Dirección. Simultaneous deactivation is a separate technical test, not an official CT.
-- RF-02.3 → CP-02-04: revocation and preserved authorship alone are insufficient. The task must be suspended and a subsequent save denied. Keep this case partial until F04 runs the full flow.
+- RF-02.3 → CP-02-04: el cierre de F04 superó la instrucción histórica de mantener el caso parcial. `test_task_required_even_for_direction_and_deactivation_denies_save` comprueba revocación, suspensión, persistencia de autoría y rechazo del guardado con la sesión anterior.
 - RNF-05 / PNF-03 (pp. 23, 85): test permissions at the service, not just screen visibility. D.6 (pp. 91–92): the authorized mutation and audit event commit together.
 
 Annex B lists transversal tests separately (pp. 81–82); do not assign a CT to every CU. Annex C's CU-08 example is tagged `@CT01`, not the RF-08.6 CT. RF-18.4 cites CP-18-03 (self-assignment denial); the positive progress step is CP-18-01 step 4. Annex E sequences audit foundation before CU-23 delivery; Annex F distinguishes integrated service tests from UI paths. Neither proves tests passed. Ten complete high-priority CU give 10/24; partial CU never count.

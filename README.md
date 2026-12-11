@@ -89,5 +89,6 @@ El alcance del Avance 02 es 10/24 CU completos; CU-16 solo suma si se verifica �
 
 ## Entrega académica
 
-- [Borrador del informe](docs/delivery/avance-02-informe.md) y [guion de video](docs/delivery/avance-02-video.md).
-- [TDD](evidence/tdd/recovery-integration.md), [BDD](evidence/bdd/recovery.md), [integración](evidence/integration/recovery.md), [cobertura unitaria](evidence/coverage/recovery.md) y [SonarQube](evidence/sonarqube/avance-02.md).
+- Candidato funcional en [`team/release-hardening`](https://github.com/DaniAuditore/MinRepo/tree/team/release-hardening). La [continuidad](docs/planning/current-status.md) indica la revisión verificada y el estado de publicación.
+- [Informe](docs/delivery/avance-02-informe.md), [guion de video](docs/delivery/avance-02-video.md) y [matriz granular](docs/traceability/aceptacion-f10.md).
+- [TDD del endurecimiento](evidence/tdd/release-hardening.md), [BDD](evidence/bdd/recovery.md), [integración](evidence/integration/release-hardening.md), [cobertura unitaria](evidence/coverage/release-hardening.md) y [SonarQube](evidence/sonarqube/final/README.md).

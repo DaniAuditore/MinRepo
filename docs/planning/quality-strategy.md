@@ -1,6 +1,6 @@
 # How progress is measured
 
-These thresholds come from the implementation brief. The official rubric was unavailable in the repository; independent confirmation is pending.
+The brief and the historical source inventory record these thresholds. F10 verified the delivered SRS and did not locate the private rubric original on this checkout. The interpretation of evaluation thresholds remains subject to that original.
 
 | Measure | Required according to brief | Internal target |
 |---|---|---|
