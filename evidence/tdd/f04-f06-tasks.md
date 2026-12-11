@@ -68,22 +68,107 @@ ruff check / format               -> clean
 No REFACTOR commit: no concrete improvement justified one. `73da1a9` adds
 HTTP-boundary unit tests after GREEN; it is not a TDD cycle.
 
+## Cycle 3: CU-18 assignable accounts and responsible identifier (RF-18.1)
+
+The assignment form needs the accounts the actor may assign, and the task
+views need a readable responsible (the UUID alone is not usable).
+
+- RED `9adcbdf`: `assignable_accounts` raising `NotImplementedError`, fakes and
+  tests (unit + integration).
+
+```text
+uv run --locked pytest tests/unit/test_task_service.py tests/integration/test_tasks.py -q
+2 failed, 31 passed
+  app/tasks/service.py:174: NotImplementedError
+  tests/integration/test_tasks.py:367: assert 422 == 200
+    (/api/tasks/candidates not routed: falls into /api/tasks/{task_id})
+```
+
+- GREEN `29ca014`: `GET /api/tasks/candidates` (id, identifier, role only;
+  Dirección all active accounts, Funcionario self and practicantes,
+  practicantes 403) declared before `/api/tasks/{task_id}`;
+  `assignee_identifier` in task views.
+
+```text
+same command                         -> 2 passed
+uv run --locked pytest tests/unit    -> 171 passed
+uv run --locked pytest tests/integration -q -rs -> 81 passed, 0 skipped
+uv run --locked pytest tests/bdd     -> 37 passed
+ruff check / format                  -> clean
+```
+
+## Cycle 4: task UI for CU-18 and CU-19 (frontend)
+
+Component tests with the network stubbed (`tests/support/fetch.ts`); every
+permission and state decision comes from the server reply.
+
+- RED `3180522`: `tests/TasksView.test.tsx` (CP-18-01 missing title then
+  success with the same operation key, CP-18-02 server denial, CP-18-03
+  practicante without assignment form plus progress, CP-19-01 report and
+  approval, CP-19-03/04 return needs observation, CP-19-05 own closure with a
+  409 shown and retried, navigation to Tareas), typed client
+  `src/api/tasks.ts` and an empty `TasksView`.
+
+```text
+cd frontend && npx vitest run tests/TasksView.test.tsx
+8 failed: Unable to find role="form" name "Asignar tarea" / task buttons
+```
+
+- GREEN `1f31e3f`: `src/features/tasks/TasksView.tsx`, `Tareas` in
+  `src/app/App.tsx`.
+
+```text
+npx vitest run     -> 38 passed (8 new)
+npm run lint       -> clean
+npm run typecheck  -> clean (fixtures typed with the client types)
+npm run build      -> built
+```
+
+- REFACTOR `9b49c3a`: hide the empty actions group on tasks with no
+  applicable action (seen in the browser check). 38 passed, lint and tsc clean.
+
+Frontend unit coverage (`npm run coverage`): `TasksView.tsx` 97.08% lines /
+88.13% branches; frontend total 94.46% lines / 83.52% branches.
+
+### Browser check against the real API (not automated evidence)
+
+Local Uvicorn + Vite (`PSMR_TRUSTED_ORIGIN=http://127.0.0.1:5173`,
+`PSMR_ALLOW_LOOPBACK_HTTP=1`), development database of Compose project
+`psmr-f04`, synthetic accounts D1/F1/A1/P1 and RB/V25 created through the API.
+
+1. F1: candidates A1/F1/P1 (not D1/D2), objects RB and V25.
+2. F1 without title → "El título es obligatorio", form kept; with title →
+   "Completar ficha 2025 · A1 · En curso".
+3. A1: no assignment form; progress note; report → Pendiente de revisión.
+4. F1: return without observation → 422 shown, state unchanged; with
+   observation → En curso, observation in the history.
+5. F1: own task on RB → only "Cerrar tarea" (no "Reportar término") →
+   Completada.
+6. `audit_event`: task.created 2, task.progress_reported 1,
+   task.completion_reported 1, task.returned 1, task.closed 1.
+
+Console: only the expected 401 of `/api/auth/me` before login and the two
+422 provoked above.
+
 ## Unit coverage (unit tests only, README command from the repository root)
 
 ```text
 uv run --project backend --locked pytest backend/tests/unit --cov=backend/app \
   --cov-config=backend/pyproject.toml --cov-branch --cov-report=term-missing
-161 passed
+171 passed
 ```
 
 | Scope | Lines | Branches |
 |---|---|---|
-| `tasks` (module) | 383/433 = 88.5% | 71/80 = 88.8% |
+| `tasks` (module) | 401/456 = 87.9% | 73/82 = 89.0% |
 | `tasks/domain.py` | 100% | 100% |
 | `tasks/service.py` | 99% | 35/36 |
-| `tasks/api.py` | 96% | 100% |
+| `tasks/api.py` | 94% | 100% |
 | `tasks/repository.py` | 35% | n/a |
-| Backend total | 1230/1379 = 89.2% | 226/258 = 87.6% |
+| Backend total (after merging F01) | 1387/1655 = 83.8% | 234/296 = 79.1% |
+
+The backend total fell from 89.2% / 87.6% because the merged F01 identity
+code is counted now; the `tasks` figures are the comparable ones.
 
 `tasks/repository.py` is SQL and is exercised by the integration suite only,
 as in F02/F03 (justified scope exception). Integration and BDD runs are not

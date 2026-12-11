@@ -18,29 +18,33 @@ authorization per role/object/current sensitivity, persistence, atomic audit,
 unit tests, real-PostgreSQL integration, Spanish BDD and, since `9430d9b`,
 F01's real sessions (`run_authorized`, ADR 007), verified end to end by
 `tests/integration/test_authenticated_tasks.py` (login cookie, Origin and
-`X-PSMR-Request`). Missing for both: the **UI** (task list, assignment form,
-progress, report/review/close actions).
+`X-PSMR-Request`). Since `1f31e3f` both have a UI (section **Tareas**:
+assignment form, list, detail with history, progress, report, approve/return,
+own closure), checked by hand against the real API (see evidence). They meet
+the AGENTS.md definition of done except the **traceability matrix rows**,
+which are proposed below for the integrator to record; declare them complete
+once recorded.
 
 ## CU parciales
 
 | CU | Done | Pending |
 |---|---|---|
-| CU-18 | CP-18-01..04, CU-18 A1-A3, F1 (fields), F2 (stale revision), F3 (idempotent key), real login | UI |
-| CU-19 | CP-19-01..05, A1-A4; closure never certifies (V25 stays Editable), real login | UI |
+| CU-18 | CP-18-01..04, CU-18 A1-A3, F1 (fields), F2 (stale revision), F3 (idempotent key), real login, assignable accounts, UI | matrix rows |
+| CU-19 | CP-19-01..05, A1-A4; closure never certifies (V25 stays Editable), real login, UI | matrix rows |
 | CU-02 (Nicolás) | Task side of CP-02-04: `suspend_open_tasks` hook | `identity.service.deactivate_account` does not call it yet; "guardado denegado" needs F05 save (CU-08) |
 
 ## Pruebas
 
 | Suite | Command (`backend/`) | Result |
 |---|---|---|
-| Unit | `uv run --locked pytest tests/unit -q` | 169 passed, 0 failed, 0 skipped |
-| Integration (PostgreSQL 17.12) | `uv run --locked pytest tests/integration -q -rs` | 80 passed, 0 skipped |
+| Unit | `uv run --locked pytest tests/unit -q` | 171 passed, 0 failed, 0 skipped |
+| Integration (PostgreSQL 17.12) | `uv run --locked pytest tests/integration -q -rs` | 81 passed, 0 skipped |
 | BDD | `uv run --locked pytest tests/bdd -q` | 37 passed (12 of them F04/F06) |
+| Frontend (`frontend/`) | `npx vitest run` | 38 passed (8 of them tasks) |
 
-Figures after merging recovery-integration (`9430d9b`); before it: 161/70/35.
-
-Unit coverage, unit tests only: `tasks` 88.5% lines / 88.8% branches; backend
-total 89.2% / 87.6%. `tasks/repository.py` is integration-only (SQL). Detail in
+Unit coverage, unit tests only: `tasks` 87.9% lines / 89.0% branches; backend
+total 83.8% / 79.1% (F01 code now counted). Frontend `TasksView.tsx` 97.1% /
+88.1%. `tasks/repository.py` is integration-only (SQL). Detail in
 `evidence/tdd/f04-f06-tasks.md`.
 
 ## BDD
@@ -63,13 +67,16 @@ and progress.
 |---|---|---|
 | CU-18 + RF-02.3 hook | `86e1070` (57 failed) | `d49221c` (57 passed) |
 | CU-19 | `c57e62d` (34 failed) | `cafcf61` (34 passed) |
+| CU-18 assignable accounts (RF-18.1) | `9adcbdf` (2 failed) | `29ca014` (2 passed) |
+| Task UI (CU-18/CU-19) | `3180522` (8 failed) | `1f31e3f` (8 passed); REFACTOR `9b49c3a` |
 
-`73da1a9` adds HTTP-boundary unit tests after GREEN (not a cycle). No REFACTOR.
+`73da1a9` adds HTTP-boundary unit tests after GREEN (not a cycle).
 
 ## Lint, tipado y build
 
 Ruff check and format clean. No Python type checker in the stack (F00 debt).
-Frontend untouched.
+Frontend: eslint, `tsc --noEmit` and `vite build` clean (local Node 26.7.0;
+the pinned 24.14.1 was not used).
 
 ## Contratos y migraciones añadidos
 
@@ -120,6 +127,7 @@ pending-review tasks never enable editing. Audit actions: `task.created`,
 | File | Change |
 |---|---|
 | `backend/app/main.py` | `tasks_router` registered (auto-merged with identity router) |
+| `frontend/src/app/App.tsx` | `Tareas` added to the navigation; `BusinessViews` receives the current account |
 
 No lockfiles or dependencies touched. Depends on F01 (auth, deactivation
 calling the hook) and Martín's F03 tables. **Pending with Martín:**
@@ -129,19 +137,27 @@ records policy must be extended in his module, not permissively.
 
 ## Deuda técnica y riesgos
 
-1. No UI yet for CU-18/CU-19.
+1. The task UI is checked by component tests and by hand; there is no
+   browser-automated end-to-end test in the stack.
 2. Reclassification (RN-09) does not yet suspend incompatible tasks; the
    current sensitivity already hides them.
 3. `PytestUnknownMarkWarning` for BDD tags (pre-existing pattern).
-4. Local Node 26.7.0 vs pinned 24.14.1 (frontend not run yet here).
+4. Local Node 26.7.0 vs pinned 24.14.1: frontend checks ran on 26.7.0.
 5. Merging recovery-integration auto-merged `main.py`; the identity, records
    and tasks routers are all registered.
 
 ## Próxima acción exacta
 
-1. Build the task UI (list, assignment, progress, report/review/close) with
-   RED/GREEN frontend tests, reusing the identity session from F01's UI.
+1. Integrator: record the proposed matrix rows below.
 2. Agree with Nicolás/Daniel that `deactivate_account` calls
    `suspend_open_tasks` in its transaction, with a joint CP-02-04 test.
 3. Start F05 (CU-08) using the active-task contract above.
 4. Open the PR after recovery-integration is merged into `feature/avance-02`.
+
+## Filas propuestas para la matriz (no editadas en la matriz global)
+
+| CU | RF | CP | Unit | Integration | BDD | UI |
+|---|---|---|---|---|---|---|
+| CU-18 | RF-18 (18.1 candidates) | CP-18-01..04 | `test_task_rules.py`, `test_task_service.py`, `test_task_http_boundary.py` | `test_tasks.py`, `test_authenticated_tasks.py` | `cu18_asignar_tareas.feature` | `frontend/tests/TasksView.test.tsx` |
+| CU-19 | RF-19 | CP-19-01..05 | `test_task_review_rules.py`, `test_task_review_service.py` | `test_task_review.py`, `test_authenticated_tasks.py` | `cu19_revisar_cerrar_tareas.feature` | `frontend/tests/TasksView.test.tsx` |
+| CU-02 (CP-02-04, task side) | RF-02.3 | CP-02-04 | `test_task_service.py` | `test_tasks.py` (suspension hook) | — | — |
