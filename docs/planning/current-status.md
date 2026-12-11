@@ -15,7 +15,7 @@ Se corrigieron el avance duplicado y la aceptación silenciosa de datos diferent
 
 El PR histórico #1 ya está incorporado por ancestry. Del #2 se conservaron las adaptaciones de inmutabilidad y la prueba de tarea suspendida. El [informe](../delivery/avance-02-informe.md) y el [guion](../delivery/avance-02-video.md) enlazan al candidato y al [CI remoto de la rama](https://github.com/DaniAuditore/MinRepo/actions?query=branch%3Ateam%2Frelease-hardening). El SHA de la documentación se obtiene con `git rev-parse HEAD`.
 
-El [CI histórico comprobado](https://github.com/DaniAuditore/MinRepo/actions/runs/48695875998) pertenece a `0026f47`. Al cerrar la verificación local, la primera publicación de F10 y su CI seguían pendientes de autorización expresa de publicación.
+Publicación autorizada mediante `git push -u origin team/release-hardening`. El [CI del candidato `d172a39`](https://github.com/DaniAuditore/MinRepo/actions/runs/48710697291) terminó con `success` en los jobs `api` y `web`, verificado con `gh run view 48710697291`. El [CI histórico de `0026f47`](https://github.com/DaniAuditore/MinRepo/actions/runs/48695875998) corresponde a la base. El siguiente paso de integración autorizado es abrir un PR borrador hacia `feature/avance-02` después de que pase el CI del último commit documental.
 
 **Próxima acción de entrega:** confirmar la sección con la pauta o la nómina, grabar el video, y mantener el SHA comprobado en los enlaces que reciba el evaluador. Etiqueta propuesta `avance-02-v1.0` después de confirmar el commit de entrega. Certificación, CT diferidos y conteos de CU-16 quedan para su fase autorizada.
 
