@@ -46,9 +46,12 @@ def _scope(
             raise NotFound()
         if actor.role == "Pregrado":
             repository.lock_assignments(db, resolution_id, actor.id)
-        resolution = records.resolution_detail(
-            SqlRecordsStore(db), actor.id, resolution_id
-        )
+        try:
+            resolution = records.resolution_detail(
+                SqlRecordsStore(db), actor.id, resolution_id
+            )
+        except NotFound:
+            raise NotFound() from None
         versions = [version.id for version in resolution.versions]
         if kind == "resolution":
             return {kind: [object_id], "resolution_version": versions}
