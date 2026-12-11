@@ -27,6 +27,53 @@ def test_identity_routes_are_registered():
         assert client.get("/api/accounts").status_code == 401
 
 
+def test_failed_session_commit_changes_neither_cookie_nor_server_state(identity_db):
+    from tests.support.database import count
+
+    bootstrap(identity_db)
+    with identity_db.begin() as connection:
+        connection.execute(
+            text("""
+            CREATE FUNCTION fail_session_commit() RETURNS trigger LANGUAGE plpgsql AS $$
+            BEGIN
+                RAISE EXCEPTION 'synthetic deferred commit failure';
+            END
+            $$;
+        """)
+        )
+        connection.execute(
+            text("""
+            CREATE CONSTRAINT TRIGGER fail_session_commit
+            AFTER INSERT OR UPDATE ON auth_session DEFERRABLE INITIALLY DEFERRED
+            FOR EACH ROW EXECUTE FUNCTION fail_session_commit()
+        """)
+        )
+    try:
+        with TestClient(app, base_url=ORIGIN, raise_server_exceptions=False) as client:
+            denied = login(client, "D1")
+            assert denied.status_code == 500
+            assert "set-cookie" not in denied.headers
+            assert count(identity_db, "auth_session") == 0
+            with identity_db.begin() as connection:
+                connection.execute(
+                    text("ALTER TABLE auth_session DISABLE TRIGGER fail_session_commit")
+                )
+            assert login(client, "D1").status_code == 200
+            with identity_db.begin() as connection:
+                connection.execute(
+                    text("ALTER TABLE auth_session ENABLE TRIGGER fail_session_commit")
+                )
+            denied = client.post("/api/auth/logout", headers=MUTATION)
+            assert denied.status_code == 500
+            assert "set-cookie" not in denied.headers
+            assert client.get("/api/auth/me").status_code == 200
+            assert count(identity_db, "auth_session", "revoked_at IS NULL") == 1
+    finally:
+        with identity_db.begin() as connection:
+            connection.execute(text("DROP TRIGGER fail_session_commit ON auth_session"))
+            connection.execute(text("DROP FUNCTION fail_session_commit()"))
+
+
 def test_bootstrap_has_local_provenance_and_only_runs_once(identity_db, browser):
     from app.core.errors import Conflict
 
