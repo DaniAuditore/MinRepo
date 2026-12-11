@@ -3,7 +3,7 @@
 from typing import Any
 from uuid import UUID, uuid4
 
-from httpx import Response
+from httpx2 import Response
 from pytest_bdd import parsers, scenarios, then, when
 from sqlalchemy import Engine, text
 

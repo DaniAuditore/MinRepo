@@ -2,7 +2,7 @@
 
 from uuid import UUID, uuid4
 
-from httpx import Response
+from httpx2 import Response
 from sqlalchemy import Engine
 
 from tests.support.api import ApiAs

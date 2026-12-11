@@ -9,7 +9,7 @@ from typing import Any
 from uuid import UUID
 
 from fastapi.testclient import TestClient
-from httpx import Response
+from httpx2 import Response
 from sqlalchemy import Engine
 
 from app.core.actor import current_account_id
