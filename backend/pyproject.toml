@@ -47,6 +47,8 @@ markers = [
     "CT02: Idempotencia de la aprobación",
     "CU18: Asignar y seguir tareas",
     "CP18_01: Asignar tarea de versión y consultar avances",
+    "CU08: Editar versión asignada",
+    "CT01: Evitar sobrescritura de trabajo ajeno",
 ]
 
 [tool.coverage.run]

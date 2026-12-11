@@ -10,6 +10,7 @@ from app.cdh_sessions.api import router as cdh_sessions_router
 from app.core.errors import DomainError, domain_error_response
 from app.identity.api import router as identity_router
 from app.records.api import router as records_router
+from app.records.version_api import router as version_router
 from app.tasks.api import router as tasks_router
 
 app = FastAPI()
@@ -18,6 +19,7 @@ app.include_router(identity_router)
 app.include_router(account_lifecycle_router)
 app.include_router(cdh_sessions_router)
 app.include_router(records_router)
+app.include_router(version_router)
 app.include_router(tasks_router)
 
 
