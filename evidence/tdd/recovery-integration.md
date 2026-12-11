@@ -28,3 +28,4 @@ El merge `c15a3d0` preservó los ciclos de Martín y unió las dos historias de 
 
 - **RED:** `uv run --locked pytest -xq tests/integration/test_task_review.py tests/unit/test_task_review_rules.py tests/bdd/steps/test_cu19_review.py`, desde `backend` con PostgreSQL aislado: un fallo esperado en el primer caso, faltaba la ruta de revisión (404 en vez de denegar 403 al practicante).
 - **GREEN backend:** mismo comando, 4 aprobadas. El escenario oficial `@CU19 @CP19_01` separa el reporte de la aprobación; las pruebas confirman autoría, observación obligatoria, devolución, autocierre autorizado y que el cierre no toca la versión ni sus revisiones.
+- **RED frontend:** `npm run test -- --run tests/TasksView.test.tsx -t "explicit approval"`: un fallo esperado; faltaba la acción «Aprobar cierre».

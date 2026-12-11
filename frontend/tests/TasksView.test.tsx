@@ -49,3 +49,23 @@ it('lets a funcionario assign a version to a practitioner with a stable operatio
     operation_key: expect.any(String), version_id: 'v1', assignee_id: 'a1', due_date: null,
   })
 })
+
+it('sends an explicit approval only after opening a pending task the funcionario supervises', async () => {
+  const task = { id: 't1', title: 'Revisar ficha', state: 'Pendiente de revisión', assignee_id: 'a1', supervisor_id: 'f1' }
+  const closed = { ...task, state: 'Completada' }
+  const calls = stubApi(
+    on('GET', '/api/health', { body: { status: 'ok' } }),
+    on('GET', '/api/auth/me', { body: { id: 'f1', identifier: 'F1', role: 'Funcionario', active: true } }),
+    on('GET', '/api/tasks', { body: [task] }),
+    on('GET', '/api/tasks/assignees', { body: [] }),
+    on('GET', '/api/resolutions', { body: [] }),
+    on('GET', '/api/tasks/t1', { body: { task, history: [] } }),
+    on('POST', '/api/tasks/t1/review', { body: closed }),
+  )
+  render(<App />)
+  fireEvent.click(await screen.findByRole('button', { name: 'Tareas' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Revisar ficha' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Aprobar cierre' }))
+  expect(await screen.findByText('Tarea completada.')).toBeTruthy()
+  expect(calls.find((call) => call.url === '/api/tasks/t1/review')?.body).toMatchObject({ decision: 'approve' })
+})
