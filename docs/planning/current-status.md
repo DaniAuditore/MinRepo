@@ -1,4 +1,13 @@
-# Hito A — Identidad operativa
+# Hito B — Identidad, clasificación y resoluciones integradas
+
+Rama `team/recovery-integration`; revisión funcional `37f5a44`. **5/24 completos (20,83 %): CU-01/04/05/06/07.** CU-02 y CU-16 siguen parciales.
+
+- Merge `c15a3d0` conserva el historial de Martín a partir de `518eaab`. Alembic tiene un único head `0005_integrate_identity_records`; las dos historias previas se pueden actualizar sin modificar migraciones publicadas.
+- Regresión PostgreSQL: 189 aprobadas, incluidas 25 BDD. Backend unitario: 109 pruebas, 82,21 % líneas / 75,23 % ramas. Frontend: 30 pruebas, 93,52 % / 82,03 %. Ruff, ESLint, TypeScript y build aprobados. Navegador: login y vistas de sesiones, solicitudes y resoluciones con HTTP 200.
+- Evidencias: [ciclo de integración](../../evidence/tdd/recovery-integration.md) y [handoff original](handoff-f02-f03.md). El backend comprueba la sesión en la transacción y antes del commit; la prueba de espera en PostgreSQL verifica rollback por expiración.
+- Próximo paso: CU-18, asignación y seguimiento; enlazar Pregrado a objetos de sensibilidad baja y suspender tareas al desactivar. CP-02-04 requiere además el guardado de CU-08. Sonar sigue pendiente hasta la consolidación. Sin cambios locales funcionales pendientes en el checkpoint.
+
+## Hito A — Identidad operativa
 
 Rama `team/recovery-integration`. Revisión funcional verificada: `8fba3ab` (backend `45c4422`). Fuentes privadas comprobadas contra los hashes del [inventario](../requirements/source-inventory.md). **1/24 completo (CU-01); CU-02 parcial**: la revocación funciona; faltan suspensión de tareas y rechazo de edición en CP-02-04. CU-16 aún no integrado.
 
