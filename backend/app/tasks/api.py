@@ -80,6 +80,7 @@ class TaskView(BaseModel):
     status: str
     revision: int
     created_by: UUID
+    assignee_identifier: str
 
     @classmethod
     def of(cls, task: Task) -> "TaskView":
@@ -134,6 +135,19 @@ def create_task(body: TaskBody, response: Response, run: Run) -> TaskView:
     if created.replayed:
         response.status_code = 200
     return TaskView.of(created.task)
+
+
+class CandidateView(BaseModel):
+    id: UUID
+    identifier: str
+    role: str
+
+
+@router.get("/api/tasks/candidates")
+def assignable_accounts(run: Run) -> list[CandidateView]:
+    """Declared before /api/tasks/{task_id} so the path is not read as an id."""
+    accounts = run(lambda store, account: service.assignable_accounts(store, account))
+    return [CandidateView(**vars(ref)) for ref in accounts]
 
 
 @router.get("/api/tasks")

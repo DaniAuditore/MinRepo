@@ -171,7 +171,14 @@ def report_progress(
 
 def assignable_accounts(store: TasksStore, account_id: UUID) -> list[AccountRef]:
     """RF-18.1: active accounts the actor may assign (CU-18 step 1 input)."""
-    raise NotImplementedError
+    actor = require_actor(store, account_id)
+    if not can_create_tasks(actor.role):
+        raise Forbidden("Los practicantes informan avance; no asignan tareas")
+    return [
+        ref
+        for ref in store.active_accounts()
+        if may_assign(actor, Actor(ref.id, ref.role))
+    ]
 
 
 def list_tasks(store: TasksStore, account_id: UUID) -> list[Task]:

@@ -14,6 +14,7 @@ from app.core.actor import Actor
 from app.core.audit import AuditEntry, write_audit
 from app.core.sql_actor import load_active_actor
 from app.tasks.domain import (
+    AccountRef,
     Assignment,
     ObjectType,
     Progress,
@@ -27,7 +28,8 @@ from app.tasks.domain import (
 
 _TASK = """
     SELECT t.id, t.title, t.description, t.priority, t.due_date, t.assignee_id,
-           a.role AS assignee_role, t.object_type,
+           a.role AS assignee_role, a.identifier AS assignee_identifier,
+           t.object_type,
            COALESCE(t.version_id, t.resolution_id, t.session_id) AS object_id,
            COALESCE(rv.sensitivity, rr.sensitivity) AS sensitivity,
            t.status, t.revision, t.created_by
@@ -72,6 +74,7 @@ def _task(row: Row) -> Task:
         status=row.status,
         revision=row.revision,
         created_by=row.created_by,
+        assignee_identifier=row.assignee_identifier,
     )
 
 
@@ -109,6 +112,15 @@ class SqlTasksStore:
     def load_assignee(self, account_id: UUID) -> Actor | None:
         # FOR SHARE waits for a concurrent deactivation and re-reads ``active``.
         return load_active_actor(self.connection, account_id)
+
+    def active_accounts(self) -> list[AccountRef]:
+        rows = self.connection.execute(
+            text(
+                "SELECT id, identifier, role FROM account WHERE active "
+                "ORDER BY identifier"
+            )
+        )
+        return [AccountRef(row.id, row.identifier, row.role) for row in rows]
 
     def record(self, actor_id: UUID, entry: AuditEntry) -> None:
         write_audit(self.connection, actor_id, entry)
