@@ -215,8 +215,13 @@ def test_ct_02_repeated_approval_returns_the_same_registration(
         first["resolution_id"],
         first["version_id"],
     )
+    changes = {**approval(sessions["S25"]), "sensitivity": "alta"}
+    assert d1.post(url, json=changes).status_code == 409
+    changes = {**approval(sessions["S24"]), "year": 2024}
+    assert d1.post(url, json=changes).status_code == 409
     assert count(db_engine, "resolution") == 1
     assert count(db_engine, "resolution_version") == 1
+    assert count(db_engine, "classification_decision") == 1
 
 
 def _waiting_on_lock(engine: Engine) -> bool:

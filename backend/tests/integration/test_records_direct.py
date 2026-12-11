@@ -94,8 +94,20 @@ def test_retry_with_same_key_does_not_duplicate(
     )
     assert (first.status_code, again.status_code) == (201, 200)
     assert again.json()["id"] == first.json()["id"]
+    version = d1.post(
+        f"/api/resolutions/{first.json()['id']}/versions",
+        json={"year": 2024, "session_id": str(sessions["S24"])},
+    )
+    assert version.status_code == 201
+    assert d1.post("/api/resolutions", json=body).status_code == 200
+    for change in (
+        {"name": "Otro registro"},
+        {"year": 2024, "session_id": str(sessions["S24"])},
+    ):
+        assert d1.post("/api/resolutions", json={**body, **change}).status_code == 409
     assert count(db_engine, "resolution") == 1
-    assert count(db_engine, "resolution_version") == 1
+    assert count(db_engine, "resolution_version") == 2
+    assert audit_actions(db_engine, "resolution") == ["resolution.created"]
 
 
 def test_consultation_filters_by_role_and_sensitivity(

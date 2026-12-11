@@ -19,3 +19,7 @@ La clave UUID viaja en `Idempotency-Key` para conservar el cuerpo de la petició
 | raíz | `npm --prefix frontend run test -- --run tests/TasksView.test.tsx` | 4 aprobadas. Tras una conexión incierta, la clave se conserva hasta confirmar la operación. Un nuevo avance con la misma nota usa una clave distinta. |
 
 React conserva las claves pendientes mientras la vista está montada. Si se recarga la aplicación o se vuelve a entrar a Tareas, se debe consultar el historial antes de volver a enviar una nota cuyo resultado sea incierto.
+
+## RED — CU-05 y CU-06, RF-05.4/06.1, CT-02 y CP-06-01
+
+Desde `backend`, `uv run --locked pytest -q tests/integration/test_records_direct.py::test_retry_with_same_key_does_not_duplicate tests/integration/test_records_intake.py::test_ct_02_repeated_approval_returns_the_same_registration` produjo **2 fallidas** sobre PostgreSQL aislado. Reusar la clave del alta con otro nombre y repetir una aprobación con otra sensibilidad devolvían 200 como si se hubieran aplicado. Las pruebas esperan 409 y verifican la primera decisión, alta y período. El caso de alta agrega previamente un período anterior para distinguir el período original del primero que se muestra en la lista.
