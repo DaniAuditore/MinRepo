@@ -17,7 +17,10 @@ export function stubApi(...routes: Route[]) {
     calls.push(call)
     for (const route of routes) {
       const reply = route(call)
-      if (reply) return Response.json(reply.body ?? null, { status: reply.status ?? 200 })
+      if (reply) {
+        if (reply.status === 204) return new Response(null, { status: 204 })
+        return Response.json(reply.body ?? null, { status: reply.status ?? 200 })
+      }
     }
     return Response.json({ detail: 'Not Found' }, { status: 404 })
   })

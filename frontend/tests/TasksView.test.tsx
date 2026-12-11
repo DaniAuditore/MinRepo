@@ -106,6 +106,71 @@ it('retries a committed advance after reload without recording it twice', async 
   expect(sessionStorage.length).toBe(0)
 })
 
+it.each([403, 409, 422, 503])('handles progress response %i without automatically resending', async (status) => {
+  const task = { id: 't1', title: 'Completar ficha', state: 'En curso', assignee_id: 'a1' }
+  const detailPath = '/api/tasks/t1'
+  const path = `${detailPath}/progress`
+  const calls = stubApi(
+    on('GET', '/api/health', { body: { status: 'ok' } }),
+    on('GET', '/api/auth/me', { body: { id: 'a1', identifier: 'A1', role: 'ACADE', active: true } }),
+    on('GET', '/api/tasks', { body: [task] }),
+    on('GET', detailPath, { body: { task, history: [] } }),
+    on('POST', path, { body: { detail: { message: 'Resultado de prueba' } }, status }),
+  )
+  render(<App />)
+  fireEvent.click(await screen.findByRole('button', { name: 'Tareas' }))
+  fireEvent.click(await screen.findByRole('button', { name: task.title }))
+  fireEvent.change(await screen.findByLabelText('Avance'), { target: { value: 'Nota de ensayo' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Registrar avance' }))
+  expect(await screen.findByText('Resultado de prueba')).toBeTruthy()
+  expect(calls.filter((call) => call.url === path)).toHaveLength(1)
+  expect(sessionStorage.length).toBe(status === 503 ? 1 : 0)
+  if (status === 403) expect(screen.queryByLabelText('Detalle de tarea')).toBeNull()
+  if (status === 409) {
+    expect(calls.filter((call) => call.url === detailPath)).toHaveLength(2)
+    expect(screen.getByRole('button', { name: 'Registrar avance' })).toBeTruthy()
+  }
+})
+
+it('does not offer another account the pending operation after logout', async () => {
+  const account = (id: string) => ({ id, identifier: id, role: 'ACADE', active: true })
+  let user = account('a1')
+  const task = { id: 't1', title: 'Completar ficha', state: 'En curso' }
+  const currentDetail = () => ({ body: { task: { ...task, assignee_id: user.id }, history: [] } })
+  const path = '/api/tasks/t1/progress'
+  const calls = stubApi(
+    on('GET', '/api/health', { body: { status: 'ok' } }),
+    on('GET', '/api/auth/me', () => ({ body: user })),
+    on('POST', '/api/auth/logout', { status: 204 }),
+    on('POST', '/api/auth/login', () => { user = account('a2'); return { body: user } }),
+    on('GET', '/api/tasks', () => ({ body: [currentDetail().body.task] })),
+    on('GET', '/api/tasks/t1', currentDetail),
+    on('POST', path, () => {
+      if (user.id === 'a1') throw new TypeError('Connection lost')
+      return { body: currentDetail().body.task, status: 201 }
+    }),
+  )
+  async function report() {
+    fireEvent.click(await screen.findByRole('button', { name: 'Tareas' }))
+    fireEvent.click(await screen.findByRole('button', { name: task.title }))
+    fireEvent.change(await screen.findByLabelText('Avance'), { target: { value: 'La misma nota' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Registrar avance' }))
+  }
+  render(<App />)
+  await report()
+  expect(await screen.findByRole('alert')).toBeTruthy()
+  fireEvent.click(screen.getByRole('button', { name: 'Cerrar sesión' }))
+  fireEvent.change(await screen.findByLabelText('Identificador'), { target: { value: 'a2' } })
+  fireEvent.change(screen.getByLabelText('Contraseña'), { target: { value: 'test-password' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Iniciar sesión' }))
+  await report()
+  expect(await screen.findByText('Avance registrado.')).toBeTruthy()
+  const keys = calls.filter((call) => call.url === path).map((call) => call.headers.get('Idempotency-Key'))
+  expect(keys).toHaveLength(2)
+  expect(keys[0]).not.toBe(keys[1])
+  expect(Object.values(sessionStorage)).toEqual([keys[0]])
+})
+
 it('lets a funcionario assign a version to a practitioner with a stable operation key', async () => {
   const task = { id: 't1', title: 'Revisar ficha', state: 'En curso', assignee_id: 'a1' }
   const calls = stubApi(
