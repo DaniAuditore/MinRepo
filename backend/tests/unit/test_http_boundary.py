@@ -13,7 +13,6 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.cdh_sessions.api import session_transactor
-from app.core.actor import current_account_id
 from app.main import app
 from app.records.api import records_transactor
 from tests.unit.fakes import FakeRecordsStore, FakeSessionStore
@@ -29,14 +28,14 @@ class Client:
         return self
 
     def call(self, method: str, url: str, **kwargs: Any):  # type: ignore[no-untyped-def]
-        def run(store: object) -> Callable[[Callable[[Any], Any]], Any]:
-            return lambda work: work(store)
-
-        app.dependency_overrides[session_transactor] = lambda: run(self.sessions)
-        app.dependency_overrides[records_transactor] = lambda: run(self.records)
         if self.account is not None:
             account = self.account
-            app.dependency_overrides[current_account_id] = lambda: account
+
+            def run(store: object) -> Callable[[Callable[[Any, UUID], Any]], Any]:
+                return lambda work: work(store, account)
+
+            app.dependency_overrides[session_transactor] = lambda: run(self.sessions)
+            app.dependency_overrides[records_transactor] = lambda: run(self.records)
         try:
             with TestClient(app) as client:
                 return client.request(method, url, **kwargs)

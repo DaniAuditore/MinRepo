@@ -1,0 +1,9 @@
+# Integración autenticada de F02/F03
+
+El merge `c15a3d0` preservó los ciclos de Martín y unió las dos historias de Alembic en `0005_integrate_identity_records`. Las pruebas nuevas cruzan RF-04–07 y el límite de sesión del ADR 007 mediante cookies reales y PostgreSQL.
+
+- **RED:** desde `backend`, `uv run --locked pytest -q tests/integration/test_authenticated_records.py`, con `TEST_DATABASE_URL` aislada: 2 fallos esperados. Los routers respondieron 401 incluso con una sesión real: faltaba aplicar CSRF y conectar una autorización transaccional.
+- **GREEN:** mismo comando, 2 aprobadas. El flujo autenticado cubre devolución/corrección, registro, reintento, sensibilidad, alta directa, nuevo período, denegaciones y cierre. Una conexión independiente bloquea la resolución; el guardado que supera la expiración durante la espera responde 401 y la revisión y auditoría se revierten.
+- Regresión: `uv run --locked pytest -q`, 189 aprobadas. `uv run --locked ruff check .` y `uv run --locked ruff format --check .`, aprobados.
+- Cobertura unitaria: backend 109 pruebas, 82,21 % líneas y 75,23 % ramas (`uv run --locked pytest tests/unit --cov=app --cov-branch --cov-report=xml -q`); frontend 30 pruebas, 93,52 % líneas y 82,03 % ramas (`npm run coverage`). ESLint y build con TypeScript aprobados.
+- Navegador, base de desarrollo separada: login real como Dirección y pantallas de sesiones, solicitudes y resoluciones con respuestas 200; el cierre ocultó la navegación de negocio.

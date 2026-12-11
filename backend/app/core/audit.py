@@ -23,7 +23,9 @@ _INSERT = text(
 ).bindparams(bindparam("changes", type_=JSONB))
 
 
-def write_audit(connection: Connection, actor_id: UUID, entry: AuditEntry) -> None:
+def write_audit(
+    connection: Connection, actor_id: UUID | None, entry: AuditEntry
+) -> None:
     connection.execute(
         _INSERT,
         {

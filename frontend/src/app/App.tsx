@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getHealth } from '../api/health'
+import { Identity } from '../features/identity/Identity'
 import { RequestsView } from '../features/records/RequestsView'
 import { ResolutionsView } from '../features/records/ResolutionsView'
 import { SessionsView } from '../features/sessions/SessionsView'
@@ -43,12 +44,11 @@ function HealthView() {
   )
 }
 
-export function App() {
+function BusinessViews() {
   const [view, setView] = useState<View>('Estado')
 
   return (
     <>
-      <header>Repositorio Digital</header>
       <nav aria-label="Secciones">
         {VIEWS.map((name) => (
           <button
@@ -61,11 +61,22 @@ export function App() {
           </button>
         ))}
       </nav>
-      <main>
-        {view === 'Estado' && <HealthView />}
+      {view !== 'Estado' && <section aria-label={view}>
         {view === 'Sesiones' && <SessionsView />}
         {view === 'Solicitudes' && <RequestsView />}
         {view === 'Resoluciones' && <ResolutionsView />}
+      </section>}
+    </>
+  )
+}
+
+export function App() {
+  return (
+    <>
+      <header>Repositorio Digital</header>
+      <main>
+        <HealthView />
+        <Identity>{() => <BusinessViews />}</Identity>
       </main>
     </>
   )

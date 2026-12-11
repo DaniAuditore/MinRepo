@@ -1,8 +1,8 @@
 """Drive the real HTTP application as a persisted account.
 
-F01 has not integrated authentication yet. Tests replace only the dependency
-that resolves the *authenticated account id*; role and activity are still
-reloaded from PostgreSQL by the application on every operation.
+This isolated business fixture substitutes the authenticated identity. Role
+and activity still come from PostgreSQL on each operation. For the actual
+browser boundary see tests/integration/test_authenticated_records.py.
 """
 
 from typing import Any
@@ -26,7 +26,7 @@ class ApiAs:
         app.dependency_overrides[get_engine] = lambda: self.engine
         if self.account_id is not None:
             account_id = self.account_id
-            app.dependency_overrides[current_account_id] = lambda: account_id
+            app.dependency_overrides[current_account_id] = lambda: lambda _: account_id
         try:
             with TestClient(app) as client:
                 return client.request(method, url, follow_redirects=False, **kwargs)
