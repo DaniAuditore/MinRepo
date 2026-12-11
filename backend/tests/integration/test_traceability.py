@@ -1,6 +1,5 @@
-from datetime import UTC, datetime, timedelta
-
 from fastapi.testclient import TestClient
+from sqlalchemy import text
 
 from app.main import app
 from tests.identity_support import MUTATION, ORIGIN, browser, identity_db, login
@@ -11,10 +10,11 @@ from tests.integration.test_version_work import save, work_path
 __all__ = ["browser", "identity_db", "task_context"]
 
 
-def test_global_filters_and_authorized_resolution_history(browser, task_context):
+def test_global_filters_and_authorized_resolution_history(
+    identity_db, browser, task_context
+):
     accounts, resolution, assignment = task_context
     path = f"/api/history/resolution/{resolution['id']}"
-    start = datetime.now(UTC) - timedelta(minutes=1)
     with (
         TestClient(app, base_url=ORIGIN) as staff,
         TestClient(app, base_url=ORIGIN) as academic,
@@ -35,23 +35,42 @@ def test_global_filters_and_authorized_resolution_history(browser, task_context)
         assert (
             academic.get(f"/api/history/resolution/{accounts['F2']}").status_code == 404
         )
+        with identity_db.connect() as db:
+            audit_row = db.execute(
+                text("""SELECT id, occurred_at, changes FROM audit_event
+                WHERE action = 'resolution_version.edited' AND object_id = :version"""),
+                {"version": assignment["version_id"]},
+            ).one()
+        boundary = audit_row.occurred_at.isoformat()
         filtered = browser.get(
             "/api/audit",
             params={
                 "actor_id": accounts["F1"],
                 "object_id": assignment["version_id"],
                 "object_type": "resolution_version",
-                "from": start.isoformat(),
-                "to": datetime.now(UTC).isoformat(),
+                "from": boundary,
+                "to": boundary,
             },
         )
         assert filtered.status_code == 200
         (event,) = filtered.json()["events"]
+        assert event["id"] == audit_row.id
         assert event["actor"] == "F1"
+        assert event["action"] == "resolution_version.edited"
         assert event["object_id"] == assignment["version_id"]
         assert event["changes"]["revision"] == 2
         assert event["changes"]["fields"]["summary"]["after"] == "Cambio confirmado"
         assert staff.delete(path, headers=MUTATION).status_code == 405
+        with identity_db.connect() as db:
+            assert (
+                db.execute(
+                    text(
+                        "SELECT id, occurred_at, changes FROM audit_event WHERE id = :id"
+                    ),
+                    {"id": audit_row.id},
+                ).one()
+                == audit_row
+            )
     first = browser.get("/api/audit", params={"limit": 1}).json()
     second = browser.get(
         "/api/audit", params={"limit": 1, "before": first["next_before"]}
@@ -62,8 +81,6 @@ def test_global_filters_and_authorized_resolution_history(browser, task_context)
 def test_assignment_loss_blocks_history_and_high_resolution_is_hidden(
     identity_db, browser, task_context
 ):
-    from sqlalchemy import text
-
     accounts, resolution, assignment = task_context
     path = f"/api/history/resolution/{resolution['id']}"
     with (
@@ -85,7 +102,12 @@ def test_assignment_loss_blocks_history_and_high_resolution_is_hidden(
                 text("UPDATE resolution SET sensitivity='alta' WHERE id=:id"),
                 {"id": resolution["id"]},
             )
-        assert academic.get(path).status_code == 404
+        denied = academic.get(path)
+        assert denied.status_code == 404
+        assert (
+            denied.json()
+            == academic.get(f"/api/history/resolution/{accounts['F2']}").json()
+        )
         assert staff.get(path).status_code == 200
         assert (
             browser.post(
