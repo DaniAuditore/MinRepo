@@ -31,3 +31,7 @@ El merge `c15a3d0` preservó los ciclos de Martín y unió las dos historias de 
 - **RED frontend:** `npm run test -- --run tests/TasksView.test.tsx -t "explicit approval"`: un fallo esperado; faltaba la acción «Aprobar cierre».
 - **GREEN frontend:** `npm run coverage`: 34 aprobadas; 85,87 % líneas / 74,70 % ramas. ESLint, TypeScript y build aprobados.
 - Regresión backend: 213 aprobadas; 123 unitarias, 74,98 % líneas / 58,28 % ramas. Ruff lint y formato aprobados.
+
+## CU-23 — Auditoría global e historial autorizado
+
+- **RED:** `uv run --locked pytest -xq tests/integration/test_traceability.py tests/unit/test_audit_rules.py tests/bdd/steps/test_cu23_trace.py`, desde `backend` con PostgreSQL aislado: un fallo esperado; no existía la auditoría global (404 en vez de 403 para un funcionario).
