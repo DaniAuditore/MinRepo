@@ -1,4 +1,4 @@
-# Hito G — Regresión y análisis consolidados
+# Hito H — Avance 02 preparado para entrega
 
 **10/24 CU completos (41,67 %)** en `team/recovery-integration`: CU-01/02/04/05/06/07/08/18/19/23. CU-16 sigue parcial. Revisión de código verificada y analizada: `2730c46f89c6ba2dafb4e90fe75f2fc9db93e5c6`. El último commit de continuidad puede consultarse con `git log -1 -- docs/planning/current-status.md`.
 
@@ -13,7 +13,8 @@
 
 - **Ramas del equipo:** [PR #1](https://github.com/DaniAuditore/MinRepo/pull/1) de Martín conservado por el merge `c15a3d0`. [PR #2](https://github.com/DaniAuditore/MinRepo/pull/2) de Esteban (`ef7e701`) implementa CU-18/08/19 en paralelo y conserva su historial en la rama original. No se fusionó completo: comparte el identificador `0006_tasks` con otro esquema y tiene un catálogo y rutas duplicados. Se adaptaron su trigger append-only (`021d9ff`) y la prueba de edición con tarea suspendida antes de cerrar análisis. Ambos PR seguían abiertos con CI verde al verificarlos.
 - **Bloqueos y deuda:** el gate interno exige 80 % de cobertura nueva y quedan ramas backend por cubrir. CU-16, certificación, estadísticas y CT-04/05 completos siguen fuera del porcentaje. Para los archivos originales del SRS y la rúbrica, use solo la copia local.
-- **Próxima acción exacta:** incorporar el borrador del informe, el guion y las instrucciones actualizadas. No hay cambios de código pendientes; las modificaciones previas de `.atl/` se preservaron en el checkout original.
+- **Entregables preparados:** [informe Markdown](../delivery/avance-02-informe.md), [guion de 4:55](../delivery/avance-02-video.md) e [instrucciones](../../README.md). Checkpoint de calidad: `7c7c723`.
+- **Próxima acción exacta:** completar integrantes y sección de la portada, exportar el informe a PDF (máximo 30 páginas) y grabar el video. No hay cambios locales de integración pendientes; las modificaciones previas de `.atl/` se preservaron en el checkout original.
 
 ## Hito F — Trazabilidad operativa
 

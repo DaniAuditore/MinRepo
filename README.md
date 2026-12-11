@@ -1,6 +1,6 @@
 # PSMR · Memoria institucional
 
-Plataforma académica de la Universidad de La Frontera para resoluciones del Consejo de Derechos Humanos. La integración actual ofrece cuentas individuales y sesiones revocables sobre PostgreSQL. El estado verificable de cada caso de uso se mantiene en la matriz de trazabilidad.
+Plataforma académica de la Universidad de La Frontera para resoluciones del Consejo de Derechos Humanos. El Avance 02 integra **10/24 casos de uso (41,67 %)**: identidad, clasificación y registro, edición por período, tareas y trazabilidad. CU-16 aporta el calendario de sesiones CDH y permanece parcial.
 
 Consulte el [estado verificado](docs/planning/current-status.md), la [matriz de trazabilidad](docs/traceability/avance-02.md) y el [contrato para contribuir](AGENTS.md).
 
@@ -40,12 +40,19 @@ La provisión solicita la contraseña (mínimo 12 caracteres) en una terminal in
 
 Abra `http://127.0.0.1:5173`, inicie sesión con la cuenta recién creada y use **Administrar cuentas** para registrar las cuentas de ensayo. `PSMR_API_PORT` configura únicamente el puerto loopback del proxy de desarrollo. `/api/health` indica si la API responde; la consulta no comprueba PostgreSQL.
 
+### Recorrer el avance
+
+1. En **Sesiones**, Dirección o Funcionario registra una sesión CDH.
+2. En **Solicitudes**, Funcionario pide clasificación y Dirección resuelve; en **Resoluciones**, Dirección también puede crear un registro directo. Dirección o Funcionario puede agregar un período.
+3. En **Tareas**, asigne una versión a una cuenta activa. Cuando Dirección asigna a un practicante, elija al funcionario supervisor. Inicie sesión como responsable y abra la tarea para editar la versión o informar avances. El cierre no certifica la versión.
+4. En **Trazabilidad**, consulte el historial de una resolución o período autorizado. Dirección puede además filtrar la auditoría global.
+
 ## Verificación
 
 | Directorio | Comando | Qué prueba |
 |---|---|---|
 | `backend` | `uv run --locked pytest tests/unit` | Comportamiento aislado, sin PostgreSQL |
-| `backend` | `uv run --locked pytest tests/integration -rs` | HTTP y migración real en BD de prueba vacía; sin `TEST_DATABASE_URL`, se omite la prueba de BD |
+| `backend` | `uv run --locked alembic heads` y `uv run --locked pytest tests/integration -rs` | Head único y suites con PostgreSQL de prueba vacío; sin `TEST_DATABASE_URL`, se omiten los casos de BD |
 | `backend` | `uv run --locked pytest tests/bdd -rs` | Gherkin en español; los escenarios de negocio necesitan `TEST_DATABASE_URL` |
 | `backend` | `uv run --locked ruff check .` y `uv run --locked ruff format --check .` | Lint y formato |
 | `backend` | `uv run --locked alembic upgrade head --sql` | SQL de la migración, sin sustituir la ejecución real |
@@ -65,7 +72,7 @@ Los informes son `backend/coverage.xml` y `frontend/coverage/lcov.info`. Las tab
 ## SonarQube local
 
 1. Genere ambos informes sobre el código a analizar. Inicie `docker compose --profile quality up -d sonar`; espere a que `http://127.0.0.1:9000/api/system/status` indique `UP`.
-2. En el dashboard local cambie la contraseña inicial, cree `PSMR` y configure la definición de código nuevo **versión anterior**. La primera ejecución sirve como línea base; registre revisión y versión reales. No reduzca el Quality Gate.
+2. Para reproducir este avance use la instancia con el análisis F00 y seleccione ese análisis como referencia explícita. Una instalación nueva necesita reproducir primero [la línea base F00](evidence/sonarqube/baseline.md); un análisis inicial del avance por sí solo no mide el código nuevo respecto de F00. No reduzca el Quality Gate.
 3. Cree un token de análisis del proyecto e inyéctelo como `SONAR_TOKEN` **solo** en el proceso del scanner. No lo escriba en archivos versionados, argumentos de línea de comandos ni registros. Ejecute:
 
    ```sh
@@ -79,3 +86,8 @@ Los informes son `backend/coverage.xml` y `frontend/coverage/lcov.info`. Las tab
 `backend/app/` contiene la API y su configuración; `backend/migrations/` versiona el esquema. `backend/tests/` separa unitarias, integración y BDD. `frontend/src/` separa interfaz, cliente HTTP y estilos; `frontend/tests/` queda fuera de las fuentes de producción. `docs/` conserva requisitos, arquitectura, decisiones y planificación; `evidence/` contiene resúmenes verificables, no credenciales ni volcados completos.
 
 El alcance del Avance 02 es 10/24 CU completos; CU-16 solo suma si se verifica íntegramente. Las fuentes oficiales se consultan localmente y sus originales quedan fuera del repositorio.
+
+## Entrega académica
+
+- [Borrador del informe](docs/delivery/avance-02-informe.md) y [guion de video](docs/delivery/avance-02-video.md).
+- [TDD](evidence/tdd/recovery-integration.md), [BDD](evidence/bdd/recovery.md), [integración](evidence/integration/recovery.md), [cobertura unitaria](evidence/coverage/recovery.md) y [SonarQube](evidence/sonarqube/avance-02.md).
