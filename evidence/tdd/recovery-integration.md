@@ -44,3 +44,4 @@ El merge `c15a3d0` preservó los ciclos de Martín y unió las dos historias de 
 
 - Adaptación de la guarda PostgreSQL de Esteban (`b4d03cd`) y de la prueba que aísla el efecto de suspender una tarea de la revocación de sesión (`ef7e701`), de `origin/team/f04-f06-work`.
 - **RED:** `uv run --locked pytest -q tests/integration/test_version_work.py -k "rewriting or suspended"`: PostgreSQL todavía aceptaba modificar y borrar revisiones (2 fallos esperados); la guarda de edición por tarea suspendida ya pasó.
+- **GREEN:** `uv run --locked pytest tests/integration/test_version_work.py -q`: 6 aprobadas. Ruff lint y formato aprobados; Alembic reportó un solo head `0008_immutable_revisions`.
