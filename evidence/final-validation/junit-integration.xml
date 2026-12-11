@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="integration" tests="72" errors="0" failures="0" skipped="0" time="32.542">
+  <testcase classname="tests.integration.test_authenticated_records" name="test_authenticated_intake_and_periods" time="1.299" />
+  <testcase classname="tests.integration.test_authenticated_records" name="test_expiry_during_business_lock_rolls_back_the_version" time="3.718" />
+  <testcase classname="tests.integration.test_cdh_sessions" name="test_cp_16_01_register_future_session_and_show_it_unconfirmed" time="0.345" />
+  <testcase classname="tests.integration.test_cdh_sessions" name="test_cp_16_02_inverted_range_is_rejected_without_a_session" time="0.096" />
+  <testcase classname="tests.integration.test_cdh_sessions" name="test_cp_16_03_intern_cannot_register" time="0.118" />
+  <testcase classname="tests.integration.test_cdh_sessions" name="test_cp_16_04_extraordinary_without_topic_is_rejected" time="0.103" />
+  <testcase classname="tests.integration.test_cdh_sessions" name="test_unauthenticated_and_deactivated_accounts_are_rejected" time="0.123" />
+  <testcase classname="tests.integration.test_cdh_sessions" name="test_duplicate_session_key_is_a_conflict" time="0.148" />
+  <testcase classname="tests.integration.test_cdh_sessions" name="test_maintain_session_with_expected_revision" time="0.201" />
+  <testcase classname="tests.integration.test_cdh_sessions" name="test_calendar_filters_by_year_and_orders_sessions" time="0.204" />
+  <testcase classname="tests.integration.test_cdh_sessions" name="test_database_enforces_session_invariants['Extraordinaria', 1, 2026, NULL, 'Por confirmar', NULL, NULL]" time="0.047" />
+  <testcase classname="tests.integration.test_cdh_sessions" name="test_database_enforces_session_invariants['Ordinaria', 1, 2026, NULL, 'Confirmadas', '2026-01-02', '2026-01-01']" time="0.039" />
+  <testcase classname="tests.integration.test_cdh_sessions" name="test_database_enforces_session_invariants['Ordinaria', 1, 2026, NULL, 'Por confirmar', '2026-01-01', NULL]" time="0.050" />
+  <testcase classname="tests.integration.test_cdh_sessions" name="test_database_enforces_session_invariants['Ordinaria', 1, 2026, NULL, 'Confirmadas', NULL, NULL]" time="0.042" />
+  <testcase classname="tests.integration.test_cdh_sessions" name="test_database_enforces_session_invariants['Ordinaria', 0, 2026, NULL, 'Por confirmar', NULL, NULL]" time="0.171" />
+  <testcase classname="tests.integration.test_health" name="test_health_reports_ok" time="0.051" />
+  <testcase classname="tests.integration.test_identity" name="test_identity_routes_are_registered" time="0.022" />
+  <testcase classname="tests.integration.test_identity" name="test_failed_session_commit_changes_neither_cookie_nor_server_state" time="0.567" />
+  <testcase classname="tests.integration.test_identity" name="test_bootstrap_has_local_provenance_and_only_runs_once" time="0.377" />
+  <testcase classname="tests.integration.test_identity" name="test_session_lifecycle_and_generic_denials" time="0.685" />
+  <testcase classname="tests.integration.test_identity" name="test_csrf_expiry_and_redacted_validation" time="0.486" />
+  <testcase classname="tests.integration.test_identity" name="test_account_creation_denial_and_deactivation_preserve_audit" time="0.811" />
+  <testcase classname="tests.integration.test_identity" name="test_direction_creates_an_active_academic_account_with_timestamped_audit" time="0.474" />
+  <testcase classname="tests.integration.test_identity" name="test_two_self_deactivations_leave_one_active_director" time="0.633" />
+  <testcase classname="tests.integration.test_liveness_boundary" name="test_liveness_is_read_only_and_independent_of_database" time="0.015" />
+  <testcase classname="tests.integration.test_migration" name="test_baseline_records_only_the_migration_revision" time="0.071" />
+  <testcase classname="tests.integration.test_migration" name="test_identity_storage_enforces_roles_and_preserves_baseline_on_downgrade" time="0.166" />
+  <testcase classname="tests.integration.test_migration" name="test_identity_references_and_temporal_bounds" time="0.196" />
+  <testcase classname="tests.integration.test_migration" name="test_fresh_identity_downgrade" time="0.112" />
+  <testcase classname="tests.integration.test_migration" name="test_task_progress_key_upgrade_preserves_legacy_audit" time="0.154" />
+  <testcase classname="tests.integration.test_records_direct" name="test_cp_06_01_create_directly_without_request" time="0.220" />
+  <testcase classname="tests.integration.test_records_direct" name="test_cp_06_02_unclassified_creation_stores_nothing" time="0.053" />
+  <testcase classname="tests.integration.test_records_direct" name="test_cp_06_03_funcionario_cannot_create_directly" time="0.073" />
+  <testcase classname="tests.integration.test_records_direct" name="test_retry_with_same_key_does_not_duplicate" time="0.161" />
+  <testcase classname="tests.integration.test_records_direct" name="test_consultation_filters_by_role_and_sensitivity" time="0.204" />
+  <testcase classname="tests.integration.test_records_direct" name="test_database_requires_exactly_one_origin" time="0.118" />
+  <testcase classname="tests.integration.test_records_intake" name="test_cp_04_01_submit_request_without_creating_resolution" time="0.257" />
+  <testcase classname="tests.integration.test_records_intake" name="test_cp_04_02_missing_reference_is_reported_and_nothing_stored" time="0.048" />
+  <testcase classname="tests.integration.test_records_intake" name="test_cp_04_03_intern_cannot_request" time="0.062" />
+  <testcase classname="tests.integration.test_records_intake" name="test_lost_response_retry_with_same_key_is_not_duplicated" time="0.071" />
+  <testcase classname="tests.integration.test_records_intake" name="test_cp_04_04_correct_returned_request_and_deny_pending_edit" time="0.135" />
+  <testcase classname="tests.integration.test_records_intake" name="test_cp_05_01_approve_creates_resolution_version_and_link_atomically" time="0.106" />
+  <testcase classname="tests.integration.test_records_intake" name="test_ct_02_repeated_approval_returns_the_same_registration" time="0.149" />
+  <testcase classname="tests.integration.test_records_intake" name="test_ct_02_concurrent_approvals_create_one_resolution" time="0.141" />
+  <testcase classname="tests.integration.test_records_intake" name="test_failure_before_commit_leaves_no_partial_registration" time="0.137" />
+  <testcase classname="tests.integration.test_records_intake" name="test_cp_05_02_return_without_observation_changes_nothing" time="0.094" />
+  <testcase classname="tests.integration.test_records_intake" name="test_cp_05_03_funcionario_cannot_approve" time="0.103" />
+  <testcase classname="tests.integration.test_records_intake" name="test_cp_05_04_and_05_return_and_reject_keep_reason_without_resolution" time="0.167" />
+  <testcase classname="tests.integration.test_records_intake" name="test_cp_05_06_approval_without_session_is_rejected" time="0.098" />
+  <testcase classname="tests.integration.test_records_intake" name="test_request_detail_is_hidden_from_other_accounts" time="0.112" />
+  <testcase classname="tests.integration.test_records_intake" name="test_database_rejects_two_resolutions_for_one_request" time="0.223" />
+  <testcase classname="tests.integration.test_records_period" name="test_cp_07_01_add_period_preserving_history" time="0.350" />
+  <testcase classname="tests.integration.test_records_period" name="test_cp_07_02_duplicate_period_keeps_a_single_version" time="0.139" />
+  <testcase classname="tests.integration.test_records_period" name="test_cp_07_03_intern_with_read_access_cannot_add" time="0.109" />
+  <testcase classname="tests.integration.test_records_period" name="test_cp_07_04_nonexistent_session_is_reported" time="0.103" />
+  <testcase classname="tests.integration.test_records_period" name="test_blocked_resolution_rejects_new_period" time="0.114" />
+  <testcase classname="tests.integration.test_records_period" name="test_database_enforces_unique_period_and_coherent_year" time="0.086" />
+  <testcase classname="tests.integration.test_records_period" name="test_session_year_cannot_change_under_existing_versions" time="0.173" />
+  <testcase classname="tests.integration.test_task_review" name="test_practitioner_reports_supervisor_returns_and_closes" time="1.484" />
+  <testcase classname="tests.integration.test_task_review" name="test_staff_and_direction_can_close_their_own_task" time="1.057" />
+  <testcase classname="tests.integration.test_tasks" name="test_assignment_progress_and_scope" time="1.328" />
+  <testcase classname="tests.integration.test_tasks" name="test_pregrado_visibility_is_scoped_and_deactivation_suspends_open_work" time="1.031" />
+  <testcase classname="tests.integration.test_tasks" name="test_concurrent_progress_retry_persists_one_event" time="1.252" />
+  <testcase classname="tests.integration.test_traceability" name="test_global_filters_and_authorized_resolution_history" time="1.278" />
+  <testcase classname="tests.integration.test_traceability" name="test_assignment_loss_blocks_history_and_high_resolution_is_hidden" time="1.374" />
+  <testcase classname="tests.integration.test_version_work" name="test_task_required_even_for_direction_and_deactivation_denies_save" time="1.255" />
+  <testcase classname="tests.integration.test_version_work" name="test_tag_permissions_and_previous_snapshot" time="1.002" />
+  <testcase classname="tests.integration.test_version_work" name="test_ct07_consensus_clears_only_the_current_vote" time="1.024" />
+  <testcase classname="tests.integration.test_version_work" name="test_postgresql_rejects_rewriting_saved_revisions[UPDATE version_revision SET content = '{}' WHERE version_id = :id]" time="0.815" />
+  <testcase classname="tests.integration.test_version_work" name="test_postgresql_rejects_rewriting_saved_revisions[DELETE FROM version_revision WHERE version_id = :id]" time="0.885" />
+  <testcase classname="tests.integration.test_version_work" name="test_suspended_assignment_blocks_edit_even_with_session" time="0.903" />
+  <testcase classname="tests.integration.test_version_work" name="test_parallel_saves_allow_only_one_revision" time="1.355" />
+</testsuite>

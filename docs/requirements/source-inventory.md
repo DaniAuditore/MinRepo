@@ -10,4 +10,6 @@
 
 At baseline `54d67ca`, `app.js` uses browser persistence, visual session/role changes and simulated workflows. No independent backend, relational migrations, automated application suites or Sonar project was present. The old overview diagram (`docs/desim_md_assets/page_19_image_1.png`) and review BPMN (`page_37_image_1.jpeg`) cannot establish September behavior.
 
-The absence recorded at F00 is historical. Both originals are now available locally under this directory and ignored by Git. Recheck with `Get-FileHash` and compare physical page numbers with the [matrix](../traceability/avance-02.md). The SRS distinguishes design from formal validation (pp. 2, 98); neither its examples nor this reconciliation are executed tests.
+The absence recorded at F00 is historical. At F01 both originals were available locally under this directory and ignored by Git. Recheck with `Get-FileHash` and compare physical page numbers with the [matrix](../traceability/avance-02.md). The SRS distinguishes design from formal validation (pp. 2, 98); neither its examples nor this reconciliation are executed tests.
+
+At F10 the supplied SRS matched the inventoried SHA-256 and page count; the rubric was unavailable in that checkout. During integration both originals were located in the initial checkout and their SHA-256 values matched the inventory. Both originals remain private.

@@ -1,6 +1,6 @@
 # How progress is measured
 
-These thresholds come from the implementation brief. The official rubric was unavailable in the repository; independent confirmation is pending.
+The thresholds below are cross-checked against the private rubric in the original checkout. See the [source inventory](../requirements/source-inventory.md) for both official sources and their verified hashes.
 
 | Measure | Required according to brief | Internal target |
 |---|---|---|

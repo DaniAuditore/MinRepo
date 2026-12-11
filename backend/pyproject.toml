@@ -4,6 +4,7 @@ version = "0.1.0"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "alembic>=1.13,<2",
+    "argon2-cffi>=25.1,<26",
     "fastapi>=0.115,<1",
     "psycopg[binary]>=3.2,<4",
     "pydantic>=2.9,<3",
@@ -13,7 +14,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "httpx>=0.28,<1",
+    "httpx2>=2,<3",
     "pytest>=8,<9",
     "pytest-bdd>=8,<9",
     "pytest-cov>=6,<8",
@@ -27,7 +28,39 @@ python-downloads = "never"
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
-markers = ["infraestructura: infrastructure contract, not a business use case"]
+markers = [
+    "infraestructura: infrastructure contract, not a business use case",
+    "CU01: Acceder y cerrar sesión",
+    "CP01_01: Iniciar y cerrar sesión",
+    "CU02: Administrar cuentas",
+    "CP02_02: Proteger la última Dirección activa",
+    "CU04: Solicitar clasificación previa",
+    "CP04_01", "CP04_02", "CP04_03", "CP04_04",
+    "CU05: Resolver clasificación y crear registro",
+    "CP05_01", "CP05_02", "CP05_03", "CP05_04", "CP05_05", "CP05_06",
+    "CU06: Crear directamente una resolución",
+    "CP06_01", "CP06_02", "CP06_03",
+    "CU07: Agregar versión de período",
+    "CP07_01", "CP07_02", "CP07_03", "CP07_04",
+    "CU16: Mantener sesiones del CDH",
+    "CP16_01", "CP16_02", "CP16_03", "CP16_04",
+    "CT02: Idempotencia de la aprobación",
+    "CU18: Asignar y seguir tareas",
+    "CP18_01: Asignar tarea de versión y consultar avances",
+    "CU08: Editar versión asignada",
+    "CP08_01: Guardar revisión asignada",
+    "CP08_02: Rechazar sobrescritura",
+    "CP08_03: Exigir tarea activa",
+    "CP08_04: Mantener catálogo de etiquetas",
+    "CP08_05: Aplicar etiqueta autorizada",
+    "CP08_06: Impedir catálogo a funcionario",
+    "CT01: Evitar sobrescritura de trabajo ajeno",
+    "CU19: Revisar y cerrar tareas",
+    "CP19_01: Reportar término y revisar trabajo",
+    "CU23: Consultar trazabilidad",
+    "CP23_02: Denegar auditoría global a Funcionario",
+    "CP23_04: Consultar historial de objeto autorizado",
+]
 
 [tool.coverage.run]
 relative_files = true

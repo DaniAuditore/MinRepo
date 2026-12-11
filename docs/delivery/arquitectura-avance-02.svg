@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" role="img" aria-labelledby="title desc">
+  <title id="title">Arquitectura implementada de PSMR</title>
+  <desc id="desc">React envía solicitudes del mismo origen a FastAPI. Autenticación, autorización, servicios y acceso SQL se ejecutan en el backend. PostgreSQL confirma datos y auditoría en una sola transacción. Las suites y SonarQube comprueban el producto.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerHeight="7" markerWidth="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 Z" fill="#405569"/>
+    </marker>
+  </defs>
+  <rect width="880" height="440" rx="18" fill="#f5f8fa"/>
+  <g font-family="Arial, sans-serif" fill="#17304a">
+    <rect x="24" y="40" width="155" height="111" rx="12" fill="#e3eef8"/>
+    <text x="42" y="70" font-size="17" font-weight="bold">Navegador</text>
+    <text x="42" y="97" font-size="15">React + TypeScript</text>
+    <text x="42" y="123" font-size="13">Vistas y formularios</text>
+
+    <rect x="239" y="24" width="394" height="288" rx="14" fill="#fff" stroke="#b9c8d8"/>
+    <text x="260" y="52" font-size="17" font-weight="bold">Backend modular · FastAPI</text>
+    <rect x="260" y="67" width="352" height="50" rx="8" fill="#e3eef8"/>
+    <text x="274" y="88" font-size="15" font-weight="bold">Routers HTTP</text>
+    <text x="274" y="107" font-size="13">Validación, sesión y frontera del navegador</text>
+
+    <rect x="260" y="139" width="352" height="61" rx="8" fill="#e3eef8"/>
+    <text x="274" y="160" font-size="15" font-weight="bold">Servicios y reglas de dominio</text>
+    <text x="274" y="179" font-size="13">Identidad, sesiones CDH, registros, tareas y trazabilidad</text>
+    <text x="274" y="194" font-size="13">Autorización vigente por rol, sensibilidad y objeto</text>
+
+    <rect x="260" y="223" width="170" height="67" rx="8" fill="#e4f1ed"/>
+    <rect x="442" y="223" width="170" height="67" rx="8" fill="#e4f1ed"/>
+    <text x="274" y="247" font-size="15" font-weight="bold">Repositorios SQL</text>
+    <text x="274" y="270" font-size="13">SQLAlchemy síncrono</text>
+    <text x="456" y="247" font-size="15" font-weight="bold">Auditoría</text>
+    <text x="456" y="270" font-size="13">Actor, fecha y objeto</text>
+
+    <rect x="691" y="194" width="164" height="117" rx="12" fill="#e4f1ed"/>
+    <text x="708" y="222" font-size="17" font-weight="bold">PostgreSQL</text>
+    <text x="708" y="245" font-size="13">Migraciones Alembic</text>
+    <text x="708" y="266" font-size="13">Datos y eventos</text>
+    <text x="708" y="287" font-size="13">en una transacción</text>
+
+    <rect x="24" y="352" width="831" height="63" rx="12" fill="#f4ece0"/>
+    <text x="42" y="378" font-size="16" font-weight="bold">Verificación</text>
+    <text x="42" y="400" font-size="14">Pytest y Vitest · integración y BDD con PostgreSQL aislado · GitHub Actions · SonarQube</text>
+    <text x="184" y="73" font-size="12">HTTP</text>
+    <text x="640" y="248" font-size="12">SQL</text>
+  </g>
+  <g stroke="#405569" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <path d="M179 91 H257"/>
+    <path d="M436 117 V136"/>
+    <path d="M345 200 V220"/>
+    <path d="M527 200 V220"/>
+    <path d="M612 255 H689"/>
+    <path d="M345 290 V302 H652 V268 H689"/>
+  </g>
+  <g stroke="#8d775c" stroke-width="1.6" stroke-dasharray="5 4" fill="none">
+    <path d="M100 152 V350"/>
+    <path d="M436 313 V350"/>
+    <path d="M773 312 V350"/>
+  </g>
+</svg>
