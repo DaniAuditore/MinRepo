@@ -8,6 +8,7 @@ from sqlalchemy import create_engine, inspect, text
 
 from app.main import app
 from tests.db_target import isolated_target
+from tests.support.database import truncate_business_tables
 
 ORIGIN = "https://psmr.test"
 MUTATION = {"Origin": ORIGIN, "X-PSMR-Request": "1"}
@@ -42,11 +43,7 @@ def identity_db(monkeypatch):
             if migrated:
                 with engine.begin() as connection:
                     config.attributes["connection"] = connection
-                    connection.execute(
-                        text(
-                            "DELETE FROM audit_event WHERE action = 'account.bootstrap'"
-                        )
-                    )
+                    truncate_business_tables(connection)
                     command.downgrade(config, "base")
                     connection.execute(text("DROP TABLE alembic_version"))
         finally:

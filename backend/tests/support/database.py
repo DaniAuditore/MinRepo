@@ -59,20 +59,20 @@ def db_engine() -> Iterator[Engine]:
         engine.dispose()
 
 
-def _business_tables(connection: Connection) -> list[str]:
-    return [
+def truncate_business_tables(connection: Connection) -> None:
+    tables = [
         name
         for name in inspect(connection).get_table_names()
         if name != "alembic_version"
     ]
+    connection.exec_driver_sql(f"TRUNCATE {', '.join(tables)} RESTART IDENTITY CASCADE")
 
 
 @pytest.fixture
 def accounts(db_engine: Engine) -> dict[str, UUID]:
     """Empty every business table, then seed the synthetic F-D accounts."""
     with db_engine.begin() as connection:
-        tables = ", ".join(_business_tables(connection))
-        connection.exec_driver_sql(f"TRUNCATE {tables} RESTART IDENTITY CASCADE")
+        truncate_business_tables(connection)
         ids: dict[str, UUID] = {}
         for identifier, (role, active) in SYNTHETIC_ACCOUNTS.items():
             ids[identifier] = connection.execute(

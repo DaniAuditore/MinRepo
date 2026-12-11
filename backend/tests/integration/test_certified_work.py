@@ -1,6 +1,7 @@
 from uuid import uuid4
 
 import pytest
+from alembic import command
 from fastapi.testclient import TestClient
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
@@ -14,6 +15,7 @@ from tests.support.certified_work import (
     certified_history,
     certified_work,
 )
+from tests.support.database import alembic_config
 
 __all__ = ["browser", "certified_work", "identity_db", "task_context"]
 
@@ -202,4 +204,41 @@ def test_certified_history_rejects_rewrites_and_invalid_references(
             with pytest.raises(IntegrityError) as rejected, db.begin_nested():
                 db.execute(text(statement), params)
             assert rejected.value.orig.sqlstate == state
+        with pytest.raises(IntegrityError, match="cannot downgrade"), db.begin_nested():
+            command.downgrade(alembic_config(db), "0009_task_progress_key")
     assert certified_history(identity_db, certified_work) == before
+
+
+def test_multiple_certificates_keep_an_independent_current_reference(
+    identity_db, certified_work
+):
+    before, [(certificate, _, revision)], _ = certified_history(
+        identity_db, certified_work
+    )
+    with identity_db.begin() as db:
+        db.execute(
+            text("""UPDATE resolution SET name = 'Encabezado actualizado'
+                WHERE id = (SELECT resolution_id FROM resolution_version WHERE id = :version)"""),
+            {"version": certified_work},
+        )
+        historic = db.execute(
+            text("""WITH previous_submission AS (
+                INSERT INTO version_submission (version_id, revision_number, submitted_by)
+                SELECT version_id, revision_number, submitted_by FROM version_submission
+                WHERE version_id = :version RETURNING version_id, id
+            )
+            INSERT INTO version_certification (version_id, submission_id, certified_by, certified_context)
+            SELECT s.version_id, s.id, c.certified_by, c.certified_context
+            FROM previous_submission s JOIN version_certification c ON c.version_id = s.version_id
+            RETURNING id"""),
+            {"version": certified_work},
+        ).scalar_one()
+    current, history, totals = certified_history(identity_db, certified_work)
+    assert current == before
+    assert totals == (2, 2)
+    assert {row[0]["id"] for row in history} == {certificate["id"], str(historic)}
+    assert all(
+        row[0]["certified_context"] == certificate["certified_context"]
+        for row in history
+    )
+    assert all(row[2] == revision for row in history)

@@ -87,16 +87,16 @@ def test_tag_permissions_and_previous_snapshot(identity_db, browser, task_contex
     tag_id = tag.json()["id"]
     assert browser.get("/api/tags").json() == [tag.json()]
     grant(browser, assignment, accounts["F1"])
-    snapshot = {"summary": "Certificado sintético anterior", "tags": []}
+    snapshot = {"summary": "Revisión ordinaria anterior", "tags": []}
     with identity_db.begin() as db:
-        # Synthetic prior snapshot; does not simulate a working certification operation.
+        # Ordinary revision; certified history is covered by test_certified_work.
         db.execute(
             text("""INSERT INTO version_revision(version_id, number, content, author_id)
             SELECT version_id, 2, CAST(:content AS jsonb), author_id FROM version_revision
             WHERE version_id = :id AND number = 1"""),
             {
                 "id": assignment["version_id"],
-                "content": '{"summary":"Certificado sintético anterior","tags":[]}',
+                "content": '{"summary":"Revisión ordinaria anterior","tags":[]}',
             },
         )
     with TestClient(app, base_url=ORIGIN) as staff:
