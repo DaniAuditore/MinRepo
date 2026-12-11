@@ -6,7 +6,7 @@
 - Equipo consignado en la revisión 1.2 del SRS: Daniel Opazo, Nicolas Toledo, Martin Zuñiga, Esteban Massa y Joaquin Aravena.
 - Sección del curso pendiente de confirmación con la nómina o pauta oficial.
 - Fecha de entrega: 11 de diciembre de 2026.
-- Revisión funcional y de SonarQube: `ddc7977e908811eaf27bbd05095ce2d4040f67ff`.
+- Revisión funcional y de SonarQube: `36a965bd440147876713c952db21df925fe08481`.
 
 ## Índice
 
@@ -22,19 +22,19 @@
 
 ## 1. Resumen ejecutivo
 
-El avance integra **10 de 24 casos de uso (41,67 %)** sobre PostgreSQL y una interfaz React. Los casos completos cubren identidad y administración de cuentas, clasificación y registro de resoluciones, períodos y revisiones, asignación y cierre de tareas, y auditoría. El catálogo de sesiones CDH (CU-16) permite operar ese flujo, pero no se contabiliza: todavía faltan los conteos autorizados de certificados y las obligaciones dependientes de certificación.
+El avance implementa flujos de diez casos de uso sobre PostgreSQL y React. F11 acredita **9 de 24 casos completos (37,50 %)**: en CU-08 operan los borradores y etiquetas, pero faltó comprobar que un certificado real permanece intacto (CP-08-04/05). CU-16 tampoco se contabiliza: opera el calendario, sin conteos autorizados de certificados.
 
 | Alcance | Casos |
 |---|---|
 | Identidad y cuentas | CU-01, CU-02 |
 | Clasificación, registro y períodos | CU-04, CU-05, CU-06, CU-07 |
-| Edición y trabajo supervisado | CU-08, CU-18, CU-19 |
+| Trabajo supervisado | CU-18, CU-19 |
 | Consulta de trazabilidad | CU-23 |
-| Dependencia parcial | CU-16 |
+| Aceptación parcial | CU-08, CU-16 |
 
 La [matriz](../traceability/avance-02.md) muestra por qué cada CU se cuenta y distingue la preservación de revisiones probada con datos sintéticos de los escenarios de certificación y estadísticas todavía diferidos.
 
-La auditoría F10 cotejó **43 CP** de los diez CU del avance y cuatro de los cinco CP de la dependencia CU-16. El quinto requiere conteos certificados y permanece pendiente. Los 14 CT se revisaron por aplicabilidad. CT-01, CT-02 y CT-07 tienen evidencia en el alcance actual. CT-03, CT-04, CT-08, CT-10, CT-12 y CT-13 disponen de evidencia parcial. CT-05, CT-06, CT-09, CT-11 y CT-14 requieren operaciones de fases posteriores. [Aceptación por RF, prueba, resultado y estado](../traceability/aceptacion-f10.md).
+F11 contrastó y ejecutó los **43 CP**, con **41 aprobados y 2 parciales**. Los cuatro CP ejecutables de CU-16 aprobaron aparte; el quinto permanece diferido. De los 14 CT, CT-01, CT-02 y CT-07 se aprobaron; CT-03/04/08/10/12/13 quedaron parciales; CT-05/06/09/11/14 siguen diferidos. [Matriz con páginas y resultados](../traceability/aceptacion-local-f11.md) · [Contraste de la pauta](cumplimiento-avance-02.md).
 
 El SRS se comprobó por revisión, número de páginas y SHA-256. La pauta oficial se consultó en el checkout original y su SHA-256 coincide con el [inventario de fuentes](../requirements/source-inventory.md).
 
@@ -68,6 +68,8 @@ La aplicación usa un backend modular con repositorios síncronos. El orden cuen
 | Trazabilidad autorizada | `22d9ffd` | `2d5bec0` | `@CU23`, historial permitido sin auditoría global |
 | Avances sin duplicación | `b3a55e7` | `a7554a1` | `@CU18 @CP18_01`, complementado por regresión concurrente |
 | Reintentos de altas y aprobaciones | `d5973a8` | `1af68dc` | `@CU05 @CT02`, complementado por variantes con otros datos |
+| Reintento de avance tras recarga (F11) | `e645753` | `ab6e326` | `@CU18 @CP18_01`, complementado por Vitest y Edge |
+| Historial inaccesible indistinguible de ausente (F11) | `4941574` | `2728c3e` | `@CU23`, complementado por integración de CP-23-03 |
 
 En `version_work.feature`, F1 y F2 abren la misma revisión, F1 guarda y luego F2 intenta escribir desde la revisión anterior. El paso de Pytest-BDD envía el `PUT` real autenticado; el último paso consulta PostgreSQL para verificar `r1` y `r2`, y que el resumen de F1 permanece. La versión concurrente de esta prueba usa dos conexiones y comprueba un guardado y un 409.
 
@@ -75,36 +77,38 @@ La suite registró **29 escenarios aprobados**, de los cuales 28 son de negocio.
 
 **Ciclo F10, avances de tarea.** Dos sesiones del mismo responsable enviaban simultáneamente una nota identificada como la misma operación. El RED encontró dos eventos. El GREEN conserva uno y devuelve estados 201 y 200. La prueba de interfaz simula una respuesta perdida y comprueba que se conserva la clave hasta confirmar. El caso crítico puede ejecutarse en unos segundos sobre la base aislada. [Pruebas, comandos y resultados](../../evidence/tdd/release-hardening.md).
 
-**Ciclo F10, altas y aprobaciones.** La regresión obtuvo 200 al cambiar datos del comando repetido, aunque el registro persistido conservaba los anteriores. La corrección verifica sensibilidad y período contra la decisión de aprobación, y compara el alta con su período original incluso después de agregar otro. Las repeticiones equivalentes continúan recuperando el resultado. En la revisión histórica del frontend, `9b49c3a` simplificó el grupo de acciones después de su ciclo de pruebas. [Historia consolidada](../../evidence/tdd/recovery-integration.md).
+**Ciclo F10, altas y aprobaciones.** La regresión obtuvo 200 al cambiar datos del comando repetido, aunque el registro persistido conservaba los anteriores. La corrección compara la solicitud repetida con la decisión y el período persistidos. Las repeticiones equivalentes continúan recuperando el resultado.
+
+**Ciclos F11.** El RED de avances observó dos claves tras simular pérdida de la respuesta y recarga. GREEN conservó el UUID por cuenta y tarea; el REFACTOR `9db15d1` reunió la limpieza de clave y estado, con diez pruebas dirigidas antes y después. En trazabilidad, CP-23-03 encontró mensajes distintos para dos denegaciones 404; GREEN normalizó la respuesta y la pasada dirigida dio 42 aprobadas. `9b49c3a` es una contribución histórica de una rama no integrada: queda fuera de la evidencia de refactor incorporado. [Registro TDD F11](../../evidence/tdd/f11-local.md).
 
 ## 4. Pruebas unitarias y cobertura
 
-| Componente | Unitarias antes → F10 | Líneas antes → F10 | Ramas antes → F10 |
+| Componente | Unitarias F10 → F11 | Líneas F10 → F11 | Ramas F10 → F11 |
 |---|---:|---:|---:|
-| Python | 125 → 139 | 73,77 → 82,63 % | 54,12 → 75,00 % |
-| React/TypeScript | 36 → 40 | 86,01 → 91,72 % | 74,36 → 78,07 % |
+| Python | 139 → 162 | 82,63 → 85,05 % | 75,00 → 80,91 % |
+| React/TypeScript | 40 → 46 | 91,72 → 91,65 % | 78,07 → 78,95 % |
 
-![Comparación de cobertura unitaria antes y después de F10](cobertura-avance-02.svg)
+![Comparación de cobertura unitaria F10 y F11](cobertura-f11.svg)
 
 ```sh
 uv run --project backend --locked pytest backend/tests/unit --cov=backend/app --cov-config=backend/pyproject.toml --cov-branch --cov-report=xml:backend/coverage.xml
 npm --prefix frontend run coverage
 ```
 
-Los dos componentes superan el 70 % en líneas y ramas según unidades de medida separadas. Backend cumple la primera meta de 80 % de líneas y 70 % de ramas. Frontend supera la meta interna de líneas y queda en 78,07 % de ramas frente al objetivo del 80 %. Los repositorios e invariantes transaccionales tienen evidencia propia en PostgreSQL. [Cobertura por módulo, archivo y ramas faltantes](../../evidence/coverage/release-hardening.md).
+Los dos componentes superan el 70 % en líneas y ramas según contadores separados. Backend cumple ambas metas ampliadas; frontend cumple líneas y queda en 78,95 % de ramas frente al 80 %. Los repositorios e invariantes transaccionales se ejercitan en PostgreSQL. [Comparación F11](../../evidence/final-validation/coverage-comparison.md).
 
-| Módulo seleccionado | Cobertura de líneas | Cobertura de ramas |
+| Módulo seleccionado | Líneas (F10 / F11 si corresponde) | Ramas (F10 / F11 si corresponde) |
 |---|---:|---:|
 | Backend: identidad | 77,97 % | 75,00 % |
 | Backend: registros | 86,76 % | 84,09 % |
 | Backend: tareas | 78,06 % | 74,29 % |
-| Backend: trazabilidad | 60,78 % | 26,19 % |
+| Backend: trazabilidad | 60,78 % / 86,54 % | 26,19 % / 76,19 % |
 | Frontend: registros | 97,57 % | 81,63 % |
 | Frontend: trazabilidad | 87,50 % | 70,83 % |
 
 ## 5. Pruebas de integración
 
-**70 pruebas de integración** y **29 BDD** con PostgreSQL 17.12 aislado. Con las unitarias se comprobaron **238 pruebas backend** y **40 frontend**, 278 en conjunto. La guarda SQL de `0008_immutable_revisions` rechaza modificación y borrado de revisiones previas. El head único `0009_task_progress_key` conserva la auditoría histórica y protege la identidad de los avances.
+**72 pruebas de integración** y **29 BDD** con PostgreSQL 17.12 aislado. Con las unitarias, **263 backend** y **46 frontend**, **309 aprobadas** en conjunto. La guarda SQL de `0008_immutable_revisions` rechaza modificación y borrado de revisiones previas. El head único `0009_task_progress_key` conservó la auditoría histórica en el upgrade desde `0008`. [Migraciones F11](../../evidence/final-validation/migration-results.md).
 
 ```sh
 cd backend
@@ -115,39 +119,38 @@ uv run --locked pytest tests/bdd -q -rs
 
 CP-02-04 parte de un guardado autorizado y comprueba suspensión, rechazo tras desactivar y conservación de la autoría. La expiración durante un bloqueo produce rollback de datos y auditoría. El historial pierde visibilidad al terminar la asignación o cambiar la sensibilidad usada en la preparación de la prueba. [Evidencia de integración F10](../../evidence/integration/release-hardening.md).
 
-En una base sintética distinta, el recorrido con Edge incluyó bootstrap, inicio de sesión de Dirección, alta de Funcionario y Pregrado, sesiones CDH, solicitud y aprobación, alta de período, asignación, edición, avance, reporte de término, aprobación del cierre, historial y logout. Fue una demostración dirigida de aplicación real. La regresión automatizada de negocio se mantiene en integración y BDD.
+En una base sintética distinta, Edge comprobó identidad de cuatro roles, clasificación con devolución, alta y período duplicado, edición, reintento tras recarga, supervisión, revocación y trazabilidad. [Recorridos, capturas y límites](../../evidence/final-validation/browser-results.md).
 
 ## 6. Resultados SonarQube
 
-El análisis de `ddc7977` importó Cobertura XML de Python y LCOV de TypeScript. Se reconstruyó la línea base F00 desde `afd9cea` en una instancia aislada y se conservó la definición `SPECIFIC_ANALYSIS` y los umbrales del Quality Gate. [Detalle de la reconstrucción y exportaciones JSON](../../evidence/sonarqube/final/README.md).
+El análisis F11 `fbab05db-f6bc-48c1-952c-b8a62c9123ce` de `36a965b` importó Cobertura XML de Python y LCOV de TypeScript. Se recuperó el análisis F00 original de `afd9cea`; la definición sigue en `SPECIFIC_ANALYSIS`, con el mismo gate. [Dashboard y exportaciones JSON](../../evidence/sonarqube/f11-local/README.md).
 
 | Métrica | Resultado |
 |---|---|
-| Calidad del código nuevo | 82,5 % de cobertura y 0,30935 % de duplicación |
-| Global | 82,4 % de cobertura, 0,6 % de duplicación |
-| Hallazgos abiertos | 0 bugs, 0 vulnerabilidades, 0 Code Smells, 0 Blocker/Critical |
+| Calidad del código nuevo | 84,5 % de cobertura (85,9 % líneas / 80,0 % ramas) y 0,30468 % de duplicación |
+| Global | 84,5 % de cobertura (86,0 % líneas / 79,9 % ramas), 0,6 % de duplicación |
+| Hallazgos abiertos | 0 bugs, 0 vulnerabilidades, 0 Code Smells, 0 Security Hotspots, 0 Blocker/Critical |
 | Ratings y deuda | A en fiabilidad, seguridad y mantenibilidad; deuda 0 min según Sonar |
-| Quality Gate | Aprobado, con 82,5 % de cobertura nueva frente al umbral configurado de 80 %. |
+| Quality Gate | Aprobado, 84,5 % de cobertura nueva frente al umbral configurado de 80 %. |
 
-El checkpoint anterior tenía 73,5 % de cobertura nueva y 73,6 % de cobertura global con el mismo SHA base del código. En aquella integración se habían corregido cinco Blocker de aserciones de interfaz y un Major en una política de sensibilidad. El candidato reproduce el cero de hallazgos abiertos y supera el umbral vigente. [Historial de análisis](../../evidence/sonarqube/avance-02.md).
+F10 tenía 82,5 % de cobertura nueva y 82,4 % global. F11 conserva cero hallazgos abiertos y supera el umbral obligatorio, a 0,5 puntos de la meta interna. Sonar Community tiene alcance de seguridad limitado. [Historial F10](../../evidence/sonarqube/final/README.md).
 
 ## 7. Deuda técnica y siguientes acciones
 
 | Estado | Evidencia y acción |
 |---|---|
-| Resuelta | Avances duplicados y reintentos que aceptaban cambios silenciosamente. Se conservan pruebas de recuperación, concurrencia y persistencia. |
-| Aceptada | TestClient emite una advertencia de compatibilidad con HTTPX y ESLint 9 está fuera de soporte. Se mantuvieron los lockfiles y se verificaron las suites. |
-| Aceptada | Cobertura de ramas de interfaz menor al 80 % interno. El mapa unitario muestra las ramas pendientes, principalmente en asignación e identidad. |
+| Resuelta | Avances duplicados tras recarga en la misma pestaña, denegaciones de historial inconsistentes, deprecación del transporte de TestClient y ESLint fuera de soporte. |
+| Aceptada | Ramas de interfaz 78,95 %, Sonar nuevo 84,5 %. Reforzar asignación e identidad; mantener los denominadores. |
 | Diferida | Certificación, reclasificación, comentarios y estadísticas. Los CT que dependen de esos flujos se retoman en el alcance autorizado. |
-| Pendiente de entrega | Confirmar sección académica y grabar el video de hasta cinco minutos. |
+| Pendiente de entrega | Confirmar tratamiento de CP-08-04/05 y sección académica, exportar PDF y grabar video de hasta cinco minutos. |
 
 ## 8. Conclusiones
 
-Los diez casos acreditados representan el 41,67 % del total de 24. El ciclo de certificación queda pendiente para CU-16 y para los CT que lo requieren. Las regresiones F10 identificaron los efectos repetidos antes de modificar el producto y verificaron el resultado persistido después de corregirlo. Las cifras de cobertura muestran el efecto de comprobar decisiones de identidad, alcance, asignación y conflicto con sus datos y estados reales de aplicación.
+F11 ejecutó los diez flujos objetivo, pero acredita 9/24 CU sin reservas. La variante certificada de CU-08 y los conteos de CU-16 siguen pendientes. El candidato técnico cumple regresión, cobertura oficial, CI y calidad local; esos resultados no sustituyen la aceptación pendiente ni los entregables académicos.
 
 ## 9. Referencias y anexos
 
 - PSMR-SRS rev. 1.2, 25/09/2026, pp. 10–19, anexos A–D; fuente local privada.
 - Rúbrica oficial Avance 02, secciones ii–iv; fuente local privada. [Inventario de fuentes](../requirements/source-inventory.md).
-- [Rama de entrega `team/recovery-integration`](https://github.com/DaniAuditore/MinRepo/tree/team/recovery-integration) · [revisión de código verificada](https://github.com/DaniAuditore/MinRepo/commit/ddc7977e908811eaf27bbd05095ce2d4040f67ff) · [CI de la rama](https://github.com/DaniAuditore/MinRepo/actions?query=branch%3Ateam%2Frecovery-integration) · [instrucciones](../../README.md).
+- [Rama `team/final-validation`](https://github.com/DaniAuditore/MinRepo/tree/team/final-validation) · [revisión de código verificada](https://github.com/DaniAuditore/MinRepo/commit/36a965bd440147876713c952db21df925fe08481) · [CI del candidato](https://github.com/DaniAuditore/MinRepo/actions/runs/48807491138) · [instrucciones](../../README.md).
 - [Guion de video](avance-02-video.md). Grabar la ejecución local y enlazar el video antes de enviar.

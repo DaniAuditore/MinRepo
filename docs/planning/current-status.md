@@ -1,4 +1,16 @@
-# F10 — Candidato de Avance 02 integrado
+# F11 — Candidato técnico verificado; aceptación normativa parcial
+
+`team/final-validation` parte de `4c14e199debc470a7294a3d124d47c9530f3559f`. Revisión funcional comprobada: `36a965bd440147876713c952db21df925fe08481`; [CI](https://github.com/DaniAuditore/MinRepo/actions/runs/48807491138) y [Sonar local](../../evidence/sonarqube/f11-local/README.md) aprobados. El checkout original y sus cambios `.atl/` se conservaron.
+
+En Windows, sobre PostgreSQL aislado 17.12, aprobaron **162 unitarias backend, 72 de integración, 29 BDD y 46 frontend**; cero fallos u omisiones. Ruff, ESLint, TypeScript, build, Compose y migraciones aprobaron. Head real `0009_task_progress_key`; se verificó `0008` → `0009`. [Comandos, tiempos, cobertura y Edge](../../evidence/final-validation/final-summary.md).
+
+F11 cotejó ambos originales y los 43 CP. **41 aprobados y 2 parciales (CP-08-04/05)**: no hubo certificado real con el que verificar preservación. Esta clasificación no acredita el 40 %: **9/24** CU completos, CU-08 y CU-16 parciales; 3 CT aprobados, 6 parciales y 5 diferidos. [Matriz](../traceability/aceptacion-local-f11.md).
+
+Se corrigieron la pérdida de identidad del avance al recargar y la respuesta inconsistente al pedir un historial inaccesible. Se actualizaron ESLint y el transporte de TestClient; ninguna migración nueva. Cobertura backend 85,05 % / 80,91 %, frontend 91,65 % / 78,95 % y trazabilidad 86,54 % / 76,19 %. Sonar 84,5 % de cobertura nueva y 0,30468 % de duplicación nueva; A/A/A y cero hallazgos.
+
+**Próxima acción:** que el equipo acuerde con el evaluador el tratamiento de CP-08-04/05 o aporte evidencia de un certificado real sin ampliar F11. Después, revisar la consolidación sin squash, confirmar la portada, exportar PDF ≤30 páginas y grabar video ≤5 min en la [demo local](../delivery/demo-local.md). Reservar cambio de rama predeterminada y etiqueta para aprobación del propietario.
+
+## F10 — Candidato de Avance 02 integrado (histórico)
 
 Rama `team/recovery-integration`, actualizada por avance rápido a partir de `team/release-hardening` (`5751b51`). La revisión funcional y analizada `ddc7977e908811eaf27bbd05095ce2d4040f67ff` conserva **10/24 CU completos (41,67 %)**. CU-16 queda parcial. La [matriz granular](../traceability/aceptacion-f10.md) documenta los 43 CP de alcance y los 14 CT del SRS. Al retomar el trabajo se compararon los SHA-256 del SRS y la pauta oficial en el checkout original con el [inventario](../requirements/source-inventory.md); ambos coinciden.
 

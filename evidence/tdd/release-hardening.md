@@ -18,7 +18,7 @@ La clave UUID viaja en `Idempotency-Key` para conservar el cuerpo de la petició
 | `backend` | `uv run --locked pytest tests/integration/test_migration.py tests/integration/test_tasks.py tests/integration/test_task_review.py tests/bdd/steps/test_cu18_tasks.py -q` | 11 aprobadas. Un evento tras dos peticiones concurrentes, rechazo fuera del actor autorizado, dos eventos con claves distintas, reintento después de informar término y migración desde 0008 con auditoría previa conservada. |
 | raíz | `npm --prefix frontend run test -- --run tests/TasksView.test.tsx` | 4 aprobadas. Tras una conexión incierta, la clave se conserva hasta confirmar la operación. Un nuevo avance con la misma nota usa una clave distinta. |
 
-React conserva las claves pendientes mientras la vista está montada. Si se recarga la aplicación o se vuelve a entrar a Tareas, se debe consultar el historial antes de volver a enviar una nota cuyo resultado sea incierto.
+En F10, React conservaba las claves pendientes mientras la vista estaba montada. [F11](f11-local.md) corrige la pérdida al recargar o volver a Tareas.
 
 ## RED — CU-05 y CU-06, RF-05.4/06.1, CT-02 y CP-06-01
 

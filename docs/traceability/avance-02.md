@@ -1,6 +1,6 @@
 # Avance 02 — traceability against delivered revision 1.2
 
-Source identity: [local inventory](../requirements/source-inventory.md). Page numbers use the delivered PDF. The CP ranges below are inclusive; see B.2 (pp. 82–85) for individual links. **10/24 complete (41.67%).** [Authenticated integration evidence](../../evidence/tdd/recovery-integration.md).
+Source identity: [local inventory](../requirements/source-inventory.md). Page numbers use the delivered PDF. The CP ranges below are inclusive; see B.2 (pp. 82–85) for individual links. **F11 local acceptance: 9/24 complete (37.50%); CU-08 and CU-16 partial.** See the [F11 CP and CT matrix](aceptacion-local-f11.md).
 
 | RF (page) | CU (Annex A page) | Annex B cases (pages) | Priority | Scope / expected result | Execution |
 |---|---|---|---|---|---|
@@ -10,13 +10,13 @@ Source identity: [local inventory](../requirements/source-inventory.md). Page nu
 | RF-05 (12) | CU-05 (33) | CP-05-01–06 (58–60); CT-02 | High | Resolve request and prevent duplicate creation | Complete; F02/F03 plus authenticated integration |
 | RF-06 (12) | CU-06 (34) | CP-06-01–03 (60) | High | Authorized direct creation | Complete; F02/F03 plus authenticated integration |
 | RF-07 (12–13) | CU-07 (35) | CP-07-01–04 (61) | High | Unique period version | Complete; F02/F03 plus authenticated integration |
-| RF-08 (13) | CU-08 (36) | CP-08-01–06 (62–63); RF-08.6 → CT-04 | High | Authorized revision-aware edits | Complete; `@CU08 @CT01` and synthetic prior snapshot verified. End-to-end CT-04 depends on deferred certification/statistics. |
+| RF-08 (13) | CU-08 (36) | CP-08-01–06 (62–63); RF-08.6 → CT-04 | High | Authorized revision-aware edits | Partial acceptance in F11: editing, review history and tags passed; CP-08-04/05 lack evidence of preservation of a real certificate. |
 | RF-16 (16) | CU-16 (44) | CP-16-01–05 (71–72); RF-16.3 also CP-09-07 | Medium | CDH catalog and authorized distinct certified counts | Partial; CP-16-01–04 verified, CP-16-05 and CP-09-07 pending |
 | RF-18 (17) | CU-18 (46) | CP-18-01–04 (73–74) | High | Assignment, supervision and progress | Complete; integration with sessions, unit policy and executable BDD |
 | RF-19 (17–18) | CU-19 (47) | CP-19-01–05 (74–75) | High | Review and closure, distinct from certification | Complete; executable Annex C scenario and alternate-flow integration |
 | RF-23 (19) | CU-23 (51) | CP-23-01–04 (79–80); RF-23.4 → CT-04/05 | High | Global audit restricted to Dirección; object history requires current access | Complete; CP-23-01–04, no functional deletion; full CT-04/05 deferred with certification |
 
-La [matriz granular F10](aceptacion-f10.md) registra el resultado por CP y el alcance de cada CT.
+La [matriz granular F10](aceptacion-f10.md) conserva la valoración histórica de 10 CU en el alcance implementado. La [matriz F11](aceptacion-local-f11.md) distingue la verificación sintética de revisiones de la verificación con certificados.
 
 ### Evidencia de identidad y cuentas
 
@@ -26,4 +26,4 @@ La [matriz granular F10](aceptacion-f10.md) registra el resultado por CP y el al
 - RF-02.3 → CP-02-04: el cierre de F04 superó la instrucción histórica de mantener el caso parcial. `test_task_required_even_for_direction_and_deactivation_denies_save` comprueba revocación, suspensión, persistencia de autoría y rechazo del guardado con la sesión anterior.
 - RNF-05 / PNF-03 (pp. 23, 85): test permissions at the service, not just screen visibility. D.6 (pp. 91–92): the authorized mutation and audit event commit together.
 
-Annex B lists transversal tests separately (pp. 81–82); do not assign a CT to every CU. Annex C's CU-08 example is tagged `@CT01`, not the RF-08.6 CT. RF-18.4 cites CP-18-03 (self-assignment denial); the positive progress step is CP-18-01 step 4. Annex E sequences audit foundation before CU-23 delivery; Annex F distinguishes integrated service tests from UI paths. Neither proves tests passed. Ten complete high-priority CU give 10/24; partial CU never count.
+Annex B lists transversal tests separately (pp. 81–82); do not assign a CT to every CU. Annex C's CU-08 example is tagged `@CT01`, not the RF-08.6 CT. RF-18.4 cites CP-18-03 (self-assignment denial); the positive progress step is CP-18-01 step 4. Annex E sequences audit foundation before CU-23 delivery; Annex F distinguishes integrated service tests from UI paths. Neither proves tests passed. The denominator is 24; partial CU do not count.

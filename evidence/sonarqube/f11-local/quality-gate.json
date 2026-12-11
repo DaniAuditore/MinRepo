@@ -1,0 +1,35 @@
+﻿{
+    "projectStatus":  {
+                          "status":  "OK",
+                          "conditions":  [
+                                             {
+                                                 "status":  "OK",
+                                                 "metricKey":  "new_coverage",
+                                                 "comparator":  "LT",
+                                                 "errorThreshold":  "80",
+                                                 "actualValue":  "84.5"
+                                             },
+                                             {
+                                                 "status":  "OK",
+                                                 "metricKey":  "new_duplicated_lines_density",
+                                                 "comparator":  "GT",
+                                                 "errorThreshold":  "3",
+                                                 "actualValue":  "0.30468"
+                                             },
+                                             {
+                                                 "status":  "OK",
+                                                 "metricKey":  "new_violations",
+                                                 "comparator":  "GT",
+                                                 "errorThreshold":  "0",
+                                                 "actualValue":  "0"
+                                             }
+                                         ],
+                          "ignoredConditions":  false,
+                          "period":  {
+                                         "mode":  "SPECIFIC_ANALYSIS",
+                                         "date":  "2026-12-10T02:00:27+0000",
+                                         "parameter":  "119f8675-e1d1-402b-9092-5a079cf3c5bd"
+                                     },
+                          "caycStatus":  "compliant"
+                      }
+}

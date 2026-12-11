@@ -1,6 +1,6 @@
 # PSMR · Memoria institucional
 
-Plataforma académica de la Universidad de La Frontera para resoluciones del Consejo de Derechos Humanos. El Avance 02 integra **10/24 casos de uso (41,67 %)**: identidad, clasificación y registro, edición por período, tareas y trazabilidad. CU-16 aporta el calendario de sesiones CDH y permanece parcial.
+Plataforma académica de la Universidad de La Frontera para resoluciones del Consejo de Derechos Humanos. El Avance 02 implementa flujos de diez CU; [la aceptación local F11](docs/traceability/aceptacion-local-f11.md) acredita **9/24 CU completos (37,50 %)**. CU-08 queda parcial por la variante con certificados y CU-16 aporta calendario sin los conteos certificados.
 
 Consulte el [estado verificado](docs/planning/current-status.md), la [matriz de trazabilidad](docs/traceability/avance-02.md) y el [contrato para contribuir](AGENTS.md).
 
@@ -89,6 +89,6 @@ El alcance del Avance 02 es 10/24 CU completos; CU-16 solo suma si se verifica �
 
 ## Entrega académica
 
-- Candidato funcional en [`team/recovery-integration`](https://github.com/DaniAuditore/MinRepo/tree/team/recovery-integration). La [continuidad](docs/planning/current-status.md) indica la revisión verificada y el estado de publicación.
-- [Informe](docs/delivery/avance-02-informe.md), [guion de video](docs/delivery/avance-02-video.md) y [matriz granular](docs/traceability/aceptacion-f10.md).
-- [TDD del endurecimiento](evidence/tdd/release-hardening.md), [BDD](evidence/bdd/recovery.md), [integración](evidence/integration/release-hardening.md), [cobertura unitaria](evidence/coverage/release-hardening.md) y [SonarQube](evidence/sonarqube/final/README.md).
+- Candidato técnico [`36a965bd440147876713c952db21df925fe08481`](https://github.com/DaniAuditore/MinRepo/tree/36a965bd440147876713c952db21df925fe08481) en [`team/final-validation`](https://github.com/DaniAuditore/MinRepo/tree/team/final-validation). [CI aprobado](https://github.com/DaniAuditore/MinRepo/actions/runs/48807491138); [continuidad y límites de entrega](docs/planning/current-status.md).
+- [Informe](docs/delivery/avance-02-informe.md), [pauta](docs/delivery/cumplimiento-avance-02.md), [guion](docs/delivery/avance-02-video.md) y [demo Windows](docs/delivery/demo-local.md).
+- [Evidencias F11](evidence/final-validation/final-summary.md), [SonarQube local](evidence/sonarqube/f11-local/README.md) y [matriz histórica F10](docs/traceability/aceptacion-f10.md).
