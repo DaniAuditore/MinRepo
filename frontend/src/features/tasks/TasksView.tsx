@@ -44,6 +44,11 @@ export function TasksView({ account }: { account: Account }) {
     return `psmr:task-progress:${account.id}:${taskId}`
   }
 
+  function clearPendingProgress(key: string) {
+    sessionStorage.removeItem(key)
+    setPendingProgress(false)
+  }
+
   useEffect(() => {
     let ignore = false
     void api<Task[]>('/api/tasks')
@@ -98,10 +103,7 @@ export function TasksView({ account }: { account: Account }) {
         method: 'POST', body: review ? { ...body, decision: action } : body, operationKey,
       })
       if (!updated) throw errorOf(null)
-      if (progress !== null) {
-        sessionStorage.removeItem(progress)
-        setPendingProgress(false)
-      }
+      if (progress !== null) clearPendingProgress(progress)
       form.reset()
       setNotice({
         progress: 'Avance registrado.',
@@ -118,16 +120,14 @@ export function TasksView({ account }: { account: Account }) {
       const result = errorOf(failure)
       setError(result.message)
       if (progress !== null && [401, 403, 404].includes(result.status)) {
-        sessionStorage.removeItem(progress)
-        setPendingProgress(false)
+        clearPendingProgress(progress)
         setDetail(undefined)
         setEditVersion(null)
       }
       if (progress !== null && result.status === 409) {
         try {
           setDetail(await api<Detail>(`/api/tasks/${task.id}`))
-          sessionStorage.removeItem(progress)
-          setPendingProgress(false)
+          clearPendingProgress(progress)
           form.reset()
         } catch {
           setDetail(undefined)
@@ -135,8 +135,7 @@ export function TasksView({ account }: { account: Account }) {
         }
       }
       if (progress !== null && result.status === 422 && !pendingProgress) {
-        sessionStorage.removeItem(progress)
-        setPendingProgress(false)
+        clearPendingProgress(progress)
       }
     } finally {
       setBusy(false)
