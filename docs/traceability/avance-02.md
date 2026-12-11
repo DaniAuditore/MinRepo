@@ -1,6 +1,6 @@
 # Avance 02 — traceability against delivered revision 1.2
 
-Source identity: [local inventory](../requirements/source-inventory.md). Page numbers use the delivered PDF. The CP ranges below are inclusive; see B.2 (pp. 82–85) for individual links. **8/24 complete (33.33%).** [Authenticated integration evidence](../../evidence/tdd/recovery-integration.md).
+Source identity: [local inventory](../requirements/source-inventory.md). Page numbers use the delivered PDF. The CP ranges below are inclusive; see B.2 (pp. 82–85) for individual links. **9/24 complete (37.50%).** [Authenticated integration evidence](../../evidence/tdd/recovery-integration.md).
 
 | RF (page) | CU (Annex A page) | Annex B cases (pages) | Priority | Scope / expected result | Execution |
 |---|---|---|---|---|---|
@@ -13,7 +13,7 @@ Source identity: [local inventory](../requirements/source-inventory.md). Page nu
 | RF-08 (13) | CU-08 (36) | CP-08-01–06 (62–63); RF-08.6 → CT-04 | High | Authorized revision-aware edits | Complete; `@CU08 @CT01` and synthetic prior snapshot verified. End-to-end CT-04 depends on deferred certification/statistics. |
 | RF-16 (16) | CU-16 (44) | CP-16-01–05 (71–72); RF-16.3 also CP-09-07 | Medium | CDH catalog and authorized distinct certified counts | Partial; CP-16-01–04 verified, CP-16-05 and CP-09-07 pending |
 | RF-18 (17) | CU-18 (46) | CP-18-01–04 (73–74) | High | Assignment, supervision and progress | Complete; integration with sessions, unit policy and executable BDD |
-| RF-19 (17–18) | CU-19 (47) | CP-19-01–05 (74–75) | High | Review and closure, distinct from certification | Future |
+| RF-19 (17–18) | CU-19 (47) | CP-19-01–05 (74–75) | High | Review and closure, distinct from certification | Complete; executable Annex C scenario and alternate-flow integration |
 | RF-23 (19) | CU-23 (51) | CP-23-01–04 (79–80); RF-23.4 → CT-04/05 | High | Global audit restricted to Dirección; object history requires current access | F01 event infrastructure only; not complete |
 
 ### F01 acceptance and deferred work

@@ -87,7 +87,7 @@ export function AssignmentForm({ account, onAssigned }: { account: Account; onAs
         </select></label>
         {account.role === 'Dirección' && <label>Funcionario supervisor (practicantes)
           <select name="supervisor_id" defaultValue="">
-            <option value="">Sin supervisor designado</option>
+            <option value="">Seleccione si asigna a un practicante</option>
             {candidates.filter((person) => person.role === 'Funcionario').map((person) => (
               <option key={person.id} value={person.id}>{person.identifier}</option>
             ))}

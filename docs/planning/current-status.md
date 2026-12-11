@@ -1,4 +1,12 @@
-# Hito D — Edición por tarea y cierre de CP-02-04
+# Hito E — Revisión y cierre de tareas
+
+Rama `team/recovery-integration`; backend dirigido `ae82511`. **9/24 completos (37,50 %): CU-01/02/04/05/06/07/08/18/19.** CU-16 parcial.
+
+- Pasaron 213 pruebas backend (123 unitarias, 74,98 % líneas / 58,28 % ramas) y 34 frontend (85,87 % líneas / 74,70 % ramas). Linters, formato Python, TypeScript y build aprobados.
+- [Evidencia](../../evidence/tdd/recovery-integration.md): `@CU19 @CP19_01`, devolución con motivo, autocierre autorizado y constancia de que la versión sigue Editable. Para una asignación de Dirección a un practicante, se designa un Funcionario revisor; si asigna Funcionario, supervisa al practicante él mismo.
+- Siguiente: implementar CU-23 sobre `audit_event`, verificar acceso vigente por objeto y preparar consolidación y entrega. Sin cambios funcionales de este hito pendientes.
+
+## Hito D — Edición por tarea y cierre de CP-02-04
 
 Rama `team/recovery-integration`; backend dirigido `ce57d7e`. **8/24 completos (33,33 %): CU-01/02/04/05/06/07/08/18.** CU-16 parcial. El flujo de desactivación preserva el historial, suspende la tarea, revoca la sesión y rechaza el guardado.
 

@@ -26,6 +26,9 @@ const ACTIONS: Record<string, string> = {
   'task.assign': 'Asignación',
   'task.progress': 'Avance',
   'task.suspend': 'Suspensión',
+  'task.finish': 'Término reportado',
+  'task.return': 'Devolución',
+  'task.close': 'Cierre',
 }
 
 export function TasksView({ account }: { account: Account }) {
@@ -59,7 +62,17 @@ export function TasksView({ account }: { account: Account }) {
     }
   }
 
-  async function progress(event: FormEvent<HTMLFormElement>, task: Task) {
+  const task = detail?.task
+  const own = task?.assignee_id === account.id
+  const staff = account.role === 'Funcionario' || account.role === 'Dirección'
+  const canReview = task && (
+    (own && staff && task.state === 'En curso') ||
+    (account.role === 'Funcionario' && task.supervisor_id === account.id && task.state === 'Pendiente de revisión')
+  )
+
+  async function submitAction(
+    event: FormEvent<HTMLFormElement>, task: Task, action: 'progress' | 'finish' | 'approve' | 'return',
+  ) {
     event.preventDefault()
     const form = event.currentTarget
     setBusy(true)
@@ -67,10 +80,22 @@ export function TasksView({ account }: { account: Account }) {
     setNotice('')
     try {
       const body = Object.fromEntries(new FormData(form))
-      await api(`/api/tasks/${task.id}/progress`, { method: 'POST', body })
+      const review = action === 'approve' || action === 'return'
+      const updated = await api<Task>(`/api/tasks/${task.id}/${review ? 'review' : action}`, {
+        method: 'POST', body: review ? { ...body, decision: action } : body,
+      })
       form.reset()
-      setNotice('Avance registrado.')
-      setDetail(await api<Detail>(`/api/tasks/${task.id}`))
+      setNotice({
+        progress: 'Avance registrado.',
+        finish: 'Trabajo enviado a revisión.',
+        approve: 'Tarea completada.',
+        return: 'Tarea devuelta.',
+      }[action])
+      if (updated.state !== 'En curso') setEditVersion(null)
+      setTasks((current) => current.map((entry) => entry.id === updated.id ? updated : entry))
+      setDetail((current) => current && { ...current, task: updated })
+      const result = await api<Detail>(`/api/tasks/${task.id}`)
+      setDetail({ ...result, task: updated })
     } catch (failure) {
       setError(errorOf(failure).message)
     } finally {
@@ -111,7 +136,7 @@ export function TasksView({ account }: { account: Account }) {
             </li>)}
           </ol>
           {detail.task.assignee_id === account.id && detail.task.state === 'En curso' && (
-            <form onSubmit={(event) => void progress(event, detail.task)}>
+            <form onSubmit={(event) => void submitAction(event, detail.task, 'progress')}>
               <fieldset disabled={busy}>
                 <label>Avance <textarea name="note" required maxLength={4000} /></label>
                 <button type="submit">Registrar avance</button>
@@ -122,6 +147,27 @@ export function TasksView({ account }: { account: Account }) {
             <button onClick={() => setEditVersion(detail.task.version_id)}>Editar versión asignada</button>
           )}
           {editVersion && <VersionEditor key={editVersion} versionId={editVersion} />}
+          {own && !staff && detail.task.state === 'En curso' && (
+            <form onSubmit={(event) => void submitAction(event, detail.task, 'finish')}>
+              <fieldset disabled={busy}>
+                <label>Nota de término (opcional) <textarea name="note" maxLength={4000} /></label>
+                <button type="submit">Reportar término</button>
+              </fieldset>
+            </form>
+          )}
+          {canReview && <>
+            <form onSubmit={(event) => void submitAction(event, detail.task, 'approve')}>
+              <button disabled={busy} type="submit">Aprobar cierre</button>
+            </form>
+            {detail.task.state === 'Pendiente de revisión' && (
+              <form onSubmit={(event) => void submitAction(event, detail.task, 'return')}>
+                <fieldset disabled={busy}>
+                  <label>Observación de devolución <textarea name="note" required maxLength={4000} /></label>
+                  <button type="submit">Devolver a En curso</button>
+                </fieldset>
+              </form>
+            )}
+          </>}
         </section>
       )}
     </>
