@@ -23,3 +23,7 @@ El merge `c15a3d0` preservó los ciclos de Martín y unió las dos historias de 
 - **RED frontend:** `npm run test -- --run tests/VersionEditor.test.tsx`: un fallo esperado; no existía la acción «Editar versión asignada».
 - **GREEN frontend:** `npm run coverage`: 33 aprobadas, 85,93 % líneas / 73,01 % ramas. ESLint, TypeScript y build aprobados.
 - Regresión backend: 209 aprobadas; 122 unitarias, 75,80 % líneas / 59,35 % ramas. Ruff lint y formato aprobados. El CP-08-05 usa una instantánea anterior sintética para comprobar que no se sobrescribe contenido; no se declara ejecutado CT-04 completo (requiere certificación y estadísticas).
+
+## CU-19 — Reporte, devolución y cierre
+
+- **RED:** `uv run --locked pytest -xq tests/integration/test_task_review.py tests/unit/test_task_review_rules.py tests/bdd/steps/test_cu19_review.py`, desde `backend` con PostgreSQL aislado: un fallo esperado en el primer caso, faltaba la ruta de revisión (404 en vez de denegar 403 al practicante).
