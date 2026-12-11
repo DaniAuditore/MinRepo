@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { api, errorOf } from '../../api/http'
 import type { Account } from '../identity/account'
+import { TagCatalog, VersionEditor } from '../records/VersionEditor'
 import { AssignmentForm } from './AssignmentForm'
 
 export type Task = {
@@ -33,6 +34,7 @@ export function TasksView({ account }: { account: Account }) {
   const [notice, setNotice] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const [editVersion, setEditVersion] = useState<string | null>(null)
 
   useEffect(() => {
     let ignore = false
@@ -47,6 +49,7 @@ export function TasksView({ account }: { account: Account }) {
     setError('')
     setNotice('')
     setDetail(undefined)
+    setEditVersion(null)
     try {
       setDetail(await api<Detail>(`/api/tasks/${id}`))
     } catch (failure) {
@@ -86,6 +89,7 @@ export function TasksView({ account }: { account: Account }) {
       {(account.role === 'Funcionario' || account.role === 'Dirección') && (
         <AssignmentForm account={account} onAssigned={assigned} />
       )}
+      {account.role === 'Dirección' && <TagCatalog />}
       {error && <p role="alert">{error}</p>}
       {notice && <p role="status">{notice}</p>}
       <ul aria-label="Tareas autorizadas">
@@ -114,6 +118,10 @@ export function TasksView({ account }: { account: Account }) {
               </fieldset>
             </form>
           )}
+          {detail.task.assignee_id === account.id && detail.task.state === 'En curso' && detail.task.version_id && (
+            <button onClick={() => setEditVersion(detail.task.version_id)}>Editar versión asignada</button>
+          )}
+          {editVersion && <VersionEditor key={editVersion} versionId={editVersion} />}
         </section>
       )}
     </>

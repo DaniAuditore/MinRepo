@@ -1,4 +1,12 @@
-# Hito C — Asignación y seguimiento de tareas
+# Hito D — Edición por tarea y cierre de CP-02-04
+
+Rama `team/recovery-integration`; backend dirigido `ce57d7e`. **8/24 completos (33,33 %): CU-01/02/04/05/06/07/08/18.** CU-16 parcial. El flujo de desactivación preserva el historial, suspende la tarea, revoca la sesión y rechaza el guardado.
+
+- Backend 209 aprobadas; 122 unitarias, 75,80 % líneas / 59,35 % ramas. Frontend 33 aprobadas, 85,93 % líneas / 73,01 % ramas. Lint, formato Python, TypeScript y build aprobados.
+- [Evidencia](../../evidence/tdd/recovery-integration.md): escenario oficial `@CU08 @CT01`, conflicto concurrente real y preservación de instantánea sintética. CT-04 de certificación/estadísticas sigue pendiente.
+- Siguiente: implementar los estados de revisión y cierre de CU-19 sobre `task`, sin tocar certificación. Después, CU-23 sobre `audit_event`. Sin cambios funcionales pendientes en el checkpoint.
+
+## Hito C — Asignación y seguimiento de tareas
 
 Rama `team/recovery-integration`; backend dirigido `612c097`. **6/24 completos (25 %): CU-01/04/05/06/07/18.** CU-02 y CU-16 siguen parciales.
 
