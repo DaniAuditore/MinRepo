@@ -229,13 +229,17 @@ def can_add_period(role: Role) -> bool:
     return role in ("Dirección", "Funcionario")
 
 
+_UNASSIGNED_VISIBILITY: dict[Role, tuple[Sensitivity, ...]] = {
+    "Dirección": SENSITIVITIES,
+    "Funcionario": SENSITIVITIES,
+    "ACADE": ("baja", "media"),
+    "Pregrado": (),
+}
+
+
 def visible_sensitivities(role: Role) -> tuple[Sensitivity, ...]:
-    """Consultation scope (SRS 2.3). Pregrado needs an assignment (F04): none yet."""
-    if role in ("Dirección", "Funcionario"):
-        return SENSITIVITIES
-    if role == "ACADE":
-        return ("baja", "media")
-    return ()
+    """Unassigned consultation scope (SRS 2.3)."""
+    return _UNASSIGNED_VISIBILITY.get(role, ())
 
 
 def is_blocked(resolution: Resolution) -> bool:

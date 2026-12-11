@@ -137,11 +137,15 @@ it('CP-05-02: a return without observation shows the server requirement', async 
   render(<RequestsView />)
   fireEvent.click(await screen.findByRole('button', { name: 'Decidir Ensayo Salud' }))
   fireEvent.click(screen.getByRole('button', { name: 'Devolver' }))
-  await screen.findByText('La observación es obligatoria')
+  const requirement = await screen.findByText('La observación es obligatoria')
+  expect(requirement.textContent).toBe('La observación es obligatoria')
+  expect(screen.queryByText('Solicitud devuelta.')).toBeNull()
 })
 
 it('shows the authentication requirement when the API rejects the session', async () => {
   stubApi(on('GET', '/api/classification-requests', { status: 401, body: { detail: { message: 'Autenticación requerida' } } }))
   render(<RequestsView />)
-  await screen.findByText('Autenticación requerida')
+  const denial = await screen.findByText('Autenticación requerida')
+  expect(denial.textContent).toBe('Autenticación requerida')
+  expect(screen.queryByRole('button', { name: 'Decidir Ensayo Salud' })).toBeNull()
 })

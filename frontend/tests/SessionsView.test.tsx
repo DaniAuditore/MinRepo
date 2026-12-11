@@ -86,7 +86,9 @@ it('CP-16-03: reports a server denial', async () => {
   )
   render(<SessionsView initialYear={2026} />)
   fireEvent.click(screen.getByRole('button', { name: 'Guardar sesión' }))
-  await screen.findByText('Solo Dirección y funcionarios gestionan sesiones')
+  const denial = await screen.findByText('Solo Dirección y funcionarios gestionan sesiones')
+  expect(denial.textContent).toBe('Solo Dirección y funcionarios gestionan sesiones')
+  expect(screen.queryByRole('button', { name: /Editar Extraordinaria/ })).toBeNull()
 })
 
 it('maintains a session sending the expected revision', async () => {
