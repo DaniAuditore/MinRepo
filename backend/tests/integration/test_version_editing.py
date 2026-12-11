@@ -192,7 +192,7 @@ def test_cp_08_03_without_active_task_nothing_changes(
 ) -> None:
     denied = put(db_engine, world["F1"], world["V25"], body())
     assert denied.status_code == 403
-    assert "tarea activa" in denied.json()["message"]
+    assert "tarea activa" in denied.json()["detail"]["message"]
     assert count(db_engine, "version_revision", "version_id = :v", v=world["V25"]) == 1
     assert audit_actions(db_engine, "version") == []
 
@@ -277,12 +277,12 @@ def test_f1_invalid_fields_keep_the_revision(
         body(adopcion="Votación", voto="No aplica", estado="cerrada"),
     )
     assert invalid.status_code == 422
-    assert set(invalid.json()["fields"]) == {"voto_motivo", "estado"}
+    assert set(invalid.json()["detail"]["fields"]) == {"voto_motivo", "estado"}
     unknown_tag = put(
         db_engine, world["F1"], world["V25"], body(tag_ids=[str(uuid4())])
     )
     assert unknown_tag.status_code == 422
-    assert "tag_ids" in unknown_tag.json()["fields"]
+    assert "tag_ids" in unknown_tag.json()["detail"]["fields"]
     assert count(db_engine, "version_revision", "version_id = :v", v=world["V25"]) == 1
 
 
