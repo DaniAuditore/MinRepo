@@ -9,7 +9,7 @@ from fastapi import APIRouter, Depends, Response
 from pydantic import BaseModel
 from sqlalchemy import Engine
 
-from app.core.actor import current_account_id
+from app.core.actor import Authorization, run_authorized
 from app.core.database import get_engine
 from app.records import service
 from app.records.domain import (
@@ -23,20 +23,24 @@ from app.records.repository import SqlRecordsStore
 from app.records.service import RecordsStore
 
 T = TypeVar("T")
-Transactor = Callable[[Callable[[RecordsStore], T]], T]
+Transactor = Callable[[Callable[[RecordsStore, UUID], T]], T]
 
 router = APIRouter(tags=["records"])
 
 
-def records_transactor(engine: Annotated[Engine, Depends(get_engine)]) -> Transactor:
-    def run(work: Callable[[RecordsStore], T]) -> T:
+def records_transactor(
+    authorize: Authorization, engine: Annotated[Engine, Depends(get_engine)]
+) -> Transactor:
+    def run(work: Callable[[RecordsStore, UUID], T]) -> T:
         with engine.begin() as connection:
-            return work(SqlRecordsStore(connection))
+            store = SqlRecordsStore(connection)
+            return run_authorized(
+                connection, authorize, lambda account: work(store, account)
+            )
 
     return run
 
 
-Account = Annotated[UUID, Depends(current_account_id)]
 Run = Annotated[Transactor, Depends(records_transactor)]
 
 
@@ -126,11 +130,9 @@ class DecisionResultView(BaseModel):
 
 
 @router.post("/api/classification-requests", status_code=201)
-def submit(
-    body: SubmitBody, account: Account, run: Run, response: Response
-) -> RequestView:
+def submit(body: SubmitBody, run: Run, response: Response) -> RequestView:
     submitted = run(
-        lambda store: service.submit_request(
+        lambda store, account: service.submit_request(
             store, account, body.operation_key, body.to_input()
         )
     )
@@ -140,14 +142,16 @@ def submit(
 
 
 @router.get("/api/classification-requests")
-def list_requests(account: Account, run: Run) -> list[RequestView]:
-    requests = run(lambda store: service.list_requests(store, account))
+def list_requests(run: Run) -> list[RequestView]:
+    requests = run(lambda store, account: service.list_requests(store, account))
     return [RequestView.of(request) for request in requests]
 
 
 @router.get("/api/classification-requests/{request_id}")
-def request_detail(request_id: UUID, account: Account, run: Run) -> RequestDetailView:
-    detail = run(lambda store: service.request_detail(store, account, request_id))
+def request_detail(request_id: UUID, run: Run) -> RequestDetailView:
+    detail = run(
+        lambda store, account: service.request_detail(store, account, request_id)
+    )
     return RequestDetailView(
         request=RequestView.of(detail.request),
         revisions=[RevisionView(**vars(r)) for r in detail.revisions],
@@ -156,11 +160,9 @@ def request_detail(request_id: UUID, account: Account, run: Run) -> RequestDetai
 
 
 @router.put("/api/classification-requests/{request_id}")
-def correct(
-    request_id: UUID, body: CorrectBody, account: Account, run: Run
-) -> RequestView:
+def correct(request_id: UUID, body: CorrectBody, run: Run) -> RequestView:
     corrected = run(
-        lambda store: service.correct_request(
+        lambda store, account: service.correct_request(
             store, account, request_id, body.expected_revision, body.to_input()
         )
     )
@@ -168,11 +170,11 @@ def correct(
 
 
 @router.post("/api/classification-requests/{request_id}/decision")
-def decide(
-    request_id: UUID, body: DecisionBody, account: Account, run: Run
-) -> DecisionResultView:
+def decide(request_id: UUID, body: DecisionBody, run: Run) -> DecisionResultView:
     data = DecisionInput(**body.model_dump())
-    result = run(lambda store: service.decide_request(store, account, request_id, data))
+    result = run(
+        lambda store, account: service.decide_request(store, account, request_id, data)
+    )
     return DecisionResultView(
         request=RequestView.of(result.request),
         resolution_id=result.resolution_id,
@@ -220,12 +222,12 @@ class ResolutionView(BaseModel):
 
 
 @router.post("/api/resolutions", status_code=201)
-def create_direct(
-    body: DirectBody, account: Account, run: Run, response: Response
-) -> ResolutionView:
+def create_direct(body: DirectBody, run: Run, response: Response) -> ResolutionView:
     data = DirectInput(**body.model_dump(exclude={"operation_key"}))
     created = run(
-        lambda store: service.create_direct(store, account, body.operation_key, data)
+        lambda store, account: service.create_direct(
+            store, account, body.operation_key, data
+        )
     )
     if created.replayed:
         response.status_code = 200
@@ -233,17 +235,15 @@ def create_direct(
 
 
 @router.get("/api/resolutions")
-def list_resolutions(account: Account, run: Run) -> list[ResolutionView]:
-    resolutions = run(lambda store: service.list_resolutions(store, account))
+def list_resolutions(run: Run) -> list[ResolutionView]:
+    resolutions = run(lambda store, account: service.list_resolutions(store, account))
     return [ResolutionView.of(resolution) for resolution in resolutions]
 
 
 @router.get("/api/resolutions/{resolution_id}")
-def resolution_detail(
-    resolution_id: UUID, account: Account, run: Run
-) -> ResolutionView:
+def resolution_detail(resolution_id: UUID, run: Run) -> ResolutionView:
     resolution = run(
-        lambda store: service.resolution_detail(store, account, resolution_id)
+        lambda store, account: service.resolution_detail(store, account, resolution_id)
     )
     return ResolutionView.of(resolution)
 
@@ -254,11 +254,9 @@ class PeriodBody(BaseModel):
 
 
 @router.post("/api/resolutions/{resolution_id}/versions", status_code=201)
-def add_period(
-    resolution_id: UUID, body: PeriodBody, account: Account, run: Run
-) -> VersionView:
+def add_period(resolution_id: UUID, body: PeriodBody, run: Run) -> VersionView:
     version = run(
-        lambda store: service.add_period(
+        lambda store, account: service.add_period(
             store, account, resolution_id, body.year, body.session_id
         )
     )

@@ -1,19 +1,19 @@
-"""Authenticated actor contract shared by business modules.
+"""Authenticate browser requests inside the business transaction (ADR 007)."""
 
-Contract for F01 integration: ``current_account_id`` is the only HTTP
-dependency business routers use. F01 replaces its body with the session-cookie
-lookup (ADR 007). Until then it denies every request: there is no permissive
-stub. Business services never trust a role from the client; they reload the
-account inside their own transaction with ``require_actor``.
-"""
-
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Literal, Protocol
+from typing import Annotated, Protocol
 from uuid import UUID
 
-from app.core.errors import NotAuthenticated
+from fastapi import Depends, Request
+from sqlalchemy import Connection
 
-Role = Literal["Dirección", "Funcionario", "ACADE", "Pregrado"]
+from app.core.errors import NotAuthenticated
+from app.identity.browser import require_trusted_mutation, session_digest
+from app.identity.service import require_session
+from app.identity.store import Role
+
+AccountAuthorization = Callable[[Connection], UUID]
 
 
 @dataclass(frozen=True)
@@ -26,8 +26,25 @@ class ActorSource(Protocol):
     def load_active_actor(self, account_id: UUID) -> Actor | None: ...
 
 
-def current_account_id() -> UUID:
-    raise NotAuthenticated()
+def current_account_id(request: Request) -> AccountAuthorization:
+    digest = session_digest(request)
+    if request.method not in {"GET", "HEAD", "OPTIONS"}:
+        require_trusted_mutation(request)
+    return lambda transaction: require_session(transaction, digest).id
+
+
+Authorization = Annotated[AccountAuthorization, Depends(current_account_id)]
+
+
+def run_authorized[T](
+    connection: Connection, authorize: AccountAuthorization, work: Callable[[UUID], T]
+) -> T:
+    actor = authorize(connection)
+    result = work(actor)
+    # Locks retain revocation/role ordering, but time can pass during an object lock.
+    if authorize(connection) != actor:
+        raise NotAuthenticated()
+    return result
 
 
 def require_actor(source: ActorSource, account_id: UUID) -> Actor:

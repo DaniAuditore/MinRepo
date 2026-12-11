@@ -291,7 +291,7 @@ def test_failure_before_commit_leaves_no_partial_registration(
 
     monkeypatch.setattr(SqlRecordsStore, "record", failing_record)
     app.dependency_overrides[get_engine] = lambda: db_engine
-    app.dependency_overrides[current_account_id] = lambda: accounts["D1"]
+    app.dependency_overrides[current_account_id] = lambda: lambda _: accounts["D1"]
     try:
         with TestClient(app, raise_server_exceptions=False) as client:
             response = client.post(

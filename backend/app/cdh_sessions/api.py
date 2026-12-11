@@ -13,19 +13,24 @@ from app.cdh_sessions import service
 from app.cdh_sessions.domain import CdhSession, SessionInput
 from app.cdh_sessions.repository import SqlSessionStore
 from app.cdh_sessions.service import SessionStore
-from app.core.actor import current_account_id
+from app.core.actor import Authorization, run_authorized
 from app.core.database import get_engine
 
 T = TypeVar("T")
-Transactor = Callable[[Callable[[SessionStore], T]], T]
+Transactor = Callable[[Callable[[SessionStore, UUID], T]], T]
 
 router = APIRouter(prefix="/api/cdh-sessions", tags=["cdh-sessions"])
 
 
-def session_transactor(engine: Annotated[Engine, Depends(get_engine)]) -> Transactor:
-    def run(work: Callable[[SessionStore], T]) -> T:
+def session_transactor(
+    authorize: Authorization, engine: Annotated[Engine, Depends(get_engine)]
+) -> Transactor:
+    def run(work: Callable[[SessionStore, UUID], T]) -> T:
         with engine.begin() as connection:
-            return work(SqlSessionStore(connection))
+            store = SqlSessionStore(connection)
+            return run_authorized(
+                connection, authorize, lambda account: work(store, account)
+            )
 
     return run
 
@@ -63,24 +68,21 @@ class SessionView(BaseModel):
         return cls(**vars(session))
 
 
-Account = Annotated[UUID, Depends(current_account_id)]
 Run = Annotated[Transactor, Depends(session_transactor)]
 
 
 @router.post("", status_code=201)
-def register(body: SessionBody, account: Account, run: Run) -> SessionView:
+def register(body: SessionBody, run: Run) -> SessionView:
     session = run(
-        lambda store: service.register_session(store, account, body.to_input())
+        lambda store, account: service.register_session(store, account, body.to_input())
     )
     return SessionView.of(session)
 
 
 @router.put("/{session_id}")
-def update(
-    session_id: UUID, body: SessionUpdateBody, account: Account, run: Run
-) -> SessionView:
+def update(session_id: UUID, body: SessionUpdateBody, run: Run) -> SessionView:
     session = run(
-        lambda store: service.update_session(
+        lambda store, account: service.update_session(
             store, account, session_id, body.expected_revision, body.to_input()
         )
     )
@@ -89,7 +91,7 @@ def update(
 
 @router.get("")
 def calendar(
-    account: Account, run: Run, year: Annotated[int, Query(ge=1900, le=2100)]
+    run: Run, year: Annotated[int, Query(ge=1900, le=2100)]
 ) -> list[SessionView]:
-    sessions = run(lambda store: service.calendar(store, account, year))
+    sessions = run(lambda store, account: service.calendar(store, account, year))
     return [SessionView.of(session) for session in sessions]
