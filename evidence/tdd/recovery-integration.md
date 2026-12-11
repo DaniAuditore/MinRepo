@@ -15,3 +15,7 @@ El merge `c15a3d0` preservó los ciclos de Martín y unió las dos historias de 
 - **RED frontend:** `npm run test -- --run tests/TasksView.test.tsx`: un fallo esperado, faltaba la navegación a Tareas.
 - **GREEN frontend:** `npm run coverage`: 32 aprobadas, 90,90 % líneas / 76,83 % ramas; asignación y registro de avance verificados por componentes. ESLint, TypeScript y build aprobados.
 - Regresión backend: 201 aprobadas; 118 unitarias, 77,45 % líneas / 63,24 % ramas. Ruff lint y formato aprobados. La desactivación suspende tareas abiertas con un evento en la misma transacción; CP-02-04 sigue parcial hasta verificar rechazo de guardado.
+
+## CU-08 — Guardado de revisiones y verificación de CP-02-04
+
+- **RED:** `uv run --locked pytest -xq tests/integration/test_version_work.py tests/unit/test_version_content.py tests/bdd/steps/test_cu08_work.py`, desde `backend` con PostgreSQL aislado: 1 fallo esperado, el guardado sin tarea devolvió 404 porque no existía la ruta; se esperaba una denegación 403.
