@@ -3,7 +3,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { App } from '../src/app/App'
 import { on, stubApi } from './support/fetch'
 
-afterEach(() => { cleanup(); vi.unstubAllGlobals() })
+afterEach(() => { cleanup(); sessionStorage.clear(); vi.unstubAllGlobals() })
 
 it('presents assigned work and records progress through the backend', async () => {
   const task = { id: 't1', title: 'Completar ficha', description: 'Revisar campos', state: 'En curso', assignee_id: 'a1' }
@@ -60,6 +60,50 @@ it('reuses the progress key after an uncertain result and starts a new operation
   expect(keys[1]).toBe(keys[0])
   expect(String(keys[2])).toMatch(/^[0-9a-f-]{36}$/)
   expect(keys[2]).not.toBe(keys[0])
+})
+
+it('retries a committed advance after reload without recording it twice', async () => {
+  const task = { id: 't1', title: 'Completar ficha', state: 'En curso', assignee_id: 'a1' }
+  const path = '/api/tasks/t1/progress'
+  const committed = new Set<string | null>()
+  const note = 'Revisé los campos'
+  const calls = stubApi(
+    on('GET', '/api/health', { body: { status: 'ok' } }),
+    on('GET', '/api/auth/me', { body: { id: 'a1', identifier: 'A1', role: 'ACADE', active: true } }),
+    on('GET', '/api/tasks', { body: [task] }),
+    on('GET', '/api/tasks/t1', () => ({ body: { task, history: [...committed].map(() => ({
+      actor: 'A1', action: 'task.progress', occurred_at: '2026-12-10T14:00:00Z', reason: note,
+    })) } })),
+    on('POST', path, (call) => {
+      const key = call.headers.get('Idempotency-Key')
+      if (committed.has(key)) return { body: task, status: 200 }
+      committed.add(key)
+      if (committed.size === 1) throw new TypeError('Response lost after commit')
+      return { body: task, status: 201 }
+    }),
+  )
+  async function openTask() {
+    fireEvent.click(await screen.findByRole('button', { name: 'Tareas' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Completar ficha' }))
+    fireEvent.change(await screen.findByLabelText('Avance'), { target: { value: note } })
+    fireEvent.click(screen.getByRole('button', { name: /Registrar avance|Reintentar avance/ }))
+  }
+
+  const firstPage = render(<App />)
+  await openTask()
+  expect((await screen.findByRole('alert')).textContent).toContain('No se pudo confirmar')
+  const storageValues = Object.values(sessionStorage)
+  expect(storageValues.join()).not.toContain(note)
+  firstPage.unmount()
+
+  render(<App />)
+  await openTask()
+  expect(await screen.findByText('Avance registrado.')).toBeTruthy()
+  const keys = calls.filter((call) => call.url === path).map((call) => call.headers.get('Idempotency-Key'))
+  expect(keys).toHaveLength(2)
+  expect(keys[1]).toBe(keys[0])
+  expect(committed.size).toBe(1)
+  expect(sessionStorage.length).toBe(0)
 })
 
 it('lets a funcionario assign a version to a practitioner with a stable operation key', async () => {
