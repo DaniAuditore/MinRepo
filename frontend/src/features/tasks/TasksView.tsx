@@ -227,54 +227,56 @@ function TaskPanel(props: { taskId: string; account: Account; onChanged: () => v
         </ul>
       )}
 
-      <fieldset disabled={busy}>
-        {canProgress && (
-          <>
-            <Field label="Avance" error={errors.note}>
-              {(id) => <textarea id={id} value={note} onChange={(e) => setNote(e.target.value)} />}
-            </Field>
-            <button
-              type="button"
-              onClick={() => void run(() => reportProgress(task.id, revision, toText(note)), () => setNote(''))}
-            >
-              Informar avance
+      {(canProgress || canReport || canClose || canReview) && (
+        <fieldset disabled={busy}>
+          {canProgress && (
+            <>
+              <Field label="Avance" error={errors.note}>
+                {(id) => <textarea id={id} value={note} onChange={(e) => setNote(e.target.value)} />}
+              </Field>
+              <button
+                type="button"
+                onClick={() => void run(() => reportProgress(task.id, revision, toText(note)), () => setNote(''))}
+              >
+                Informar avance
+              </button>
+            </>
+          )}
+          {canReport && (
+            <button type="button" onClick={() => void run(() => reportCompletion(task.id, revision))}>
+              Reportar término
             </button>
-          </>
-        )}
-        {canReport && (
-          <button type="button" onClick={() => void run(() => reportCompletion(task.id, revision))}>
-            Reportar término
-          </button>
-        )}
-        {canClose && (
-          <button type="button" onClick={() => void run(() => closeOwnTask(task.id, revision))}>
-            Cerrar tarea
-          </button>
-        )}
-        {canReview && (
-          <>
-            <button type="button" onClick={() => void run(() => reviewTask(task.id, revision, 'aprobar', null))}>
-              Aprobar cierre
+          )}
+          {canClose && (
+            <button type="button" onClick={() => void run(() => closeOwnTask(task.id, revision))}>
+              Cerrar tarea
             </button>
-            <Field label="Observación" error={errors.observation}>
-              {(id) => (
-                <textarea id={id} value={observation} onChange={(e) => setObservation(e.target.value)} />
-              )}
-            </Field>
-            <button
-              type="button"
-              onClick={() =>
-                void run(
-                  () => reviewTask(task.id, revision, 'devolver', toText(observation)),
-                  () => setObservation(''),
-                )
-              }
-            >
-              Devolver
-            </button>
-          </>
-        )}
-      </fieldset>
+          )}
+          {canReview && (
+            <>
+              <button type="button" onClick={() => void run(() => reviewTask(task.id, revision, 'aprobar', null))}>
+                Aprobar cierre
+              </button>
+              <Field label="Observación" error={errors.observation}>
+                {(id) => (
+                  <textarea id={id} value={observation} onChange={(e) => setObservation(e.target.value)} />
+                )}
+              </Field>
+              <button
+                type="button"
+                onClick={() =>
+                  void run(
+                    () => reviewTask(task.id, revision, 'devolver', toText(observation)),
+                    () => setObservation(''),
+                  )
+                }
+              >
+                Devolver
+              </button>
+            </>
+          )}
+        </fieldset>
+      )}
     </article>
   )
 }
