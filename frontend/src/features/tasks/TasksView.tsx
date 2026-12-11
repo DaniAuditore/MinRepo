@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { api, errorOf } from '../../api/http'
 import type { Account } from '../identity/account'
@@ -38,7 +38,11 @@ export function TasksView({ account }: { account: Account }) {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [editVersion, setEditVersion] = useState<string | null>(null)
-  const progressKeys = useRef(new Map<string, string>())
+  const [pendingProgress, setPendingProgress] = useState(false)
+
+  function progressStorageKey(taskId: string) {
+    return `psmr:task-progress:${account.id}:${taskId}`
+  }
 
   useEffect(() => {
     let ignore = false
@@ -56,6 +60,7 @@ export function TasksView({ account }: { account: Account }) {
     setEditVersion(null)
     try {
       setDetail(await api<Detail>(`/api/tasks/${id}`))
+      setPendingProgress(sessionStorage.getItem(progressStorageKey(id)) !== null)
     } catch (failure) {
       setError(errorOf(failure).message)
     } finally {
@@ -79,20 +84,24 @@ export function TasksView({ account }: { account: Account }) {
     setBusy(true)
     setError('')
     setNotice('')
+    const progress = action === 'progress' ? progressStorageKey(task.id) : null
     try {
       const body = Object.fromEntries(new FormData(form))
       const review = action === 'approve' || action === 'return'
-      const progress = action === 'progress' ? JSON.stringify([task.id, String(body.note).trim()]) : null
       let operationKey: string | undefined
       if (progress !== null) {
-        operationKey = progressKeys.current.get(progress) ?? crypto.randomUUID()
-        progressKeys.current.set(progress, operationKey)
+        operationKey = sessionStorage.getItem(progress) ?? crypto.randomUUID()
+        sessionStorage.setItem(progress, operationKey)
+        setPendingProgress(true)
       }
       const updated = await api<Task>(`/api/tasks/${task.id}/${review ? 'review' : action}`, {
         method: 'POST', body: review ? { ...body, decision: action } : body, operationKey,
       })
       if (!updated) throw errorOf(null)
-      if (progress !== null) progressKeys.current.delete(progress)
+      if (progress !== null) {
+        sessionStorage.removeItem(progress)
+        setPendingProgress(false)
+      }
       form.reset()
       setNotice({
         progress: 'Avance registrado.',
@@ -104,9 +113,31 @@ export function TasksView({ account }: { account: Account }) {
       setTasks((current) => current.map((entry) => entry.id === updated.id ? updated : entry))
       setDetail((current) => current && { ...current, task: updated })
       const result = await api<Detail>(`/api/tasks/${task.id}`)
-      setDetail({ ...result, task: updated })
+      setDetail(result)
     } catch (failure) {
-      setError(errorOf(failure).message)
+      const result = errorOf(failure)
+      setError(result.message)
+      if (progress !== null && [401, 403, 404].includes(result.status)) {
+        sessionStorage.removeItem(progress)
+        setPendingProgress(false)
+        setDetail(undefined)
+        setEditVersion(null)
+      }
+      if (progress !== null && result.status === 409) {
+        try {
+          setDetail(await api<Detail>(`/api/tasks/${task.id}`))
+          sessionStorage.removeItem(progress)
+          setPendingProgress(false)
+          form.reset()
+        } catch {
+          setDetail(undefined)
+          setEditVersion(null)
+        }
+      }
+      if (progress !== null && result.status === 422 && !pendingProgress) {
+        sessionStorage.removeItem(progress)
+        setPendingProgress(false)
+      }
     } finally {
       setBusy(false)
     }
@@ -148,7 +179,8 @@ export function TasksView({ account }: { account: Account }) {
             <form onSubmit={(event) => void submitAction(event, detail.task, 'progress')}>
               <fieldset disabled={busy}>
                 <label>Avance <textarea name="note" required maxLength={4000} /></label>
-                <button type="submit">Registrar avance</button>
+                {pendingProgress && <p>Hay un avance sin confirmar. Revise el historial y, si reintenta, vuelva a ingresar la misma nota.</p>}
+                <button type="submit">{pendingProgress ? 'Reintentar avance' : 'Registrar avance'}</button>
               </fieldset>
             </form>
           )}
