@@ -13,6 +13,7 @@ from typing import Literal
 from uuid import UUID
 
 from app.core.actor import Actor, Role
+from app.core.errors import ValidationFailed
 from app.records.domain import Sensitivity
 
 Priority = Literal["alta", "media", "baja"]
@@ -108,37 +109,104 @@ class TaskDetail:
     progress: tuple[Progress, ...]
 
 
+def _text(value: str | None) -> str | None:
+    if value is None:
+        return None
+    stripped = value.strip()
+    return stripped or None
+
+
 def validate_task(data: TaskInput) -> TaskDraft:
-    """RF-18.2: title, description, priority, one assignee and one object."""
-    raise NotImplementedError
+    """RF-18.2: title, description, priority, one assignee and one object.
+
+    Every missing or invalid field is reported together (CU-18 F1).
+    """
+    errors: dict[str, str] = {}
+    title = _text(data.title)
+    description = _text(data.description)
+    if title is None:
+        errors["title"] = "El título es obligatorio"
+    if description is None:
+        errors["description"] = "La descripción es obligatoria"
+    if data.priority not in PRIORITIES:
+        errors["priority"] = "Indique la prioridad alta, media o baja"
+    if data.assignee_id is None:
+        errors["assignee_id"] = "Indique un responsable"
+    if data.object_type not in OBJECT_TYPES:
+        errors["object_type"] = (
+            "Indique el tipo de objeto: versión, resolución o sesión"
+        )
+    if data.object_id is None:
+        errors["object_id"] = "Indique el objeto de trabajo"
+    if errors:
+        raise ValidationFailed(errors)
+    return TaskDraft(
+        title=title,  # type: ignore[arg-type]
+        description=description,  # type: ignore[arg-type]
+        priority=data.priority,  # type: ignore[arg-type]
+        assignee_id=data.assignee_id,  # type: ignore[arg-type]
+        object_type=data.object_type,  # type: ignore[arg-type]
+        object_id=data.object_id,  # type: ignore[arg-type]
+        due_date=data.due_date,
+    )
 
 
 def validate_note(note: str | None) -> str:
-    raise NotImplementedError
+    text = _text(note)
+    if text is None:
+        raise ValidationFailed({"note": "Describa el avance"})
+    return text
 
 
 def can_create_tasks(role: Role) -> bool:
-    raise NotImplementedError
+    return role in ("Dirección", "Funcionario")
 
 
 def may_assign(actor: Actor, assignee: Actor) -> bool:
     """RF-18.1, CP-18-02/03/04."""
-    raise NotImplementedError
+    if actor.role == "Dirección":
+        return True
+    if actor.role == "Funcionario":
+        return assignee.id == actor.id or assignee.role in PRACTICANTES
+    return False
 
 
 def assignable_sensitivities(role: Role) -> tuple[Sensitivity, ...]:
-    """Sensitivities a responsible account may work on (SRS 2.3)."""
-    raise NotImplementedError
+    """Sensitivities a responsible account may work on (SRS 2.3).
+
+    Pregrado consults low sensitivity *with assignment*: the task is that
+    assignment, so a low object is compatible; medium or high never is.
+    """
+    if role in ("Dirección", "Funcionario"):
+        return ("baja", "media", "alta")
+    if role == "ACADE":
+        return ("baja", "media")
+    return ("baja",)
 
 
 def is_compatible(role: Role, obj: WorkObject) -> bool:
-    raise NotImplementedError
+    return obj.sensitivity is None or obj.sensitivity in assignable_sensitivities(role)
+
+
+def _sees_object(role: Role, task: Task) -> bool:
+    return task.sensitivity is None or task.sensitivity in assignable_sensitivities(
+        role
+    )
 
 
 def can_view_task(actor: Actor, task: Task) -> bool:
-    """RF-18.3: progress and history only of authorized tasks."""
-    raise NotImplementedError
+    """RF-18.3: progress and history only of authorized tasks.
+
+    Dirección sees every task; the responsible and the assigner see theirs;
+    funcionarios also see practicante tasks they supervise (RN-11). The
+    current sensitivity of the object always applies.
+    """
+    if not _sees_object(actor.role, task):
+        return False
+    if actor.role == "Dirección" or actor.id in (task.assignee_id, task.created_by):
+        return True
+    return actor.role == "Funcionario" and task.assignee_role in PRACTICANTES
 
 
 def can_report_progress(actor: Actor, task: Task) -> bool:
-    raise NotImplementedError
+    return actor.id == task.assignee_id and task.status == "En curso"
