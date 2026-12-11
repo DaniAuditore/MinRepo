@@ -13,6 +13,7 @@ from app.tasks.domain import (
     TaskDetail,
     TaskDraft,
     TaskInput,
+    TaskStatus,
     WorkObject,
     can_create_tasks,
     can_report_progress,
@@ -50,6 +51,14 @@ class TasksStore(ActorSource, Protocol):
     def list_tasks(self) -> list[Task]: ...
 
     def add_progress(self, task_id: UUID, note: str, author_id: UUID) -> Task: ...
+
+    def change_status(
+        self,
+        task_id: UUID,
+        to_status: TaskStatus,
+        actor_id: UUID,
+        observation: str | None,
+    ) -> Task: ...
 
 
 @dataclass(frozen=True)
@@ -161,3 +170,32 @@ def task_detail(store: TasksStore, account_id: UUID, task_id: UUID) -> TaskDetai
     actor = require_actor(store, account_id)
     _visible_task(store, actor, task_id, lock=False)
     return store.task_detail(task_id)  # type: ignore[return-value]
+
+
+# CU-19 (F06): review and closure. Closing a task never certifies content (RN-11).
+
+
+def report_completion(
+    store: TasksStore, account_id: UUID, task_id: UUID, expected_revision: int
+) -> Task:
+    """CU-19 steps 1-2 / CP-19-01: En curso -> Pendiente de revisión."""
+    raise NotImplementedError
+
+
+def review_task(
+    store: TasksStore,
+    account_id: UUID,
+    task_id: UUID,
+    expected_revision: int,
+    decision: str | None,
+    observation: str | None,
+) -> Task:
+    """CU-19 steps 3-4, A2, A3 / CP-19-01, 03, 04."""
+    raise NotImplementedError
+
+
+def close_own_task(
+    store: TasksStore, account_id: UUID, task_id: UUID, expected_revision: int
+) -> Task:
+    """CU-19 A1, A4 / CP-19-02, 05."""
+    raise NotImplementedError

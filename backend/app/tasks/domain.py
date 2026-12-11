@@ -210,3 +210,31 @@ def can_view_task(actor: Actor, task: Task) -> bool:
 
 def can_report_progress(actor: Actor, task: Task) -> bool:
     return actor.id == task.assignee_id and task.status == "En curso"
+
+
+# CU-19 (F06). RF-19 (SRS pp. 17-18), CU-19 (p. 47), CP-19-01..05 (pp. 74-75), RN-11.
+
+ReviewDecision = Literal["aprobar", "devolver"]
+REVIEW_DECISIONS: tuple[ReviewDecision, ...] = ("aprobar", "devolver")
+
+
+def can_report_completion(actor: Actor, task: Task) -> bool:
+    """RF-19.1: the practicante responsible reports the end of an En curso task."""
+    raise NotImplementedError
+
+
+def can_review(actor: Actor, task: Task) -> bool:
+    """RF-19.2: a funcionario reviews a practicante's task."""
+    raise NotImplementedError
+
+
+def can_close_own(actor: Actor, task: Task) -> bool:
+    """RF-19.3: funcionarios and Dirección review and close their own tasks."""
+    raise NotImplementedError
+
+
+def validate_review(
+    decision: str | None, observation: str | None
+) -> tuple[ReviewDecision, str | None]:
+    """RF-19.2 / CP-19-03: returning a task requires an observation."""
+    raise NotImplementedError

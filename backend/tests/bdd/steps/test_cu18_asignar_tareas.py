@@ -6,22 +6,15 @@ from uuid import UUID
 from pytest_bdd import given, parsers, scenarios, then, when
 from sqlalchemy import Engine
 
+from tests.bdd.steps import task_steps
 from tests.support.database import count
 from tests.support.records import as_
 from tests.support.tasks import create_resolution, task_body
 
 scenarios("../features/cu18_asignar_tareas.feature")
 
-
-@given("la resolución baja RB con su versión V25 Editable")
-def resolution_rb(
-    db_engine: Engine, accounts: dict[str, UUID], ctx: dict[str, Any]
-) -> None:
-    body = create_resolution(db_engine, accounts, ctx, "RB", "Ensayo Agua", "baja")
-    ctx["objects"] = {
-        "RB": ("resolution", body["id"]),
-        "V25": ("version", body["versions"][0]["id"]),
-    }
+given(task_steps.RB_V25)(task_steps.resolution_rb)
+then(task_steps.DENIED)(task_steps.denied)
 
 
 @given("la resolución media RM")
@@ -84,11 +77,6 @@ def save_task(
 def rejected_field(ctx: dict[str, Any], field: str) -> None:
     assert ctx["response"].status_code == 422
     assert set(ctx["response"].json()["detail"]["fields"]) == {field}
-
-
-@then("la operación es denegada")
-def denied(ctx: dict[str, Any]) -> None:
-    assert ctx["response"].status_code == 403
 
 
 @then("no existe ninguna tarea")
