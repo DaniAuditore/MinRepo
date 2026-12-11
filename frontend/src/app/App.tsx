@@ -4,6 +4,8 @@ import { Identity } from '../features/identity/Identity'
 import { RequestsView } from '../features/records/RequestsView'
 import { ResolutionsView } from '../features/records/ResolutionsView'
 import { SessionsView } from '../features/sessions/SessionsView'
+import { TasksView } from '../features/tasks/TasksView'
+import type { Account } from '../features/identity/account'
 import '../styles/shell.css'
 
 const messages = {
@@ -12,7 +14,7 @@ const messages = {
   unavailable: 'API no disponible',
 }
 
-const VIEWS = ['Estado', 'Sesiones', 'Solicitudes', 'Resoluciones'] as const
+const VIEWS = ['Estado', 'Sesiones', 'Solicitudes', 'Resoluciones', 'Tareas'] as const
 type View = (typeof VIEWS)[number]
 
 function HealthView() {
@@ -44,7 +46,7 @@ function HealthView() {
   )
 }
 
-function BusinessViews() {
+function BusinessViews({ account }: { account: Account }) {
   const [view, setView] = useState<View>('Estado')
 
   return (
@@ -65,6 +67,7 @@ function BusinessViews() {
         {view === 'Sesiones' && <SessionsView />}
         {view === 'Solicitudes' && <RequestsView />}
         {view === 'Resoluciones' && <ResolutionsView />}
+        {view === 'Tareas' && <TasksView account={account} />}
       </section>}
     </>
   )
@@ -76,7 +79,7 @@ export function App() {
       <header>Repositorio Digital</header>
       <main>
         <HealthView />
-        <Identity>{() => <BusinessViews />}</Identity>
+        <Identity>{(account) => <BusinessViews account={account} />}</Identity>
       </main>
     </>
   )

@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import { App } from '../src/app/App'
+import type { Task, TaskDetail } from '../src/api/tasks'
 import type { Account } from '../src/features/identity/account'
 import { TasksView } from '../src/features/tasks/TasksView'
 import { type Call, on, stubApi } from './support/fetch'
@@ -26,16 +27,16 @@ const CANDIDATES = [
   { id: 'f1', identifier: 'F1', role: 'Funcionario' },
 ]
 
-function task(overrides: Record<string, unknown> = {}) {
+function task(overrides: Record<string, unknown> = {}): Task {
   return {
     id: 't-a', title: 'Completar ficha', description: 'Revisar campos del período',
     priority: 'alta', due_date: null, assignee_id: 'a1', assignee_role: 'ACADE',
     assignee_identifier: 'A1', object_type: 'version', object_id: 'v25',
     status: 'En curso', revision: 1, created_by: 'f1', ...overrides,
-  }
+  } as Task
 }
 
-function detail(overrides: Record<string, unknown> = {}) {
+function detail(overrides: Record<string, unknown> = {}): TaskDetail {
   return {
     ...task(overrides),
     assignments: [{ assignee_id: 'a1', assigned_by: 'f1', assigned_at: '2026-12-10T12:00:00Z' }],
