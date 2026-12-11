@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { api, errorOf } from '../../api/http'
 import type { Account } from '../identity/account'
@@ -38,6 +38,7 @@ export function TasksView({ account }: { account: Account }) {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [editVersion, setEditVersion] = useState<string | null>(null)
+  const progressKeys = useRef(new Map<string, string>())
 
   useEffect(() => {
     let ignore = false
@@ -81,9 +82,17 @@ export function TasksView({ account }: { account: Account }) {
     try {
       const body = Object.fromEntries(new FormData(form))
       const review = action === 'approve' || action === 'return'
+      const progress = action === 'progress' ? JSON.stringify([task.id, String(body.note).trim()]) : null
+      let operationKey: string | undefined
+      if (progress !== null) {
+        operationKey = progressKeys.current.get(progress) ?? crypto.randomUUID()
+        progressKeys.current.set(progress, operationKey)
+      }
       const updated = await api<Task>(`/api/tasks/${task.id}/${review ? 'review' : action}`, {
-        method: 'POST', body: review ? { ...body, decision: action } : body,
+        method: 'POST', body: review ? { ...body, decision: action } : body, operationKey,
       })
+      if (!updated) throw errorOf(null)
+      if (progress !== null) progressKeys.current.delete(progress)
       form.reset()
       setNotice({
         progress: 'Avance registrado.',

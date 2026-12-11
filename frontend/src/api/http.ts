@@ -35,13 +35,16 @@ function failure(status: number, payload: unknown): ApiError {
   return new ApiError(status, message, fields)
 }
 
-export async function api<T>(path: string, init: { method?: string; body?: unknown } = {}): Promise<T> {
+export async function api<T>(
+  path: string, init: { method?: string; body?: unknown; operationKey?: string } = {},
+): Promise<T> {
   const method = init.method ?? 'GET'
   const headers: Record<string, string> = { Accept: 'application/json' }
   if (method !== 'GET') {
     headers['Content-Type'] = 'application/json'
     // Non-simple header required for browser mutations (ADR 007).
     headers['X-PSMR-Request'] = '1'
+    if (init.operationKey) headers['Idempotency-Key'] = init.operationKey
   }
   let response: Response
   try {

@@ -1,5 +1,6 @@
 import os
 from collections.abc import Iterator
+from uuid import uuid4
 
 import pytest
 from alembic import command
@@ -148,3 +149,28 @@ def test_fresh_identity_downgrade(test_db_connection: Connection) -> None:
     command.downgrade(config, "0001_baseline")
     assert inspect(db).get_table_names() == ["alembic_version"]
     assert MigrationContext.configure(db).get_current_revision() == "0001_baseline"
+
+
+def test_task_progress_key_upgrade_preserves_legacy_audit(test_db_connection):
+    db = test_db_connection
+    config = Config("alembic.ini")
+    config.attributes["connection"] = db
+    command.upgrade(config, "0008_immutable_revisions")
+    actor = db.exec_driver_sql("""
+        INSERT INTO account (identifier, role, password_hash)
+        VALUES ('A1', 'ACADE', 'synthetic') RETURNING id
+    """).scalar_one()
+    task_id = uuid4()
+    insert = "INSERT INTO audit_event (actor_id, action, object_type, object_id, reason{column}) "
+    insert += "VALUES (:actor, 'task.progress', 'task', :task, 'Avance'{value})"
+    params = {"actor": actor, "task": task_id, "key": uuid4()}
+    db.execute(text(insert.format(column="", value="")), params)
+
+    command.upgrade(config, "head")
+    assert db.exec_driver_sql("SELECT operation_key FROM audit_event").one() == (None,)
+    keyed_insert = text(insert.format(column=", operation_key", value=", :key"))
+    db.execute(keyed_insert, params)
+    with pytest.raises(IntegrityError) as duplicate, db.begin_nested():
+        db.execute(keyed_insert, params)
+    assert duplicate.value.orig.sqlstate == "23505"
+    assert db.exec_driver_sql("SELECT count(*) FROM audit_event").scalar_one() == 2

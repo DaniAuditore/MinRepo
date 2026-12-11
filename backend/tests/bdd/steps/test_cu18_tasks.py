@@ -1,3 +1,5 @@
+from uuid import uuid4
+
 from fastapi.testclient import TestClient
 from pytest_bdd import given, scenarios, then, when
 
@@ -43,7 +45,7 @@ def report_progress(task_id):
         assert (
             intern.post(
                 f"/api/tasks/{task_id}/progress",
-                headers=MUTATION,
+                headers={**MUTATION, "Idempotency-Key": str(uuid4())},
                 json={"note": "Campos revisados"},
             ).status_code
             == 201

@@ -50,7 +50,7 @@ def test_practitioner_reports_supervisor_returns_and_closes(identity_db, task_co
         assert (
             intern.post(
                 f"/api/tasks/{task}/progress",
-                headers=MUTATION,
+                headers={**MUTATION, "Idempotency-Key": str(uuid4())},
                 json={"note": "Trabajo previo"},
             ).status_code
             == 201

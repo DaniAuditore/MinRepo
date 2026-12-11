@@ -3,7 +3,7 @@ from datetime import date, datetime
 from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Response
+from fastapi import APIRouter, Depends, Header, Response
 from pydantic import BaseModel, ConfigDict, StringConstraints
 from sqlalchemy import Connection, Engine
 
@@ -134,13 +134,23 @@ def task_detail(
 
 @router.post("/{task_id}/progress", status_code=201)
 def progress(
-    task_id: UUID, body: ProgressBody, engine: Database, authorize: Authorization
+    task_id: UUID,
+    body: ProgressBody,
+    response: Response,
+    engine: Database,
+    authorize: Authorization,
+    idempotency_key: Annotated[UUID, Header()],
 ) -> Task:
-    return _run(
+    task, replayed = _run(
         engine,
         authorize,
-        lambda db, actor: service.report_progress(db, actor, task_id, body.note),
+        lambda db, actor: service.report_progress(
+            db, actor, task_id, body.note, idempotency_key
+        ),
     )
+    if replayed:
+        response.status_code = 200
+    return task
 
 
 @router.post("/{task_id}/finish")

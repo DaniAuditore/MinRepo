@@ -95,7 +95,9 @@ def test_assignment_progress_and_scope(identity_db, task_context):
         progress = {"note": "Revisé nomenclatura"}
         assert (
             intern.post(
-                f"/api/tasks/{task_id}/progress", json=progress, headers=MUTATION
+                f"/api/tasks/{task_id}/progress",
+                json=progress,
+                headers={**MUTATION, "Idempotency-Key": str(uuid4())},
             ).status_code
             == 201
         )
@@ -144,7 +146,7 @@ def test_pregrado_visibility_is_scoped_and_deactivation_suspends_open_work(
         assert (
             intern.post(
                 f"/api/tasks/{task_id}/progress",
-                headers=MUTATION,
+                headers={**MUTATION, "Idempotency-Key": str(uuid4())},
                 json={"note": "Avance"},
             ).status_code
             == 201

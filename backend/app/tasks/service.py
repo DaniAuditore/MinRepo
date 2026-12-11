@@ -131,14 +131,25 @@ def visible_task(
     return task
 
 
-def report_progress(db: Connection, actor: Actor, task_id: UUID, note: str) -> Task:
+def report_progress(
+    db: Connection, actor: Actor, task_id: UUID, note: str, operation_key: UUID
+) -> tuple[Task, bool]:
     task = visible_task(db, actor, task_id, lock=True)
     if actor.id != task.assignee_id:
         raise Forbidden("El avance corresponde al responsable de la tarea")
+    previous = repository.previous_progress_note(db, task.id, actor.id, operation_key)
+    if previous is not None:
+        if previous != note:
+            raise Conflict("La clave de operación ya se usó para otro avance")
+        return task, True
     if task.state != "En curso" or repository.target(db, task).blocked:
         raise Conflict("La tarea no está disponible para registrar avances")
-    write_audit(db, actor.id, AuditEntry("task.progress", "task", task.id, note))
-    return task
+    write_audit(
+        db,
+        actor.id,
+        AuditEntry("task.progress", "task", task.id, note, operation_key=operation_key),
+    )
+    return task, False
 
 
 def _transition(

@@ -53,6 +53,20 @@ def get_task(db: Connection, task_id: UUID, *, lock: bool = False) -> Task | Non
     return Task(**row) if row is not None else None
 
 
+def previous_progress_note(
+    db: Connection, task_id: UUID, actor_id: UUID, operation_key: UUID
+) -> str | None:
+    return db.execute(
+        text("""
+        SELECT reason FROM audit_event
+        WHERE action = 'task.progress' AND object_type = 'task'
+            AND object_id = :task_id AND actor_id = :actor_id
+            AND operation_key = :operation_key
+        """),
+        {"task_id": task_id, "actor_id": actor_id, "operation_key": operation_key},
+    ).scalar_one_or_none()
+
+
 def set_state(db: Connection, task_id: UUID, state: TaskState) -> Task:
     row = (
         db.execute(

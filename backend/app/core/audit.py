@@ -15,11 +15,13 @@ class AuditEntry:
     object_id: UUID
     reason: str | None = None
     changes: dict[str, object] = field(default_factory=dict)
+    operation_key: UUID | None = None
 
 
 _INSERT = text(
-    "INSERT INTO audit_event (actor_id, action, object_type, object_id, reason, changes) "
-    "VALUES (:actor_id, :action, :object_type, :object_id, :reason, :changes)"
+    "INSERT INTO audit_event "
+    "(actor_id, action, object_type, object_id, reason, changes, operation_key) "
+    "VALUES (:actor_id, :action, :object_type, :object_id, :reason, :changes, :operation_key)"
 ).bindparams(bindparam("changes", type_=JSONB))
 
 
@@ -35,5 +37,6 @@ def write_audit(
             "object_id": entry.object_id,
             "reason": entry.reason,
             "changes": entry.changes,
+            "operation_key": entry.operation_key,
         },
     )
