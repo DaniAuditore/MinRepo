@@ -1,4 +1,12 @@
-# F11 — Candidato técnico verificado; aceptación normativa parcial
+# F12 — CU-08 completo; candidato de Avance 02
+
+Rama `team/final-validation`. Revisión funcional y SonarQube: `ac51229eb51b9003773e923dc769ea585b880e6a`. **43/43 CP de alcance y 10/24 CU completos (41,67 %)**. CP-08-04/05 aprobados localmente con una certificación sintética persistida y una copia de trabajo independiente. [Matriz](../traceability/avance-02.md) · [Cierre F12, comandos y resultados](../../evidence/f12/README.md).
+
+**320 pruebas aprobadas:** 162 backend unitarias, 78 de integración PostgreSQL, 34 BDD y 46 frontend. Cobertura unitaria de líneas/ramas: backend 85,05 % / 80,91 %, frontend 91,65 % / 78,95 %. Ruff, ESLint, TypeScript, build, migración desde base vacía y desde `0009`, y recorrido Edge de catálogo/edición aprobados. Head único `0010_certified_history`. [SonarQube F12](../../evidence/sonarqube/f12-local/README.md): gate aprobado frente a F00, 84,5 % cobertura nueva, 0,29172 % duplicación nueva y cero hallazgos abiertos.
+
+CU-16, CT-04 y CT-13 siguen parciales. Envío, certificación y reapertura como operaciones, recertificación y estadísticas quedan diferidos; no se inicia otra fase. **Siguiente:** confirmar la sección, revisar y exportar el informe de hasta 30 páginas, grabar el video de hasta cinco minutos y enlazar las evidencias y el [CI de la rama](https://github.com/DaniAuditore/MinRepo/actions?query=branch%3Ateam%2Ffinal-validation). La consolidación hacia `feature/avance-02` conserva los commits; la etiqueta queda pendiente de autorización.
+
+## F11 — Candidato técnico verificado; aceptación normativa parcial (histórico)
 
 `team/final-validation` parte de `4c14e199debc470a7294a3d124d47c9530f3559f`. Revisión funcional comprobada: `36a965bd440147876713c952db21df925fe08481`; [CI](https://github.com/DaniAuditore/MinRepo/actions/runs/48807491138) y [Sonar local](../../evidence/sonarqube/f11-local/README.md) aprobados. El checkout original y sus cambios `.atl/` se conservaron.
 

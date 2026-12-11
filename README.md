@@ -1,6 +1,6 @@
 # PSMR · Memoria institucional
 
-Plataforma académica de la Universidad de La Frontera para resoluciones del Consejo de Derechos Humanos. El Avance 02 implementa flujos de diez CU; [la aceptación local F11](docs/traceability/aceptacion-local-f11.md) acredita **9/24 CU completos (37,50 %)**. CU-08 queda parcial por la variante con certificados y CU-16 aporta calendario sin los conteos certificados.
+Plataforma académica de la Universidad de La Frontera para resoluciones del Consejo de Derechos Humanos. [La aceptación local F12](evidence/f12/README.md) acredita **10/24 CU completos (41,67 %) y 43/43 CP de alcance**. CU-08 preserva la certificación previa al editar; CU-16 aporta calendario y tiene pendientes los conteos certificados.
 
 Consulte el [estado verificado](docs/planning/current-status.md), la [matriz de trazabilidad](docs/traceability/avance-02.md) y el [contrato para contribuir](AGENTS.md).
 
@@ -89,6 +89,6 @@ El alcance del Avance 02 es 10/24 CU completos; CU-16 solo suma si se verifica �
 
 ## Entrega académica
 
-- Candidato técnico [`36a965bd440147876713c952db21df925fe08481`](https://github.com/DaniAuditore/MinRepo/tree/36a965bd440147876713c952db21df925fe08481) en [`team/final-validation`](https://github.com/DaniAuditore/MinRepo/tree/team/final-validation). [CI aprobado](https://github.com/DaniAuditore/MinRepo/actions/runs/48807491138); [continuidad y límites de entrega](docs/planning/current-status.md).
+- Revisión funcional [`ac51229eb51b9003773e923dc769ea585b880e6a`](https://github.com/DaniAuditore/MinRepo/tree/ac51229eb51b9003773e923dc769ea585b880e6a) en [`team/final-validation`](https://github.com/DaniAuditore/MinRepo/tree/team/final-validation). [CI de la rama](https://github.com/DaniAuditore/MinRepo/actions?query=branch%3Ateam%2Ffinal-validation) · [Estado de entrega](docs/planning/current-status.md).
 - [Informe](docs/delivery/avance-02-informe.md), [pauta](docs/delivery/cumplimiento-avance-02.md), [guion](docs/delivery/avance-02-video.md) y [demo Windows](docs/delivery/demo-local.md).
-- [Evidencias F11](evidence/final-validation/final-summary.md), [SonarQube local](evidence/sonarqube/f11-local/README.md) y [matriz histórica F10](docs/traceability/aceptacion-f10.md).
+- [Evidencias F12](evidence/f12/README.md) · [SonarQube F12](evidence/sonarqube/f12-local/README.md) · [Antecedente F11](evidence/final-validation/final-summary.md).

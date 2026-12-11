@@ -1,0 +1,109 @@
+﻿{
+    "component":  {
+                      "key":  "PSMR",
+                      "name":  "PSMR",
+                      "qualifier":  "TRK",
+                      "measures":  [
+                                       {
+                                           "metric":  "coverage",
+                                           "value":  "84.5",
+                                           "bestValue":  false
+                                       },
+                                       {
+                                           "metric":  "reliability_rating",
+                                           "value":  "1.0",
+                                           "bestValue":  true
+                                       },
+                                       {
+                                           "metric":  "duplicated_lines_density",
+                                           "value":  "0.6",
+                                           "bestValue":  false
+                                       },
+                                       {
+                                           "metric":  "code_smells",
+                                           "value":  "0",
+                                           "bestValue":  true
+                                       },
+                                       {
+                                           "metric":  "security_rating",
+                                           "value":  "1.0",
+                                           "bestValue":  true
+                                       },
+                                       {
+                                           "metric":  "new_coverage",
+                                           "period":  {
+                                                          "index":  1,
+                                                          "value":  "84.5",
+                                                          "bestValue":  false
+                                                      }
+                                       },
+                                       {
+                                           "metric":  "new_branch_coverage",
+                                           "period":  {
+                                                          "index":  1,
+                                                          "value":  "80.0",
+                                                          "bestValue":  false
+                                                      }
+                                       },
+                                       {
+                                           "metric":  "security_hotspots",
+                                           "value":  "0",
+                                           "bestValue":  true
+                                       },
+                                       {
+                                           "metric":  "sqale_index",
+                                           "value":  "0",
+                                           "bestValue":  true
+                                       },
+                                       {
+                                           "metric":  "sqale_rating",
+                                           "value":  "1.0",
+                                           "bestValue":  true
+                                       },
+                                       {
+                                           "metric":  "new_line_coverage",
+                                           "period":  {
+                                                          "index":  1,
+                                                          "value":  "85.9",
+                                                          "bestValue":  false
+                                                      }
+                                       },
+                                       {
+                                           "metric":  "bugs",
+                                           "value":  "0",
+                                           "bestValue":  true
+                                       },
+                                       {
+                                           "metric":  "branch_coverage",
+                                           "value":  "79.9",
+                                           "bestValue":  false
+                                       },
+                                       {
+                                           "metric":  "new_violations",
+                                           "period":  {
+                                                          "index":  1,
+                                                          "value":  "0",
+                                                          "bestValue":  true
+                                                      }
+                                       },
+                                       {
+                                           "metric":  "vulnerabilities",
+                                           "value":  "0",
+                                           "bestValue":  true
+                                       },
+                                       {
+                                           "metric":  "line_coverage",
+                                           "value":  "86.0",
+                                           "bestValue":  false
+                                       },
+                                       {
+                                           "metric":  "new_duplicated_lines_density",
+                                           "period":  {
+                                                          "index":  1,
+                                                          "value":  "0.29172",
+                                                          "bestValue":  false
+                                                      }
+                                       }
+                                   ]
+                  }
+}

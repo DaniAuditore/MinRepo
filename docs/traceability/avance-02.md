@@ -1,6 +1,6 @@
 # Avance 02 — traceability against delivered revision 1.2
 
-Source identity: [local inventory](../requirements/source-inventory.md). Page numbers use the delivered PDF. The CP ranges below are inclusive; see B.2 (pp. 82–85) for individual links. **F11 local acceptance: 9/24 complete (37.50%); CU-08 and CU-16 partial.** See the [F11 CP and CT matrix](aceptacion-local-f11.md).
+Source identity: [local inventory](../requirements/source-inventory.md). Page numbers use the delivered PDF. The CP ranges below are inclusive; see B.2 (pp. 82–85) for individual links. **F12 local acceptance: 43/43 scoped CP and 10/24 complete CU (41.67%); CU-16 remains partial.** See the [acceptance matrix with its F11 history](aceptacion-local-f11.md).
 
 | RF (page) | CU (Annex A page) | Annex B cases (pages) | Priority | Scope / expected result | Execution |
 |---|---|---|---|---|---|
@@ -10,13 +10,13 @@ Source identity: [local inventory](../requirements/source-inventory.md). Page nu
 | RF-05 (12) | CU-05 (33) | CP-05-01–06 (58–60); CT-02 | High | Resolve request and prevent duplicate creation | Complete; F02/F03 plus authenticated integration |
 | RF-06 (12) | CU-06 (34) | CP-06-01–03 (60) | High | Authorized direct creation | Complete; F02/F03 plus authenticated integration |
 | RF-07 (12–13) | CU-07 (35) | CP-07-01–04 (61) | High | Unique period version | Complete; F02/F03 plus authenticated integration |
-| RF-08 (13) | CU-08 (36) | CP-08-01–06 (62–63); RF-08.6 → CT-04 | High | Authorized revision-aware edits | Partial acceptance in F11: editing, review history and tags passed; CP-08-04/05 lack evidence of preservation of a real certificate. |
+| RF-08 (13) | CU-08 (36) | CP-08-01–06 (62–63); RF-08.6 → CT-04 | High | Authorized revision-aware edits | Complete in F12; all six CP passed in executable BDD. CP-08-04/05 also preserve a persisted synthetic certification in PostgreSQL. [F12 evidence](../../evidence/f12/README.md). |
 | RF-16 (16) | CU-16 (44) | CP-16-01–05 (71–72); RF-16.3 also CP-09-07 | Medium | CDH catalog and authorized distinct certified counts | Partial; CP-16-01–04 verified, CP-16-05 and CP-09-07 pending |
 | RF-18 (17) | CU-18 (46) | CP-18-01–04 (73–74) | High | Assignment, supervision and progress | Complete; integration with sessions, unit policy and executable BDD |
 | RF-19 (17–18) | CU-19 (47) | CP-19-01–05 (74–75) | High | Review and closure, distinct from certification | Complete; executable Annex C scenario and alternate-flow integration |
 | RF-23 (19) | CU-23 (51) | CP-23-01–04 (79–80); RF-23.4 → CT-04/05 | High | Global audit restricted to Dirección; object history requires current access | Complete; CP-23-01–04, no functional deletion; full CT-04/05 deferred with certification |
 
-La [matriz granular F10](aceptacion-f10.md) conserva la valoración histórica de 10 CU en el alcance implementado. La [matriz F11](aceptacion-local-f11.md) distingue la verificación sintética de revisiones de la verificación con certificados.
+La [matriz granular F10](aceptacion-f10.md) conserva su valoración histórica. F11 solo verificó una revisión ordinaria; F12 verifica un certificado sintético con relaciones de producción. CT-04 y CT-13 quedan parciales: falta comprobar el flujo de corrección y recertificación, envío y certificación con etiqueta, y estadísticas o filtros autorizados de certificados.
 
 ### Evidencia de identidad y cuentas
 

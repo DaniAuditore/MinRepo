@@ -1,5 +1,7 @@
 # Aceptación local F11
 
+> **Actualización F12:** CP-08-04 y CP-08-05 pasan a **APROBADO LOCALMENTE**. Las pruebas de catálogo y edición operaron sobre PostgreSQL con un envío y un certificado sintético persistidos; conservaron la referencia vigente y su revisión, autoría y contexto C/E. Balance vigente: **43/43 CP de alcance y 10/24 CU completos (41,67 %)**. CU-16, CT-04 y CT-13 siguen parciales. Véase el [cierre F12](../../evidence/f12/README.md). Las filas y el balance siguientes conservan la observación original de F11.
+
 **Fecha:** 11/12/2026. **Revisión funcional:** `36a965bd440147876713c952db21df925fe08481`. Windows 11, Python 3.12.13, Node 24.14.1, PostgreSQL 17.12 aislado. Se cotejaron los dos SHA-256 del [inventario](../requirements/source-inventory.md) y se leyó el Anexo B del SRS 1.2 original (99 páginas físicas). Los originales permanecen locales.
 
 `I` indica una prueba de integración con PostgreSQL; `B`, un escenario Gherkin ejecutado; `U`, una prueba unitaria; `V`, un recorrido de Edge. `I` usa autenticación real en identidad, tareas, edición y trazabilidad. Algunos escenarios de registros sustituyen la resolución inicial de identidad; en ellos el rol y el estado de la cuenta se leen de PostgreSQL. La aceptación no se basa en la columna histórica de [F10](aceptacion-f10.md).
