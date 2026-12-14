@@ -1,0 +1,2 @@
+# Preserve original bytes so SHA-256 verification works across platforms.
+* -text

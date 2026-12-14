@@ -1,0 +1,6012 @@
+{
+  "total": 141,
+  "p": 1,
+  "ps": 100,
+  "paging": {
+    "pageIndex": 1,
+    "pageSize": 100,
+    "total": 141
+  },
+  "effortTotal": 952,
+  "issues": [
+    {
+      "key": "eb095a8e-a21d-42f2-98b7-d5cfea61f6a2",
+      "rule": "python:S8993",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/integration/test_certified_work.py",
+      "project": "PSMR-FORO",
+      "line": 62,
+      "hash": "96b079e88c2f77554c190a703e81d71f",
+      "textRange": {
+        "startLine": 62,
+        "endLine": 62,
+        "startOffset": 39,
+        "endOffset": 55
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Declare this fixture as a test function parameter instead of using \"request.getfixturevalue()\" with a string literal.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "pytest",
+        "testing",
+        "confusing"
+      ],
+      "creationDate": "2026-12-11T15:43:14+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "5216e2e7-a8b8-432e-869f-d137ed68c0a9",
+      "rule": "python:S9073",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/integration/test_certified_work.py",
+      "project": "PSMR-FORO",
+      "line": 81,
+      "hash": "c5ae68f5fc96bbf37b7bbf6d74baa9b5",
+      "textRange": {
+        "startLine": 81,
+        "endLine": 81,
+        "startOffset": 8,
+        "endOffset": 69
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Split this composite assertion into separate assertions.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "pytest"
+      ],
+      "creationDate": "2026-12-11T15:43:14+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "86549278-104d-4cd7-a24d-a7e5d4e92442",
+      "rule": "python:S3776",
+      "severity": "CRITICAL",
+      "component": "PSMR-FORO:backend/app/traceability/service.py",
+      "project": "PSMR-FORO",
+      "line": 34,
+      "hash": "ead470570c3f5a71c702322d956037a2",
+      "textRange": {
+        "startLine": 34,
+        "endLine": 34,
+        "startOffset": 4,
+        "endOffset": 10
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/traceability/service.py",
+              "textRange": {
+                "startLine": 37,
+                "endLine": 37,
+                "startOffset": 4,
+                "endOffset": 6
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/traceability/service.py",
+              "textRange": {
+                "startLine": 40,
+                "endLine": 40,
+                "startOffset": 12,
+                "endOffset": 14
+              },
+              "msg": "+2 (incl 1 for nesting)",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/traceability/service.py",
+              "textRange": {
+                "startLine": 43,
+                "endLine": 43,
+                "startOffset": 8,
+                "endOffset": 10
+              },
+              "msg": "+2 (incl 1 for nesting)",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/traceability/service.py",
+              "textRange": {
+                "startLine": 43,
+                "endLine": 43,
+                "startOffset": 33,
+                "endOffset": 35
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/traceability/service.py",
+              "textRange": {
+                "startLine": 47,
+                "endLine": 47,
+                "startOffset": 8,
+                "endOffset": 10
+              },
+              "msg": "+2 (incl 1 for nesting)",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/traceability/service.py",
+              "textRange": {
+                "startLine": 53,
+                "endLine": 53,
+                "startOffset": 8,
+                "endOffset": 14
+              },
+              "msg": "+2 (incl 1 for nesting)",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/traceability/service.py",
+              "textRange": {
+                "startLine": 56,
+                "endLine": 56,
+                "startOffset": 8,
+                "endOffset": 10
+              },
+              "msg": "+2 (incl 1 for nesting)",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/traceability/service.py",
+              "textRange": {
+                "startLine": 58,
+                "endLine": 58,
+                "startOffset": 8,
+                "endOffset": 10
+              },
+              "msg": "+2 (incl 1 for nesting)",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/traceability/service.py",
+              "textRange": {
+                "startLine": 60,
+                "endLine": 60,
+                "startOffset": 4,
+                "endOffset": 8
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/traceability/service.py",
+              "textRange": {
+                "startLine": 62,
+                "endLine": 62,
+                "startOffset": 4,
+                "endOffset": 8
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/traceability/service.py",
+              "textRange": {
+                "startLine": 64,
+                "endLine": 64,
+                "startOffset": 4,
+                "endOffset": 8
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/traceability/service.py",
+              "textRange": {
+                "startLine": 66,
+                "endLine": 66,
+                "startOffset": 6,
+                "endOffset": 8
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/traceability/service.py",
+              "textRange": {
+                "startLine": 65,
+                "endLine": 65,
+                "startOffset": 44,
+                "endOffset": 47
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        }
+      ],
+      "status": "OPEN",
+      "message": "Refactor this function to reduce its Cognitive Complexity from 19 to the 15 allowed.",
+      "effort": "9min",
+      "debt": "9min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "brain-overload"
+      ],
+      "creationDate": "2026-12-11T14:54:09+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "FOCUSED",
+      "cleanCodeAttributeCategory": "ADAPTABLE",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "39b8b741-28c1-4e35-8151-929779f6657c",
+      "rule": "typescript:S3776",
+      "severity": "CRITICAL",
+      "component": "PSMR-FORO:frontend/src/features/tasks/TasksView.tsx",
+      "project": "PSMR-FORO",
+      "line": 84,
+      "hash": "cce8a6acec0557704fcccd497277495f",
+      "textRange": {
+        "startLine": 84,
+        "endLine": 84,
+        "startOffset": 17,
+        "endOffset": 29
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:frontend/src/features/tasks/TasksView.tsx",
+              "textRange": {
+                "startLine": 92,
+                "endLine": 92,
+                "startOffset": 43,
+                "endOffset": 44
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:frontend/src/features/tasks/TasksView.tsx",
+              "textRange": {
+                "startLine": 97,
+                "endLine": 97,
+                "startOffset": 6,
+                "endOffset": 8
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:frontend/src/features/tasks/TasksView.tsx",
+              "textRange": {
+                "startLine": 102,
+                "endLine": 102,
+                "startOffset": 70,
+                "endOffset": 71
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:frontend/src/features/tasks/TasksView.tsx",
+              "textRange": {
+                "startLine": 103,
+                "endLine": 103,
+                "startOffset": 37,
+                "endOffset": 38
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:frontend/src/features/tasks/TasksView.tsx",
+              "textRange": {
+                "startLine": 105,
+                "endLine": 105,
+                "startOffset": 6,
+                "endOffset": 8
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:frontend/src/features/tasks/TasksView.tsx",
+              "textRange": {
+                "startLine": 106,
+                "endLine": 106,
+                "startOffset": 6,
+                "endOffset": 8
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:frontend/src/features/tasks/TasksView.tsx",
+              "textRange": {
+                "startLine": 114,
+                "endLine": 114,
+                "startOffset": 6,
+                "endOffset": 8
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:frontend/src/features/tasks/TasksView.tsx",
+              "textRange": {
+                "startLine": 119,
+                "endLine": 119,
+                "startOffset": 6,
+                "endOffset": 11
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:frontend/src/features/tasks/TasksView.tsx",
+              "textRange": {
+                "startLine": 122,
+                "endLine": 122,
+                "startOffset": 6,
+                "endOffset": 8
+              },
+              "msg": "+2 (incl. 1 for nesting)",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:frontend/src/features/tasks/TasksView.tsx",
+              "textRange": {
+                "startLine": 122,
+                "endLine": 122,
+                "startOffset": 28,
+                "endOffset": 30
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:frontend/src/features/tasks/TasksView.tsx",
+              "textRange": {
+                "startLine": 127,
+                "endLine": 127,
+                "startOffset": 6,
+                "endOffset": 8
+              },
+              "msg": "+2 (incl. 1 for nesting)",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:frontend/src/features/tasks/TasksView.tsx",
+              "textRange": {
+                "startLine": 127,
+                "endLine": 127,
+                "startOffset": 28,
+                "endOffset": 30
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:frontend/src/features/tasks/TasksView.tsx",
+              "textRange": {
+                "startLine": 132,
+                "endLine": 132,
+                "startOffset": 10,
+                "endOffset": 15
+              },
+              "msg": "+3 (incl. 2 for nesting)",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:frontend/src/features/tasks/TasksView.tsx",
+              "textRange": {
+                "startLine": 137,
+                "endLine": 137,
+                "startOffset": 6,
+                "endOffset": 8
+              },
+              "msg": "+2 (incl. 1 for nesting)",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:frontend/src/features/tasks/TasksView.tsx",
+              "textRange": {
+                "startLine": 137,
+                "endLine": 137,
+                "startOffset": 28,
+                "endOffset": 30
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        }
+      ],
+      "status": "OPEN",
+      "message": "Refactor this function to reduce its Cognitive Complexity from 20 to the 15 allowed.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "brain-overload",
+        "editable-source"
+      ],
+      "creationDate": "2026-12-11T14:52:26+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "FOCUSED",
+      "cleanCodeAttributeCategory": "ADAPTABLE",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "f685e157-e5df-465c-857d-075d2df983fc",
+      "rule": "typescript:S5906",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/tests/TasksView.test.tsx",
+      "project": "PSMR-FORO",
+      "line": 127,
+      "hash": "6b1264f1330f28a8ec6855483d31a90c",
+      "textRange": {
+        "startLine": 127,
+        "endLine": 127,
+        "startOffset": 2,
+        "endOffset": 36
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Prefer \"expect(sessionStorage).toHaveLength(status === 503 ? 1 : 0)\" over this generic assertion for better reporting; it works on any object with a numeric length property.",
+      "effort": "1min",
+      "debt": "1min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "chai",
+        "tests",
+        "playwright",
+        "vitest",
+        "jest",
+        "cypress"
+      ],
+      "creationDate": "2026-12-11T14:52:26+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": true,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "2c946f11-550e-4d23-b44e-e439ada9899a",
+      "rule": "typescript:S5906",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/tests/TasksView.test.tsx",
+      "project": "PSMR-FORO",
+      "line": 106,
+      "hash": "59fb4e2e76f5ba22103be26117de66e0",
+      "textRange": {
+        "startLine": 106,
+        "endLine": 106,
+        "startOffset": 2,
+        "endOffset": 36
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Prefer \"expect(sessionStorage).toHaveLength(0)\" over this generic assertion for better reporting; it works on any object with a numeric length property.",
+      "effort": "1min",
+      "debt": "1min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "chai",
+        "tests",
+        "playwright",
+        "vitest",
+        "jest",
+        "cypress"
+      ],
+      "creationDate": "2026-12-11T14:41:43+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": true,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "54e9b4ac-6a49-4b1f-bf7c-88dfd2164aae",
+      "rule": "python:S9073",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/unit/test_task_service.py",
+      "project": "PSMR-FORO",
+      "line": 95,
+      "hash": "94f3c0ffb1fd9f41949858e0af280d19",
+      "textRange": {
+        "startLine": 95,
+        "endLine": 95,
+        "startOffset": 4,
+        "endOffset": 52
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Split this composite assertion into separate assertions.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "n.toledo04@ufromail.cl",
+      "tags": [
+        "pytest"
+      ],
+      "creationDate": "2026-12-11T03:45:12+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "5be30705-357d-47da-9aed-8a05b42ec4c5",
+      "rule": "python:S9073",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/unit/test_task_service.py",
+      "project": "PSMR-FORO",
+      "line": 99,
+      "hash": "3c595778b0154da58c8ff841e760b369",
+      "textRange": {
+        "startLine": 99,
+        "endLine": 99,
+        "startOffset": 4,
+        "endOffset": 61
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Split this composite assertion into separate assertions.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "n.toledo04@ufromail.cl",
+      "tags": [
+        "pytest"
+      ],
+      "creationDate": "2026-12-11T03:45:12+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "161627b8-72f8-4343-8214-2f4b9d4b2c99",
+      "rule": "python:S9073",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/unit/test_task_service.py",
+      "project": "PSMR-FORO",
+      "line": 115,
+      "hash": "94f3c0ffb1fd9f41949858e0af280d19",
+      "textRange": {
+        "startLine": 115,
+        "endLine": 115,
+        "startOffset": 4,
+        "endOffset": 52
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Split this composite assertion into separate assertions.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "n.toledo04@ufromail.cl",
+      "tags": [
+        "pytest"
+      ],
+      "creationDate": "2026-12-11T03:45:12+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "554fef4f-16cb-498a-9186-6de05ae01b89",
+      "rule": "python:S5778",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/unit/test_records_intake_service.py",
+      "project": "PSMR-FORO",
+      "line": 201,
+      "hash": "6cf207b8ab5badef81f2d17a9cd4b43e",
+      "textRange": {
+        "startLine": 201,
+        "endLine": 201,
+        "startOffset": 4,
+        "endOffset": 33
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/tests/unit/test_records_intake_service.py",
+              "textRange": {
+                "startLine": 202,
+                "endLine": 202,
+                "startOffset": 8,
+                "endOffset": 86
+              },
+              "msg": "Invocation possibly throwing an exception.",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/tests/unit/test_records_intake_service.py",
+              "textRange": {
+                "startLine": 202,
+                "endLine": 202,
+                "startOffset": 46,
+                "endOffset": 64
+              },
+              "msg": "Invocation possibly throwing an exception.",
+              "msgFormattings": []
+            }
+          ]
+        }
+      ],
+      "status": "OPEN",
+      "message": "Refactor this exception test to have only one invocation possibly throwing an exception.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "n.toledo04@ufromail.cl",
+      "tags": [
+        "tests",
+        "pytest",
+        "unittest"
+      ],
+      "creationDate": "2026-12-11T03:42:43+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "f935c3d3-3776-434c-868d-f96fc5ba457b",
+      "rule": "python:S1192",
+      "severity": "CRITICAL",
+      "component": "PSMR-FORO:backend/app/records/domain.py",
+      "project": "PSMR-FORO",
+      "line": 221,
+      "hash": "44085df4da82a5ec6a21b5e2e3cb4703",
+      "textRange": {
+        "startLine": 221,
+        "endLine": 221,
+        "startOffset": 19,
+        "endOffset": 30
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/records/domain.py",
+              "textRange": {
+                "startLine": 225,
+                "endLine": 225,
+                "startOffset": 19,
+                "endOffset": 30
+              },
+              "msg": "Duplication",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/records/domain.py",
+              "textRange": {
+                "startLine": 229,
+                "endLine": 229,
+                "startOffset": 20,
+                "endOffset": 31
+              },
+              "msg": "Duplication",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/records/domain.py",
+              "textRange": {
+                "startLine": 233,
+                "endLine": 233,
+                "startOffset": 4,
+                "endOffset": 15
+              },
+              "msg": "Duplication",
+              "msgFormattings": []
+            }
+          ]
+        }
+      ],
+      "status": "OPEN",
+      "message": "Define a constant instead of duplicating this literal \"Dirección\" 4 times.",
+      "effort": "8min",
+      "debt": "8min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "design"
+      ],
+      "creationDate": "2026-12-11T02:02:22+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "DISTINCT",
+      "cleanCodeAttributeCategory": "ADAPTABLE",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "5662adb9-3fdd-46bc-a28d-521b266a6138",
+      "rule": "typescript:S1874",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/traceability/TraceView.tsx",
+      "project": "PSMR-FORO",
+      "line": 2,
+      "hash": "43427c4ac41febd5eec6db43490cb25b",
+      "textRange": {
+        "startLine": 2,
+        "endLine": 2,
+        "startOffset": 14,
+        "endOffset": 23
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "'FormEvent' is deprecated.",
+      "effort": "15min",
+      "debt": "15min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "cwe",
+        "type-dependent",
+        "obsolete"
+      ],
+      "creationDate": "2026-12-11T01:51:07+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "35ec0b6e-d8dd-4712-a1b9-b8441acba5eb",
+      "rule": "typescript:S6759",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/traceability/TraceView.tsx",
+      "project": "PSMR-FORO",
+      "line": 25,
+      "hash": "7a5216abec690d727b1f00238cc8306b",
+      "textRange": {
+        "startLine": 25,
+        "endLine": 25,
+        "startOffset": 19,
+        "endOffset": 55
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Mark the props of the component as read-only.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "type-dependent",
+        "react"
+      ],
+      "creationDate": "2026-12-11T01:51:07+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": true,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "2a016cb2-fb46-43e4-853f-f3dea76ed1b9",
+      "rule": "typescript:S6759",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/traceability/TraceView.tsx",
+      "project": "PSMR-FORO",
+      "line": 52,
+      "hash": "87e48296adb8c5c9c004f3e02e8bddc8",
+      "textRange": {
+        "startLine": 52,
+        "endLine": 52,
+        "startOffset": 26,
+        "endOffset": 59
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Mark the props of the component as read-only.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "type-dependent",
+        "react"
+      ],
+      "creationDate": "2026-12-11T01:51:07+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": true,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "0f26dde9-9f90-4359-a183-9308413e5df9",
+      "rule": "typescript:S7718",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/traceability/TraceView.tsx",
+      "project": "PSMR-FORO",
+      "line": 65,
+      "hash": "f96b4ca27b11abc056e4d54635f67760",
+      "textRange": {
+        "startLine": 65,
+        "endLine": 65,
+        "startOffset": 14,
+        "endOffset": 30
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "The catch parameter `failure` should be named `error_`.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "convention",
+        "error-handling",
+        "editable-source"
+      ],
+      "creationDate": "2026-12-11T01:51:07+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": true,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "8d642633-b5a1-493a-a3db-9cc7c819506d",
+      "rule": "typescript:S7718",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/traceability/TraceView.tsx",
+      "project": "PSMR-FORO",
+      "line": 69,
+      "hash": "f96b4ca27b11abc056e4d54635f67760",
+      "textRange": {
+        "startLine": 69,
+        "endLine": 69,
+        "startOffset": 16,
+        "endOffset": 32
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "The catch parameter `failure` should be named `error_`.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "convention",
+        "error-handling",
+        "editable-source"
+      ],
+      "creationDate": "2026-12-11T01:51:07+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": true,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "e3d065c2-35c8-483f-a568-546223d61199",
+      "rule": "typescript:S3358",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:frontend/src/features/traceability/TraceView.tsx",
+      "project": "PSMR-FORO",
+      "line": 79,
+      "hash": "4aa5f6f22007bb2708ee5d25fa2a8245",
+      "textRange": {
+        "startLine": 79,
+        "endLine": 79,
+        "startOffset": 62,
+        "endOffset": 92
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Extract this nested ternary operation into an independent statement.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "editable-source",
+        "confusing"
+      ],
+      "creationDate": "2026-12-11T01:51:07+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "78235e95-29ab-4b0a-8b1f-694215dcf833",
+      "rule": "typescript:S7718",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/traceability/TraceView.tsx",
+      "project": "PSMR-FORO",
+      "line": 85,
+      "hash": "608771ba11176c6bc5ac47eb12e9a408",
+      "textRange": {
+        "startLine": 85,
+        "endLine": 85,
+        "startOffset": 13,
+        "endOffset": 20
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "The catch parameter `failure` should be named `error_`.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "convention",
+        "error-handling",
+        "editable-source"
+      ],
+      "creationDate": "2026-12-11T01:51:07+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": true,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "6045eec3-b485-43f7-98db-d0a9d6c4c2a9",
+      "rule": "typescript:S1874",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/traceability/TraceView.tsx",
+      "project": "PSMR-FORO",
+      "line": 94,
+      "hash": "bc857cb6f8c1ed8b0ae5cc1dc896ef1b",
+      "textRange": {
+        "startLine": 94,
+        "endLine": 94,
+        "startOffset": 30,
+        "endOffset": 56
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "'FormEvent' is deprecated.",
+      "effort": "15min",
+      "debt": "15min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "cwe",
+        "type-dependent",
+        "obsolete"
+      ],
+      "creationDate": "2026-12-11T01:51:07+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "43f49057-3ee4-4e5a-9526-acda8d5092df",
+      "rule": "typescript:S6551",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/traceability/TraceView.tsx",
+      "project": "PSMR-FORO",
+      "line": 98,
+      "hash": "6ddbe7dc10359c0120d4b76b0ac0ba32",
+      "textRange": {
+        "startLine": 98,
+        "endLine": 98,
+        "startOffset": 27,
+        "endOffset": 32
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "'input' may use Object's default stringification format ('[object Object]') when stringified.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "string",
+        "type-dependent",
+        "object"
+      ],
+      "creationDate": "2026-12-11T01:51:07+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "13eb72f9-a0ed-49e3-8d34-76ef4d6e136b",
+      "rule": "typescript:S1874",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/traceability/TraceView.tsx",
+      "project": "PSMR-FORO",
+      "line": 104,
+      "hash": "ad32ec0c71b8d839349a1c13748cdc12",
+      "textRange": {
+        "startLine": 104,
+        "endLine": 104,
+        "startOffset": 31,
+        "endOffset": 57
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "'FormEvent' is deprecated.",
+      "effort": "15min",
+      "debt": "15min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "cwe",
+        "type-dependent",
+        "obsolete"
+      ],
+      "creationDate": "2026-12-11T01:51:07+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "8611f813-2cbb-4d51-a92e-3cd41864b869",
+      "rule": "typescript:S6551",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/traceability/TraceView.tsx",
+      "project": "PSMR-FORO",
+      "line": 107,
+      "hash": "0a7693c27d921eb9b255315e1f5fcf6b",
+      "textRange": {
+        "startLine": 107,
+        "endLine": 107,
+        "startOffset": 43,
+        "endOffset": 50
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "'subject' may use Object's default stringification format ('[object Object]') when stringified.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "string",
+        "type-dependent",
+        "object"
+      ],
+      "creationDate": "2026-12-11T01:51:07+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "dccb45e3-92be-46f4-af7f-50ff8dbdb8f0",
+      "rule": "typescript:S1874",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/tasks/TasksView.tsx",
+      "project": "PSMR-FORO",
+      "line": 85,
+      "hash": "20e655840001badb149f74e284f8c807",
+      "textRange": {
+        "startLine": 85,
+        "endLine": 85,
+        "startOffset": 11,
+        "endOffset": 37
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "'FormEvent' is deprecated.",
+      "effort": "15min",
+      "debt": "15min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "cwe",
+        "type-dependent",
+        "obsolete"
+      ],
+      "creationDate": "2026-12-11T01:42:34+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "1ba22556-1045-4ed4-aee4-92fdd9c0679c",
+      "rule": "python:S1192",
+      "severity": "CRITICAL",
+      "component": "PSMR-FORO:backend/app/tasks/domain.py",
+      "project": "PSMR-FORO",
+      "line": 11,
+      "hash": "8395f2d59f2debeea0da38b75c3a9006",
+      "textRange": {
+        "startLine": 11,
+        "endLine": 11,
+        "startOffset": 20,
+        "endOffset": 30
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/tasks/domain.py",
+              "textRange": {
+                "startLine": 68,
+                "endLine": 68,
+                "startOffset": 70,
+                "endOffset": 80
+              },
+              "msg": "Duplication",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/tasks/domain.py",
+              "textRange": {
+                "startLine": 74,
+                "endLine": 74,
+                "startOffset": 15,
+                "endOffset": 25
+              },
+              "msg": "Duplication",
+              "msgFormattings": []
+            }
+          ]
+        }
+      ],
+      "status": "OPEN",
+      "message": "Define a constant instead of duplicating this literal \"En curso\" 3 times.",
+      "effort": "6min",
+      "debt": "6min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "design"
+      ],
+      "creationDate": "2026-12-11T01:38:48+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "DISTINCT",
+      "cleanCodeAttributeCategory": "ADAPTABLE",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "d74b4678-223c-4e45-a893-eb8a38073a1c",
+      "rule": "python:S1192",
+      "severity": "CRITICAL",
+      "component": "PSMR-FORO:backend/app/tasks/domain.py",
+      "project": "PSMR-FORO",
+      "line": 11,
+      "hash": "8395f2d59f2debeea0da38b75c3a9006",
+      "textRange": {
+        "startLine": 11,
+        "endLine": 11,
+        "startOffset": 32,
+        "endOffset": 55
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/tasks/domain.py",
+              "textRange": {
+                "startLine": 68,
+                "endLine": 68,
+                "startOffset": 17,
+                "endOffset": 40
+              },
+              "msg": "Duplication",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/tasks/domain.py",
+              "textRange": {
+                "startLine": 71,
+                "endLine": 71,
+                "startOffset": 41,
+                "endOffset": 64
+              },
+              "msg": "Duplication",
+              "msgFormattings": []
+            }
+          ]
+        }
+      ],
+      "status": "OPEN",
+      "message": "Define a constant instead of duplicating this literal \"Pendiente de revisión\" 3 times.",
+      "effort": "6min",
+      "debt": "6min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "design"
+      ],
+      "creationDate": "2026-12-11T01:38:48+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "DISTINCT",
+      "cleanCodeAttributeCategory": "ADAPTABLE",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "38fdec9f-ab9b-43b4-993d-ee21f168230a",
+      "rule": "python:S3776",
+      "severity": "CRITICAL",
+      "component": "PSMR-FORO:backend/app/tasks/service.py",
+      "project": "PSMR-FORO",
+      "line": 30,
+      "hash": "06a059771acec9bb2b6e2cd8894d7e5e",
+      "textRange": {
+        "startLine": 30,
+        "endLine": 30,
+        "startOffset": 4,
+        "endOffset": 10
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/tasks/service.py",
+              "textRange": {
+                "startLine": 32,
+                "endLine": 32,
+                "startOffset": 4,
+                "endOffset": 6
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/tasks/service.py",
+              "textRange": {
+                "startLine": 44,
+                "endLine": 44,
+                "startOffset": 4,
+                "endOffset": 6
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/tasks/service.py",
+              "textRange": {
+                "startLine": 48,
+                "endLine": 48,
+                "startOffset": 4,
+                "endOffset": 6
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/tasks/service.py",
+              "textRange": {
+                "startLine": 48,
+                "endLine": 48,
+                "startOffset": 23,
+                "endOffset": 25
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/tasks/service.py",
+              "textRange": {
+                "startLine": 51,
+                "endLine": 51,
+                "startOffset": 4,
+                "endOffset": 6
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/tasks/service.py",
+              "textRange": {
+                "startLine": 56,
+                "endLine": 56,
+                "startOffset": 4,
+                "endOffset": 6
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/tasks/service.py",
+              "textRange": {
+                "startLine": 59,
+                "endLine": 59,
+                "startOffset": 4,
+                "endOffset": 6
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/tasks/service.py",
+              "textRange": {
+                "startLine": 59,
+                "endLine": 59,
+                "startOffset": 35,
+                "endOffset": 38
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/tasks/service.py",
+              "textRange": {
+                "startLine": 60,
+                "endLine": 60,
+                "startOffset": 8,
+                "endOffset": 10
+              },
+              "msg": "+2 (incl 1 for nesting)",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/tasks/service.py",
+              "textRange": {
+                "startLine": 63,
+                "endLine": 63,
+                "startOffset": 4,
+                "endOffset": 8
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/tasks/service.py",
+              "textRange": {
+                "startLine": 65,
+                "endLine": 65,
+                "startOffset": 8,
+                "endOffset": 10
+              },
+              "msg": "+2 (incl 1 for nesting)",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/tasks/service.py",
+              "textRange": {
+                "startLine": 69,
+                "endLine": 69,
+                "startOffset": 12,
+                "endOffset": 14
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/tasks/service.py",
+              "textRange": {
+                "startLine": 77,
+                "endLine": 77,
+                "startOffset": 4,
+                "endOffset": 8
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/tasks/service.py",
+              "textRange": {
+                "startLine": 83,
+                "endLine": 83,
+                "startOffset": 4,
+                "endOffset": 6
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/tasks/service.py",
+              "textRange": {
+                "startLine": 84,
+                "endLine": 84,
+                "startOffset": 8,
+                "endOffset": 10
+              },
+              "msg": "+2 (incl 1 for nesting)",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/tasks/service.py",
+              "textRange": {
+                "startLine": 84,
+                "endLine": 84,
+                "startOffset": 44,
+                "endOffset": 46
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/tasks/service.py",
+              "textRange": {
+                "startLine": 91,
+                "endLine": 91,
+                "startOffset": 25,
+                "endOffset": 27
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/tasks/service.py",
+              "textRange": {
+                "startLine": 93,
+                "endLine": 93,
+                "startOffset": 53,
+                "endOffset": 56
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/tasks/service.py",
+              "textRange": {
+                "startLine": 95,
+                "endLine": 95,
+                "startOffset": 53,
+                "endOffset": 55
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        }
+      ],
+      "status": "OPEN",
+      "message": "Refactor this function to reduce its Cognitive Complexity from 22 to the 15 allowed.",
+      "effort": "12min",
+      "debt": "12min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "brain-overload"
+      ],
+      "creationDate": "2026-12-11T01:38:48+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "FOCUSED",
+      "cleanCodeAttributeCategory": "ADAPTABLE",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "eeb611cc-b33c-4f72-9666-e9747f3fe0d2",
+      "rule": "typescript:S1874",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/records/VersionEditor.tsx",
+      "project": "PSMR-FORO",
+      "line": 2,
+      "hash": "43427c4ac41febd5eec6db43490cb25b",
+      "textRange": {
+        "startLine": 2,
+        "endLine": 2,
+        "startOffset": 14,
+        "endOffset": 23
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "'FormEvent' is deprecated.",
+      "effort": "15min",
+      "debt": "15min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "cwe",
+        "type-dependent",
+        "obsolete"
+      ],
+      "creationDate": "2026-12-11T01:33:50+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "2d35fd7c-e0c6-4a65-a612-33f64c32e747",
+      "rule": "typescript:S6759",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/records/VersionEditor.tsx",
+      "project": "PSMR-FORO",
+      "line": 27,
+      "hash": "f71ca8bac5dcfaa97ccfe8066616bdf8",
+      "textRange": {
+        "startLine": 27,
+        "endLine": 29,
+        "startOffset": 18,
+        "endOffset": 1
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Mark the props of the component as read-only.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "type-dependent",
+        "react"
+      ],
+      "creationDate": "2026-12-11T01:33:50+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": true,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "3540be58-fc71-4af1-8ee8-d508e46cc8e1",
+      "rule": "typescript:S1874",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/records/VersionEditor.tsx",
+      "project": "PSMR-FORO",
+      "line": 35,
+      "hash": "d14c9f069c8d0688cb3d83326a2438bb",
+      "textRange": {
+        "startLine": 35,
+        "endLine": 35,
+        "startOffset": 25,
+        "endOffset": 51
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "'FormEvent' is deprecated.",
+      "effort": "15min",
+      "debt": "15min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "cwe",
+        "type-dependent",
+        "obsolete"
+      ],
+      "creationDate": "2026-12-11T01:33:50+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "abd8f1b6-d693-4a94-a137-d7a273513dda",
+      "rule": "typescript:S6551",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/records/VersionEditor.tsx",
+      "project": "PSMR-FORO",
+      "line": 39,
+      "hash": "e6fe49d4196ae558f34f0083e0f912a6",
+      "textRange": {
+        "startLine": 39,
+        "endLine": 39,
+        "startOffset": 48,
+        "endOffset": 68
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "'data.get(name) ?? ''' may use Object's default stringification format ('[object Object]') when stringified.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "string",
+        "type-dependent",
+        "object"
+      ],
+      "creationDate": "2026-12-11T01:33:50+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "ff4bdb2e-b425-49c4-92bf-46d0e98ffcbf",
+      "rule": "typescript:S6772",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:frontend/src/features/records/VersionEditor.tsx",
+      "project": "PSMR-FORO",
+      "line": 76,
+      "hash": "aa8aefee0d2ef8b7d27dbb24b7426318",
+      "textRange": {
+        "startLine": 76,
+        "endLine": 76,
+        "startOffset": 0,
+        "endOffset": 113
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Ambiguous spacing before next element textarea",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "react"
+      ],
+      "creationDate": "2026-12-11T01:33:50+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "FORMATTED",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "LOW"
+        },
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "0b8c49df-be4d-4959-ac73-5e948762ae4b",
+      "rule": "typescript:S6759",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/records/VersionEditor.tsx",
+      "project": "PSMR-FORO",
+      "line": 91,
+      "hash": "b1ea6cf57218d358a107fa575578bddb",
+      "textRange": {
+        "startLine": 91,
+        "endLine": 91,
+        "startOffset": 30,
+        "endOffset": 66
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Mark the props of the component as read-only.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "type-dependent",
+        "react"
+      ],
+      "creationDate": "2026-12-11T01:33:50+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": true,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "eb071f78-0ccc-4384-bbfd-500515381f17",
+      "rule": "typescript:S7718",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/records/VersionEditor.tsx",
+      "project": "PSMR-FORO",
+      "line": 106,
+      "hash": "f96b4ca27b11abc056e4d54635f67760",
+      "textRange": {
+        "startLine": 106,
+        "endLine": 106,
+        "startOffset": 14,
+        "endOffset": 30
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "The catch parameter `failure` should be named `error_`.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "convention",
+        "error-handling",
+        "editable-source"
+      ],
+      "creationDate": "2026-12-11T01:33:50+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": true,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "65cb0c7c-9564-4c60-8b56-17da7a228bc2",
+      "rule": "typescript:S7718",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/records/VersionEditor.tsx",
+      "project": "PSMR-FORO",
+      "line": 120,
+      "hash": "608771ba11176c6bc5ac47eb12e9a408",
+      "textRange": {
+        "startLine": 120,
+        "endLine": 120,
+        "startOffset": 13,
+        "endOffset": 20
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "The catch parameter `failure` should be named `error_`.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "convention",
+        "error-handling",
+        "editable-source"
+      ],
+      "creationDate": "2026-12-11T01:33:50+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": true,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "59d9cc17-900e-4698-89d7-2ee99ed95563",
+      "rule": "typescript:S6819",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:frontend/src/features/records/VersionEditor.tsx",
+      "project": "PSMR-FORO",
+      "line": 139,
+      "hash": "a66d77c100c54ad11b4fd87855e3d66f",
+      "textRange": {
+        "startLine": 139,
+        "endLine": 139,
+        "startOffset": 17,
+        "endOffset": 34
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Use <output> instead of the \"status\" role to ensure accessibility across all devices.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "accessibility",
+        "react"
+      ],
+      "creationDate": "2026-12-11T01:33:50+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "f69c5d9c-9850-4fba-b430-f328a3e9e86c",
+      "rule": "typescript:S7718",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/records/VersionEditor.tsx",
+      "project": "PSMR-FORO",
+      "line": 154,
+      "hash": "f96b4ca27b11abc056e4d54635f67760",
+      "textRange": {
+        "startLine": 154,
+        "endLine": 154,
+        "startOffset": 14,
+        "endOffset": 30
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "The catch parameter `failure` should be named `error_`.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "convention",
+        "error-handling",
+        "editable-source"
+      ],
+      "creationDate": "2026-12-11T01:33:50+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": true,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "61acb134-be23-4521-9907-22ac5517bd03",
+      "rule": "typescript:S1874",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/records/VersionEditor.tsx",
+      "project": "PSMR-FORO",
+      "line": 158,
+      "hash": "7b0328f518bfa6eaf4a2f6bafdbeb061",
+      "textRange": {
+        "startLine": 158,
+        "endLine": 158,
+        "startOffset": 31,
+        "endOffset": 57
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "'FormEvent' is deprecated.",
+      "effort": "15min",
+      "debt": "15min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "cwe",
+        "type-dependent",
+        "obsolete"
+      ],
+      "creationDate": "2026-12-11T01:33:50+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "346543af-8cce-4e46-ae7f-5659ba45429c",
+      "rule": "typescript:S7718",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/records/VersionEditor.tsx",
+      "project": "PSMR-FORO",
+      "line": 168,
+      "hash": "608771ba11176c6bc5ac47eb12e9a408",
+      "textRange": {
+        "startLine": 168,
+        "endLine": 168,
+        "startOffset": 13,
+        "endOffset": 20
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "The catch parameter `failure` should be named `error_`.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "convention",
+        "error-handling",
+        "editable-source"
+      ],
+      "creationDate": "2026-12-11T01:33:50+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": true,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "c3ffd28b-cd8c-45c1-b03e-ad322346c93e",
+      "rule": "python:S3776",
+      "severity": "CRITICAL",
+      "component": "PSMR-FORO:backend/app/records/version_content.py",
+      "project": "PSMR-FORO",
+      "line": 4,
+      "hash": "1747f49445bbd879fa6c4c0039c7a865",
+      "textRange": {
+        "startLine": 4,
+        "endLine": 4,
+        "startOffset": 4,
+        "endOffset": 17
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/records/version_content.py",
+              "textRange": {
+                "startLine": 7,
+                "endLine": 7,
+                "startOffset": 4,
+                "endOffset": 6
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/records/version_content.py",
+              "textRange": {
+                "startLine": 8,
+                "endLine": 8,
+                "startOffset": 8,
+                "endOffset": 10
+              },
+              "msg": "+2 (incl 1 for nesting)",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/records/version_content.py",
+              "textRange": {
+                "startLine": 8,
+                "endLine": 8,
+                "startOffset": 37,
+                "endOffset": 39
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/records/version_content.py",
+              "textRange": {
+                "startLine": 14,
+                "endLine": 14,
+                "startOffset": 4,
+                "endOffset": 8
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/records/version_content.py",
+              "textRange": {
+                "startLine": 15,
+                "endLine": 15,
+                "startOffset": 8,
+                "endOffset": 10
+              },
+              "msg": "+2 (incl 1 for nesting)",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/records/version_content.py",
+              "textRange": {
+                "startLine": 19,
+                "endLine": 19,
+                "startOffset": 4,
+                "endOffset": 8
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/records/version_content.py",
+              "textRange": {
+                "startLine": 23,
+                "endLine": 23,
+                "startOffset": 4,
+                "endOffset": 8
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/records/version_content.py",
+              "textRange": {
+                "startLine": 26,
+                "endLine": 26,
+                "startOffset": 4,
+                "endOffset": 7
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/records/version_content.py",
+              "textRange": {
+                "startLine": 30,
+                "endLine": 30,
+                "startOffset": 8,
+                "endOffset": 10
+              },
+              "msg": "+2 (incl 1 for nesting)",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/records/version_content.py",
+              "textRange": {
+                "startLine": 31,
+                "endLine": 31,
+                "startOffset": 12,
+                "endOffset": 14
+              },
+              "msg": "+3 (incl 2 for nesting)",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/records/version_content.py",
+              "textRange": {
+                "startLine": 35,
+                "endLine": 35,
+                "startOffset": 8,
+                "endOffset": 12
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        }
+      ],
+      "status": "OPEN",
+      "message": "Refactor this function to reduce its Cognitive Complexity from 16 to the 15 allowed.",
+      "effort": "6min",
+      "debt": "6min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "brain-overload"
+      ],
+      "creationDate": "2026-12-11T01:29:58+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "FOCUSED",
+      "cleanCodeAttributeCategory": "ADAPTABLE",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "38a34c48-b3f3-468e-87af-2473db97daaa",
+      "rule": "python:S1192",
+      "severity": "CRITICAL",
+      "component": "PSMR-FORO:backend/app/records/version_service.py",
+      "project": "PSMR-FORO",
+      "line": 20,
+      "hash": "9327476cf02341e526ee14fe8d5de019",
+      "textRange": {
+        "startLine": 20,
+        "endLine": 20,
+        "startOffset": 23,
+        "endOffset": 45
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/records/version_service.py",
+              "textRange": {
+                "startLine": 25,
+                "endLine": 25,
+                "startOffset": 23,
+                "endOffset": 45
+              },
+              "msg": "Duplication",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/records/version_service.py",
+              "textRange": {
+                "startLine": 28,
+                "endLine": 28,
+                "startOffset": 27,
+                "endOffset": 49
+              },
+              "msg": "Duplication",
+              "msgFormattings": []
+            }
+          ]
+        }
+      ],
+      "status": "OPEN",
+      "message": "Define a constant instead of duplicating this literal \"La versión no existe\" 3 times.",
+      "effort": "6min",
+      "debt": "6min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "design"
+      ],
+      "creationDate": "2026-12-11T01:29:58+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "DISTINCT",
+      "cleanCodeAttributeCategory": "ADAPTABLE",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "d8233d99-c010-4258-8e92-e4ab2589a7fc",
+      "rule": "python:S9073",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/integration/test_version_work.py",
+      "project": "PSMR-FORO",
+      "line": 76,
+      "hash": "2826b89377ccf05e85861cdf65474bcf",
+      "textRange": {
+        "startLine": 76,
+        "endLine": 79,
+        "startOffset": 8,
+        "endOffset": 9
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Split this composite assertion into separate assertions.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "pytest"
+      ],
+      "creationDate": "2026-12-11T01:27:57+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "09afe820-3f0b-48bf-b9e7-d27362076af6",
+      "rule": "typescript:S6759",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/app/App.tsx",
+      "project": "PSMR-FORO",
+      "line": 50,
+      "hash": "e1ab8fc44041eb166b74068615f69cc2",
+      "textRange": {
+        "startLine": 50,
+        "endLine": 50,
+        "startOffset": 23,
+        "endOffset": 56
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Mark the props of the component as read-only.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "type-dependent",
+        "react"
+      ],
+      "creationDate": "2026-12-11T01:25:56+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": true,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "4734f496-9ce3-47be-88f7-79962f6ea3f1",
+      "rule": "typescript:S1874",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/tasks/AssignmentForm.tsx",
+      "project": "PSMR-FORO",
+      "line": 2,
+      "hash": "43427c4ac41febd5eec6db43490cb25b",
+      "textRange": {
+        "startLine": 2,
+        "endLine": 2,
+        "startOffset": 14,
+        "endOffset": 23
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "'FormEvent' is deprecated.",
+      "effort": "15min",
+      "debt": "15min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "cwe",
+        "type-dependent",
+        "obsolete"
+      ],
+      "creationDate": "2026-12-11T01:25:56+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "0d48cd1c-e58f-4b38-85c5-6a58c5d3f5f9",
+      "rule": "typescript:S6759",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/tasks/AssignmentForm.tsx",
+      "project": "PSMR-FORO",
+      "line": 11,
+      "hash": "b9560277bf38e27aef20c5803ebcc783",
+      "textRange": {
+        "startLine": 11,
+        "endLine": 11,
+        "startOffset": 31,
+        "endOffset": 110
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Mark the props of the component as read-only.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "type-dependent",
+        "react"
+      ],
+      "creationDate": "2026-12-11T01:25:56+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": true,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "272449e8-623a-4db7-b32a-7e2ffa6e028c",
+      "rule": "typescript:S7718",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/tasks/AssignmentForm.tsx",
+      "project": "PSMR-FORO",
+      "line": 27,
+      "hash": "f96b4ca27b11abc056e4d54635f67760",
+      "textRange": {
+        "startLine": 27,
+        "endLine": 27,
+        "startOffset": 14,
+        "endOffset": 30
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "The catch parameter `failure` should be named `error_`.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "convention",
+        "error-handling",
+        "editable-source"
+      ],
+      "creationDate": "2026-12-11T01:25:56+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": true,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "699823b3-0ac3-4815-8c65-7130f3450849",
+      "rule": "typescript:S7718",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/tasks/AssignmentForm.tsx",
+      "project": "PSMR-FORO",
+      "line": 37,
+      "hash": "f96b4ca27b11abc056e4d54635f67760",
+      "textRange": {
+        "startLine": 37,
+        "endLine": 37,
+        "startOffset": 14,
+        "endOffset": 30
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "The catch parameter `failure` should be named `error_`.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "convention",
+        "error-handling",
+        "editable-source"
+      ],
+      "creationDate": "2026-12-11T01:25:56+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": true,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "9ce30e93-3c82-4cd4-a535-2209de63c22c",
+      "rule": "typescript:S3358",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:frontend/src/features/tasks/AssignmentForm.tsx",
+      "project": "PSMR-FORO",
+      "line": 45,
+      "hash": "d74b92f8a0c9bf4fdaa5593459ef7f6e",
+      "textRange": {
+        "startLine": 45,
+        "endLine": 49,
+        "startOffset": 6,
+        "endOffset": 9
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Extract this nested ternary operation into an independent statement.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "editable-source",
+        "confusing"
+      ],
+      "creationDate": "2026-12-11T01:25:56+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "738dbfd9-b39b-4e68-bec2-526a719c33e7",
+      "rule": "typescript:S1874",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/tasks/AssignmentForm.tsx",
+      "project": "PSMR-FORO",
+      "line": 51,
+      "hash": "73e3bc29428c8051675d70f8965e23ae",
+      "textRange": {
+        "startLine": 51,
+        "endLine": 51,
+        "startOffset": 31,
+        "endOffset": 57
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "'FormEvent' is deprecated.",
+      "effort": "15min",
+      "debt": "15min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "cwe",
+        "type-dependent",
+        "obsolete"
+      ],
+      "creationDate": "2026-12-11T01:25:56+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "db6f275a-61fd-4f2f-90fa-52cd6d523641",
+      "rule": "typescript:S7718",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/tasks/AssignmentForm.tsx",
+      "project": "PSMR-FORO",
+      "line": 67,
+      "hash": "608771ba11176c6bc5ac47eb12e9a408",
+      "textRange": {
+        "startLine": 67,
+        "endLine": 67,
+        "startOffset": 13,
+        "endOffset": 20
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "The catch parameter `failure` should be named `error_`.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "convention",
+        "error-handling",
+        "editable-source"
+      ],
+      "creationDate": "2026-12-11T01:25:56+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": true,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "02c284d9-4fa7-4017-8173-568a78916636",
+      "rule": "typescript:S6772",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:frontend/src/features/tasks/AssignmentForm.tsx",
+      "project": "PSMR-FORO",
+      "line": 89,
+      "hash": "fc6103dff905f10ce89febd9c22d39da",
+      "textRange": {
+        "startLine": 89,
+        "endLine": 89,
+        "startOffset": 0,
+        "endOffset": 55
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Ambiguous spacing before next element select",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "react"
+      ],
+      "creationDate": "2026-12-11T01:25:56+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "FORMATTED",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "LOW"
+        },
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "aa925fcd-754c-4a91-88aa-71fc1e99a003",
+      "rule": "typescript:S6772",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:frontend/src/features/tasks/AssignmentForm.tsx",
+      "project": "PSMR-FORO",
+      "line": 100,
+      "hash": "00f1134039b581bd5d9706da9834706d",
+      "textRange": {
+        "startLine": 100,
+        "endLine": 100,
+        "startOffset": 0,
+        "endOffset": 126
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Ambiguous spacing before next element input",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "react"
+      ],
+      "creationDate": "2026-12-11T01:25:56+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "FORMATTED",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "LOW"
+        },
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "0f7f0a3f-0fa9-415d-a26b-beb6ab6f09b5",
+      "rule": "typescript:S1874",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/tasks/TasksView.tsx",
+      "project": "PSMR-FORO",
+      "line": 2,
+      "hash": "43427c4ac41febd5eec6db43490cb25b",
+      "textRange": {
+        "startLine": 2,
+        "endLine": 2,
+        "startOffset": 14,
+        "endOffset": 23
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "'FormEvent' is deprecated.",
+      "effort": "15min",
+      "debt": "15min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "cwe",
+        "type-dependent",
+        "obsolete"
+      ],
+      "creationDate": "2026-12-11T01:25:56+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "f2e101de-c620-419e-8053-58ba86d4ebb4",
+      "rule": "typescript:S6759",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/tasks/TasksView.tsx",
+      "project": "PSMR-FORO",
+      "line": 34,
+      "hash": "c30e5f67a90a13137f14fd2ef6f29a8c",
+      "textRange": {
+        "startLine": 34,
+        "endLine": 34,
+        "startOffset": 26,
+        "endOffset": 59
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Mark the props of the component as read-only.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "type-dependent",
+        "react"
+      ],
+      "creationDate": "2026-12-11T01:25:56+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": true,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "a3c60da2-e991-4ec7-b3eb-657b6b080598",
+      "rule": "typescript:S7718",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/tasks/TasksView.tsx",
+      "project": "PSMR-FORO",
+      "line": 56,
+      "hash": "f96b4ca27b11abc056e4d54635f67760",
+      "textRange": {
+        "startLine": 56,
+        "endLine": 56,
+        "startOffset": 14,
+        "endOffset": 30
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "The catch parameter `failure` should be named `error_`.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "convention",
+        "error-handling",
+        "editable-source"
+      ],
+      "creationDate": "2026-12-11T01:25:56+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": true,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "6ee1747c-4de3-4220-908f-6f34246bcda0",
+      "rule": "typescript:S7718",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/tasks/TasksView.tsx",
+      "project": "PSMR-FORO",
+      "line": 69,
+      "hash": "608771ba11176c6bc5ac47eb12e9a408",
+      "textRange": {
+        "startLine": 69,
+        "endLine": 69,
+        "startOffset": 13,
+        "endOffset": 20
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "The catch parameter `failure` should be named `error_`.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "convention",
+        "error-handling",
+        "editable-source"
+      ],
+      "creationDate": "2026-12-11T01:25:56+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": true,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "d9261ad7-4159-4e59-822a-03b08e96ef4e",
+      "rule": "typescript:S7718",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/tasks/TasksView.tsx",
+      "project": "PSMR-FORO",
+      "line": 119,
+      "hash": "608771ba11176c6bc5ac47eb12e9a408",
+      "textRange": {
+        "startLine": 119,
+        "endLine": 119,
+        "startOffset": 13,
+        "endOffset": 20
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "The catch parameter `failure` should be named `error_`.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "convention",
+        "error-handling",
+        "editable-source"
+      ],
+      "creationDate": "2026-12-11T01:25:56+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": true,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "aa6e99df-01bd-4686-b85c-b19d72a9c85b",
+      "rule": "typescript:S6819",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:frontend/src/features/tasks/TasksView.tsx",
+      "project": "PSMR-FORO",
+      "line": 158,
+      "hash": "a66d77c100c54ad11b4fd87855e3d66f",
+      "textRange": {
+        "startLine": 158,
+        "endLine": 158,
+        "startOffset": 17,
+        "endOffset": 34
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Use <output> instead of the \"status\" role to ensure accessibility across all devices.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "accessibility",
+        "react"
+      ],
+      "creationDate": "2026-12-11T01:25:56+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "088b3171-461f-450e-ae1b-0e2af6e46173",
+      "rule": "python:S1192",
+      "severity": "CRITICAL",
+      "component": "PSMR-FORO:backend/app/records/service.py",
+      "project": "PSMR-FORO",
+      "line": 501,
+      "hash": "9e22059eece295579ee4a193e0eedff8",
+      "textRange": {
+        "startLine": 501,
+        "endLine": 501,
+        "startOffset": 27,
+        "endOffset": 52
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/records/service.py",
+              "textRange": {
+                "startLine": 507,
+                "endLine": 507,
+                "startOffset": 23,
+                "endOffset": 48
+              },
+              "msg": "Duplication",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/records/service.py",
+              "textRange": {
+                "startLine": 529,
+                "endLine": 529,
+                "startOffset": 23,
+                "endOffset": 48
+              },
+              "msg": "Duplication",
+              "msgFormattings": []
+            }
+          ]
+        }
+      ],
+      "status": "OPEN",
+      "message": "Define a constant instead of duplicating this literal \"La resolución no existe\" 3 times.",
+      "effort": "6min",
+      "debt": "6min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "design"
+      ],
+      "creationDate": "2026-12-11T01:19:39+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "DISTINCT",
+      "cleanCodeAttributeCategory": "ADAPTABLE",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "47f92ae6-b3c9-476d-96c8-af3b3677b75a",
+      "rule": "python:S1192",
+      "severity": "CRITICAL",
+      "component": "PSMR-FORO:backend/app/tasks/domain.py",
+      "project": "PSMR-FORO",
+      "line": 14,
+      "hash": "eeeea49e5243f165c300da0a99c17d59",
+      "textRange": {
+        "startLine": 14,
+        "endLine": 14,
+        "startOffset": 12,
+        "endOffset": 23
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/tasks/domain.py",
+              "textRange": {
+                "startLine": 48,
+                "endLine": 48,
+                "startOffset": 15,
+                "endOffset": 26
+              },
+              "msg": "Duplication",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/tasks/domain.py",
+              "textRange": {
+                "startLine": 57,
+                "endLine": 57,
+                "startOffset": 25,
+                "endOffset": 36
+              },
+              "msg": "Duplication",
+              "msgFormattings": []
+            }
+          ]
+        }
+      ],
+      "status": "OPEN",
+      "message": "Define a constant instead of duplicating this literal \"Dirección\" 3 times.",
+      "effort": "6min",
+      "debt": "6min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "design"
+      ],
+      "creationDate": "2026-12-11T01:19:39+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "DISTINCT",
+      "cleanCodeAttributeCategory": "ADAPTABLE",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "33617070-cec3-486d-a164-a80e621986ca",
+      "rule": "python:S6796",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/app/cdh_sessions/api.py",
+      "project": "PSMR-FORO",
+      "line": 28,
+      "hash": "beb3e4b4b22e18447cd84f105a476dac",
+      "textRange": {
+        "startLine": 28,
+        "endLine": 28,
+        "startOffset": 8,
+        "endOffset": 11
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/cdh_sessions/api.py",
+              "textRange": {
+                "startLine": 28,
+                "endLine": 28,
+                "startOffset": 56,
+                "endOffset": 57
+              },
+              "msg": "Use of \"TypeVar\" here.",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/cdh_sessions/api.py",
+              "textRange": {
+                "startLine": 19,
+                "endLine": 19,
+                "startOffset": 4,
+                "endOffset": 16
+              },
+              "msg": "\"TypeVar\" is assigned here.",
+              "msgFormattings": []
+            }
+          ]
+        }
+      ],
+      "status": "OPEN",
+      "message": "Use a generic type parameter for this function instead of a \"TypeVar\".",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "typing"
+      ],
+      "creationDate": "2026-12-11T01:13:31+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "bf02784c-c41b-40e0-8433-249aad8e329e",
+      "rule": "python:S6796",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/app/records/api.py",
+      "project": "PSMR-FORO",
+      "line": 34,
+      "hash": "6348654a23cd68a28a9cc4304a137782",
+      "textRange": {
+        "startLine": 34,
+        "endLine": 34,
+        "startOffset": 8,
+        "endOffset": 11
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/records/api.py",
+              "textRange": {
+                "startLine": 34,
+                "endLine": 34,
+                "startOffset": 56,
+                "endOffset": 57
+              },
+              "msg": "Use of \"TypeVar\" here.",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/records/api.py",
+              "textRange": {
+                "startLine": 25,
+                "endLine": 25,
+                "startOffset": 4,
+                "endOffset": 16
+              },
+              "msg": "\"TypeVar\" is assigned here.",
+              "msgFormattings": []
+            }
+          ]
+        }
+      ],
+      "status": "OPEN",
+      "message": "Use a generic type parameter for this function instead of a \"TypeVar\".",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "typing"
+      ],
+      "creationDate": "2026-12-11T01:13:31+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "51ccfce7-e81d-48d5-b320-7a12c351c0a9",
+      "rule": "python:S9073",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/integration/test_authenticated_records.py",
+      "project": "PSMR-FORO",
+      "line": 70,
+      "hash": "75ff62ffa70cb8fdd6d36ffd87681ee5",
+      "textRange": {
+        "startLine": 70,
+        "endLine": 70,
+        "startOffset": 8,
+        "endOffset": 75
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Split this composite assertion into separate assertions.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "pytest"
+      ],
+      "creationDate": "2026-12-11T01:10:18+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "f60e940a-2126-4253-b43a-c767f1588cff",
+      "rule": "python:S1186",
+      "severity": "CRITICAL",
+      "component": "PSMR-FORO:backend/migrations/versions/0005_integrate_identity_records.py",
+      "project": "PSMR-FORO",
+      "line": 9,
+      "hash": "d757a4bbe0edb31005cec4e90f3ed413",
+      "textRange": {
+        "startLine": 9,
+        "endLine": 9,
+        "startOffset": 4,
+        "endOffset": 11
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Add a nested comment explaining why this function is empty, or complete the implementation.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "suspicious"
+      ],
+      "creationDate": "2026-12-11T01:09:12+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "1738be08-2d9d-4a16-b1f2-4056a250e500",
+      "rule": "python:S1186",
+      "severity": "CRITICAL",
+      "component": "PSMR-FORO:backend/migrations/versions/0005_integrate_identity_records.py",
+      "project": "PSMR-FORO",
+      "line": 13,
+      "hash": "a4583dad183011cd59f177e72bd55faa",
+      "textRange": {
+        "startLine": 13,
+        "endLine": 13,
+        "startOffset": 4,
+        "endOffset": 13
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Add a nested comment explaining why this function is empty, or complete the implementation.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "suspicious"
+      ],
+      "creationDate": "2026-12-11T01:09:12+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "74e311a8-d64c-47b4-94c9-bb90d0e08281",
+      "rule": "typescript:S1874",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/identity/Accounts.tsx",
+      "project": "PSMR-FORO",
+      "line": 2,
+      "hash": "43427c4ac41febd5eec6db43490cb25b",
+      "textRange": {
+        "startLine": 2,
+        "endLine": 2,
+        "startOffset": 14,
+        "endOffset": 23
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "'FormEvent' is deprecated.",
+      "effort": "15min",
+      "debt": "15min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "cwe",
+        "type-dependent",
+        "obsolete"
+      ],
+      "creationDate": "2026-12-11T01:06:41+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "dd1b869a-64a6-456e-a3ca-1a85f3fd7932",
+      "rule": "typescript:S6759",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/identity/Accounts.tsx",
+      "project": "PSMR-FORO",
+      "line": 7,
+      "hash": "881ccf973119cdcf8322f0722f34ed87",
+      "textRange": {
+        "startLine": 7,
+        "endLine": 10,
+        "startOffset": 25,
+        "endOffset": 1
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Mark the props of the component as read-only.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "type-dependent",
+        "react"
+      ],
+      "creationDate": "2026-12-11T01:06:41+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": true,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "c346ff08-d96a-49fb-8c67-a4777bb590ce",
+      "rule": "typescript:S7718",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/identity/Accounts.tsx",
+      "project": "PSMR-FORO",
+      "line": 21,
+      "hash": "608771ba11176c6bc5ac47eb12e9a408",
+      "textRange": {
+        "startLine": 21,
+        "endLine": 21,
+        "startOffset": 15,
+        "endOffset": 22
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "The catch parameter `failure` should be named `error_`.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "convention",
+        "error-handling",
+        "editable-source"
+      ],
+      "creationDate": "2026-12-11T01:06:41+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": true,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "4d1c6ae2-939e-4600-826a-53d0d7b42e15",
+      "rule": "typescript:S7718",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/identity/Accounts.tsx",
+      "project": "PSMR-FORO",
+      "line": 39,
+      "hash": "608771ba11176c6bc5ac47eb12e9a408",
+      "textRange": {
+        "startLine": 39,
+        "endLine": 39,
+        "startOffset": 13,
+        "endOffset": 20
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "The catch parameter `failure` should be named `error_`.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "convention",
+        "error-handling",
+        "editable-source"
+      ],
+      "creationDate": "2026-12-11T01:06:41+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": true,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "cc8f0090-8d36-4a9e-80fc-e8ff2f62c996",
+      "rule": "typescript:S1874",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/identity/Accounts.tsx",
+      "project": "PSMR-FORO",
+      "line": 48,
+      "hash": "75644db67085d68c4abe972fa531bdbb",
+      "textRange": {
+        "startLine": 48,
+        "endLine": 48,
+        "startOffset": 25,
+        "endOffset": 51
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "'FormEvent' is deprecated.",
+      "effort": "15min",
+      "debt": "15min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "cwe",
+        "type-dependent",
+        "obsolete"
+      ],
+      "creationDate": "2026-12-11T01:06:41+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "e09d0bb2-f16d-402f-b8f5-7922d443b8fc",
+      "rule": "typescript:S1874",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/identity/Identity.tsx",
+      "project": "PSMR-FORO",
+      "line": 2,
+      "hash": "84c5934649cd06a81424e42d70baadf4",
+      "textRange": {
+        "startLine": 2,
+        "endLine": 2,
+        "startOffset": 14,
+        "endOffset": 23
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "'FormEvent' is deprecated.",
+      "effort": "15min",
+      "debt": "15min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "cwe",
+        "type-dependent",
+        "obsolete"
+      ],
+      "creationDate": "2026-12-11T01:06:41+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "3e0e222a-b4a3-4f6a-a9ab-4c8a4539f255",
+      "rule": "typescript:S6759",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/identity/Identity.tsx",
+      "project": "PSMR-FORO",
+      "line": 7,
+      "hash": "1fb9e7f43620544dc3335e4bcfb65da7",
+      "textRange": {
+        "startLine": 7,
+        "endLine": 7,
+        "startOffset": 25,
+        "endOffset": 85
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Mark the props of the component as read-only.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "type-dependent",
+        "react"
+      ],
+      "creationDate": "2026-12-11T01:06:41+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": true,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "56143d8d-2814-42fd-a797-e8ca4348499c",
+      "rule": "typescript:S7718",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/identity/Identity.tsx",
+      "project": "PSMR-FORO",
+      "line": 19,
+      "hash": "608771ba11176c6bc5ac47eb12e9a408",
+      "textRange": {
+        "startLine": 19,
+        "endLine": 19,
+        "startOffset": 15,
+        "endOffset": 22
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "The catch parameter `failure` should be named `error_`.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "convention",
+        "error-handling",
+        "editable-source"
+      ],
+      "creationDate": "2026-12-11T01:06:41+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": true,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "349cc4ce-3ef2-4673-b43c-fa0ccd0248c4",
+      "rule": "typescript:S1874",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/identity/Identity.tsx",
+      "project": "PSMR-FORO",
+      "line": 29,
+      "hash": "66cab81e5a70fe7f38ac887a2b5bd577",
+      "textRange": {
+        "startLine": 29,
+        "endLine": 29,
+        "startOffset": 30,
+        "endOffset": 56
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "'FormEvent' is deprecated.",
+      "effort": "15min",
+      "debt": "15min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "cwe",
+        "type-dependent",
+        "obsolete"
+      ],
+      "creationDate": "2026-12-11T01:06:41+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "3af81df0-cc6c-4d81-9b24-d47c175b4c84",
+      "rule": "typescript:S7718",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/identity/Identity.tsx",
+      "project": "PSMR-FORO",
+      "line": 38,
+      "hash": "608771ba11176c6bc5ac47eb12e9a408",
+      "textRange": {
+        "startLine": 38,
+        "endLine": 38,
+        "startOffset": 13,
+        "endOffset": 20
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "The catch parameter `failure` should be named `error_`.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "convention",
+        "error-handling",
+        "editable-source"
+      ],
+      "creationDate": "2026-12-11T01:06:41+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": true,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "1003397a-d6a5-44cd-84bc-1a3572e6af57",
+      "rule": "typescript:S7718",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/identity/Identity.tsx",
+      "project": "PSMR-FORO",
+      "line": 51,
+      "hash": "608771ba11176c6bc5ac47eb12e9a408",
+      "textRange": {
+        "startLine": 51,
+        "endLine": 51,
+        "startOffset": 13,
+        "endOffset": 20
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "The catch parameter `failure` should be named `error_`.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "convention",
+        "error-handling",
+        "editable-source"
+      ],
+      "creationDate": "2026-12-11T01:06:41+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": true,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "245535b8-d1e8-4949-a495-7b1b5e23a158",
+      "rule": "python:S1192",
+      "severity": "CRITICAL",
+      "component": "PSMR-FORO:backend/app/identity/service.py",
+      "project": "PSMR-FORO",
+      "line": 25,
+      "hash": "c614a67ea6c122c03943057ebedd0f80",
+      "textRange": {
+        "startLine": 25,
+        "endLine": 25,
+        "startOffset": 28,
+        "endOffset": 39
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/identity/service.py",
+              "textRange": {
+                "startLine": 90,
+                "endLine": 90,
+                "startOffset": 21,
+                "endOffset": 32
+              },
+              "msg": "Duplication",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/identity/service.py",
+              "textRange": {
+                "startLine": 138,
+                "endLine": 138,
+                "startOffset": 28,
+                "endOffset": 39
+              },
+              "msg": "Duplication",
+              "msgFormattings": []
+            }
+          ]
+        }
+      ],
+      "status": "OPEN",
+      "message": "Define a constant instead of duplicating this literal \"Dirección\" 3 times.",
+      "effort": "6min",
+      "debt": "6min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "design"
+      ],
+      "creationDate": "2026-12-11T01:03:00+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "DISTINCT",
+      "cleanCodeAttributeCategory": "ADAPTABLE",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "b9c36ff6-f46b-405d-ac34-c0651b715fcd",
+      "rule": "python:S9073",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/integration/test_identity.py",
+      "project": "PSMR-FORO",
+      "line": 164,
+      "hash": "0f952aa9e1c5b02c72f90baf87faf2fb",
+      "textRange": {
+        "startLine": 164,
+        "endLine": 164,
+        "startOffset": 4,
+        "endOffset": 65
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Split this composite assertion into separate assertions.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "pytest"
+      ],
+      "creationDate": "2026-12-11T01:00:03+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "9882879b-7dfd-43a8-81cb-1c507569420c",
+      "rule": "python:S9100",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/unit/test_http_boundary.py",
+      "project": "PSMR-FORO",
+      "line": 51,
+      "hash": "c5fbddf81dc234a2e656badc98373188",
+      "textRange": {
+        "startLine": 51,
+        "endLine": 51,
+        "startOffset": 4,
+        "endOffset": 35
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "No teardown in this fixture. Use \"return\" instead of \"yield\".",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "tests",
+        "pytest"
+      ],
+      "creationDate": "2026-12-10T18:05:16+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "3ffa9f82-417e-49fd-a251-55c322ac234a",
+      "rule": "python:S9073",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/unit/test_http_boundary.py",
+      "project": "PSMR-FORO",
+      "line": 72,
+      "hash": "00e51e50719d4682bb6890db5852551d",
+      "textRange": {
+        "startLine": 72,
+        "endLine": 72,
+        "startOffset": 4,
+        "endOffset": 73
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Split this composite assertion into separate assertions.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "pytest"
+      ],
+      "creationDate": "2026-12-10T18:05:16+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "f64d44c6-529e-438f-a350-598619ec82f5",
+      "rule": "python:S9073",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/unit/test_http_boundary.py",
+      "project": "PSMR-FORO",
+      "line": 81,
+      "hash": "a68a19b859f2b3c51194e8f85a70e51e",
+      "textRange": {
+        "startLine": 81,
+        "endLine": 81,
+        "startOffset": 4,
+        "endOffset": 76
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Split this composite assertion into separate assertions.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "pytest"
+      ],
+      "creationDate": "2026-12-10T18:05:16+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "bee57865-2373-4b0c-b5d1-be940d1c1246",
+      "rule": "python:S9073",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/unit/test_http_boundary.py",
+      "project": "PSMR-FORO",
+      "line": 149,
+      "hash": "e52a6b4c667b59db25a170cbbc6987c6",
+      "textRange": {
+        "startLine": 149,
+        "endLine": 149,
+        "startOffset": 4,
+        "endOffset": 81
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Split this composite assertion into separate assertions.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "pytest"
+      ],
+      "creationDate": "2026-12-10T18:05:16+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "805d5501-b3cd-494c-b0ce-8f35302992e5",
+      "rule": "python:S9073",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/unit/test_http_boundary.py",
+      "project": "PSMR-FORO",
+      "line": 179,
+      "hash": "266437dd78385a668bd70ae94869d374",
+      "textRange": {
+        "startLine": 179,
+        "endLine": 179,
+        "startOffset": 4,
+        "endOffset": 68
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Split this composite assertion into separate assertions.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "pytest"
+      ],
+      "creationDate": "2026-12-10T18:05:16+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "70dfd359-008b-4455-8a6d-e9309f3e7458",
+      "rule": "typescript:S1874",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/records/RequestsView.tsx",
+      "project": "PSMR-FORO",
+      "line": 1,
+      "hash": "4eb11c44fd7df6607e16599723209715",
+      "textRange": {
+        "startLine": 1,
+        "endLine": 1,
+        "startOffset": 43,
+        "endOffset": 57
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "'FormEvent' is deprecated.",
+      "effort": "15min",
+      "debt": "15min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "cwe",
+        "type-dependent",
+        "obsolete"
+      ],
+      "creationDate": "2026-12-10T18:03:12+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "25ae2db5-4d84-4916-b985-f54a83ce3d06",
+      "rule": "typescript:S6759",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/records/RequestsView.tsx",
+      "project": "PSMR-FORO",
+      "line": 32,
+      "hash": "d95b710dbbedf235269c4eade40fc6f8",
+      "textRange": {
+        "startLine": 32,
+        "endLine": 32,
+        "startOffset": 23,
+        "endOffset": 99
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Mark the props of the component as read-only.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "type-dependent",
+        "react"
+      ],
+      "creationDate": "2026-12-10T18:03:12+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": true,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "3e2f81c7-ec80-4542-a9aa-a0e1902df20a",
+      "rule": "typescript:S1874",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/records/RequestsView.tsx",
+      "project": "PSMR-FORO",
+      "line": 124,
+      "hash": "440d856ee27bd5d7976176d9c55c9705",
+      "textRange": {
+        "startLine": 124,
+        "endLine": 124,
+        "startOffset": 29,
+        "endOffset": 38
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "'FormEvent' is deprecated.",
+      "effort": "15min",
+      "debt": "15min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "cwe",
+        "type-dependent",
+        "obsolete"
+      ],
+      "creationDate": "2026-12-10T18:03:12+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "d4a16e92-623a-4514-92ee-a2a995bc95a4",
+      "rule": "typescript:S6819",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:frontend/src/features/records/RequestsView.tsx",
+      "project": "PSMR-FORO",
+      "line": 166,
+      "hash": "a66d77c100c54ad11b4fd87855e3d66f",
+      "textRange": {
+        "startLine": 166,
+        "endLine": 166,
+        "startOffset": 17,
+        "endOffset": 34
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Use <output> instead of the \"status\" role to ensure accessibility across all devices.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "accessibility",
+        "react"
+      ],
+      "creationDate": "2026-12-10T18:03:12+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "6f51c380-12d9-4c2b-aa86-093032cc63c2",
+      "rule": "typescript:S1874",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/records/ResolutionsView.tsx",
+      "project": "PSMR-FORO",
+      "line": 1,
+      "hash": "4eb11c44fd7df6607e16599723209715",
+      "textRange": {
+        "startLine": 1,
+        "endLine": 1,
+        "startOffset": 43,
+        "endOffset": 57
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "'FormEvent' is deprecated.",
+      "effort": "15min",
+      "debt": "15min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "cwe",
+        "type-dependent",
+        "obsolete"
+      ],
+      "creationDate": "2026-12-10T18:03:12+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "2b8478ef-dc61-49d4-b1e0-822de855c992",
+      "rule": "typescript:S6759",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/records/ResolutionsView.tsx",
+      "project": "PSMR-FORO",
+      "line": 26,
+      "hash": "ba0879492a3ad6b61dad437e3626d003",
+      "textRange": {
+        "startLine": 26,
+        "endLine": 26,
+        "startOffset": 20,
+        "endOffset": 74
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Mark the props of the component as read-only.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "type-dependent",
+        "react"
+      ],
+      "creationDate": "2026-12-10T18:03:12+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": true,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "f27386fa-f0a0-4a1e-ae03-21b2a24fd461",
+      "rule": "typescript:S1874",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/records/ResolutionsView.tsx",
+      "project": "PSMR-FORO",
+      "line": 31,
+      "hash": "d254fc4cdb940cde7bd60ff7798fcfc9",
+      "textRange": {
+        "startLine": 31,
+        "endLine": 31,
+        "startOffset": 28,
+        "endOffset": 37
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "'FormEvent' is deprecated.",
+      "effort": "15min",
+      "debt": "15min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "cwe",
+        "type-dependent",
+        "obsolete"
+      ],
+      "creationDate": "2026-12-10T18:03:12+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "0445dbb9-a5e8-40e5-9ee8-9cce6e089e95",
+      "rule": "typescript:S1874",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/records/ResolutionsView.tsx",
+      "project": "PSMR-FORO",
+      "line": 75,
+      "hash": "4ad8b99799393fb755f984fcf52fba5c",
+      "textRange": {
+        "startLine": 75,
+        "endLine": 75,
+        "startOffset": 31,
+        "endOffset": 40
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "'FormEvent' is deprecated.",
+      "effort": "15min",
+      "debt": "15min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "cwe",
+        "type-dependent",
+        "obsolete"
+      ],
+      "creationDate": "2026-12-10T18:03:12+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "276d32f5-7cd4-4b93-ac47-19dbaf6f6330",
+      "rule": "typescript:S6819",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:frontend/src/features/records/ResolutionsView.tsx",
+      "project": "PSMR-FORO",
+      "line": 111,
+      "hash": "a66d77c100c54ad11b4fd87855e3d66f",
+      "textRange": {
+        "startLine": 111,
+        "endLine": 111,
+        "startOffset": 17,
+        "endOffset": 34
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Use <output> instead of the \"status\" role to ensure accessibility across all devices.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "accessibility",
+        "react"
+      ],
+      "creationDate": "2026-12-10T18:03:12+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "f1bd330d-5be0-4f04-b13d-f3b5d4e251ff",
+      "rule": "typescript:S1874",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/sessions/SessionsView.tsx",
+      "project": "PSMR-FORO",
+      "line": 1,
+      "hash": "4eb11c44fd7df6607e16599723209715",
+      "textRange": {
+        "startLine": 1,
+        "endLine": 1,
+        "startOffset": 43,
+        "endOffset": 57
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "'FormEvent' is deprecated.",
+      "effort": "15min",
+      "debt": "15min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "cwe",
+        "type-dependent",
+        "obsolete"
+      ],
+      "creationDate": "2026-12-10T18:03:12+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "db9924bc-2af5-4b2d-a5ab-ac49ecd22a02",
+      "rule": "typescript:S6759",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/sessions/SessionsView.tsx",
+      "project": "PSMR-FORO",
+      "line": 51,
+      "hash": "e7a6c66c7e45e29ef4eda53404a5f5d2",
+      "textRange": {
+        "startLine": 51,
+        "endLine": 51,
+        "startOffset": 29,
+        "endOffset": 97
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Mark the props of the component as read-only.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "type-dependent",
+        "react"
+      ],
+      "creationDate": "2026-12-10T18:03:12+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": true,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "340cc587-7e8e-4810-98ba-b125ca477dd8",
+      "rule": "typescript:S1874",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/sessions/SessionsView.tsx",
+      "project": "PSMR-FORO",
+      "line": 94,
+      "hash": "bdb42bc19a1f5f404378c17cc72fb5aa",
+      "textRange": {
+        "startLine": 94,
+        "endLine": 94,
+        "startOffset": 29,
+        "endOffset": 38
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "'FormEvent' is deprecated.",
+      "effort": "15min",
+      "debt": "15min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "cwe",
+        "type-dependent",
+        "obsolete"
+      ],
+      "creationDate": "2026-12-10T18:03:12+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "ede3a9ae-bf1b-4d17-bfd3-25efc0f94c2f",
+      "rule": "typescript:S3358",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:frontend/src/features/sessions/SessionsView.tsx",
+      "project": "PSMR-FORO",
+      "line": 127,
+      "hash": "5a60c5b3311b8eec7a55c89c6ab3ba52",
+      "textRange": {
+        "startLine": 127,
+        "endLine": 145,
+        "startOffset": 10,
+        "endOffset": 7
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Extract this nested ternary operation into an independent statement.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "editable-source",
+        "confusing"
+      ],
+      "creationDate": "2026-12-10T18:03:12+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "6f56520d-7276-4de9-bb8c-d221cec85beb",
+      "rule": "typescript:S6819",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:frontend/src/features/sessions/SessionsView.tsx",
+      "project": "PSMR-FORO",
+      "line": 186,
+      "hash": "a66d77c100c54ad11b4fd87855e3d66f",
+      "textRange": {
+        "startLine": 186,
+        "endLine": 186,
+        "startOffset": 19,
+        "endOffset": 36
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Use <output> instead of the \"status\" role to ensure accessibility across all devices.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "accessibility",
+        "react"
+      ],
+      "creationDate": "2026-12-10T18:03:12+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "8a135f8d-d3a9-436a-bcc3-56148da1bea9",
+      "rule": "typescript:S6759",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/shared/forms.tsx",
+      "project": "PSMR-FORO",
+      "line": 19,
+      "hash": "ff951c5c742bd78569ee9d3772125517",
+      "textRange": {
+        "startLine": 19,
+        "endLine": 19,
+        "startOffset": 22,
+        "endOffset": 114
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Mark the props of the component as read-only.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "type-dependent",
+        "react"
+      ],
+      "creationDate": "2026-12-10T18:03:12+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": true,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "911341dd-e5a5-436b-be6c-5879d615b765",
+      "rule": "typescript:S6759",
+      "severity": "MINOR",
+      "component": "PSMR-FORO:frontend/src/features/shared/forms.tsx",
+      "project": "PSMR-FORO",
+      "line": 36,
+      "hash": "3b308a66a70a21c302daffeaf598da37",
+      "textRange": {
+        "startLine": 36,
+        "endLine": 43,
+        "startOffset": 29,
+        "endOffset": 1
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Mark the props of the component as read-only.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "type-dependent",
+        "react"
+      ],
+      "creationDate": "2026-12-10T18:03:12+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": true,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "24577476-9ab6-459a-9fb6-53130d82c651",
+      "rule": "python:S9073",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/bdd/steps/test_cu07_agregar_version.py",
+      "project": "PSMR-FORO",
+      "line": 102,
+      "hash": "c0e8b64400ba4a721ac3a35692341a07",
+      "textRange": {
+        "startLine": 102,
+        "endLine": 102,
+        "startOffset": 4,
+        "endOffset": 62
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Split this composite assertion into separate assertions.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "pytest"
+      ],
+      "creationDate": "2026-12-10T17:57:33+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "2c0b3be8-bbc0-44c5-b523-beacf30a1fa8",
+      "rule": "python:S9073",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/integration/test_records_period.py",
+      "project": "PSMR-FORO",
+      "line": 74,
+      "hash": "53a384aa71a4d008b91204f363597c5b",
+      "textRange": {
+        "startLine": 74,
+        "endLine": 74,
+        "startOffset": 4,
+        "endOffset": 47
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Split this composite assertion into separate assertions.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "pytest"
+      ],
+      "creationDate": "2026-12-10T17:57:33+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    }
+  ],
+  "components": [
+    {
+      "key": "PSMR-FORO:frontend/src/features/identity/Accounts.tsx",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "Accounts.tsx",
+      "longName": "frontend/src/features/identity/Accounts.tsx",
+      "path": "frontend/src/features/identity/Accounts.tsx"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/traceability/service.py",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "service.py",
+      "longName": "backend/app/traceability/service.py",
+      "path": "backend/app/traceability/service.py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/records/domain.py",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "domain.py",
+      "longName": "backend/app/records/domain.py",
+      "path": "backend/app/records/domain.py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/records/version_content.py",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "version_content.py",
+      "longName": "backend/app/records/version_content.py",
+      "path": "backend/app/records/version_content.py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/integration/test_records_period.py",
+      "enabled": true,
+      "qualifier": "UTS",
+      "name": "test_records_period.py",
+      "longName": "backend/tests/integration/test_records_period.py",
+      "path": "backend/tests/integration/test_records_period.py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/records/version_service.py",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "version_service.py",
+      "longName": "backend/app/records/version_service.py",
+      "path": "backend/app/records/version_service.py"
+    },
+    {
+      "key": "PSMR-FORO:frontend/src/features/records/RequestsView.tsx",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "RequestsView.tsx",
+      "longName": "frontend/src/features/records/RequestsView.tsx",
+      "path": "frontend/src/features/records/RequestsView.tsx"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/integration/test_version_work.py",
+      "enabled": true,
+      "qualifier": "UTS",
+      "name": "test_version_work.py",
+      "longName": "backend/tests/integration/test_version_work.py",
+      "path": "backend/tests/integration/test_version_work.py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/records/service.py",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "service.py",
+      "longName": "backend/app/records/service.py",
+      "path": "backend/app/records/service.py"
+    },
+    {
+      "key": "PSMR-FORO:frontend/src/features/tasks/AssignmentForm.tsx",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "AssignmentForm.tsx",
+      "longName": "frontend/src/features/tasks/AssignmentForm.tsx",
+      "path": "frontend/src/features/tasks/AssignmentForm.tsx"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/unit/test_records_intake_service.py",
+      "enabled": true,
+      "qualifier": "UTS",
+      "name": "test_records_intake_service.py",
+      "longName": "backend/tests/unit/test_records_intake_service.py",
+      "path": "backend/tests/unit/test_records_intake_service.py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/unit/test_http_boundary.py",
+      "enabled": true,
+      "qualifier": "UTS",
+      "name": "test_http_boundary.py",
+      "longName": "backend/tests/unit/test_http_boundary.py",
+      "path": "backend/tests/unit/test_http_boundary.py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/tasks/service.py",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "service.py",
+      "longName": "backend/app/tasks/service.py",
+      "path": "backend/app/tasks/service.py"
+    },
+    {
+      "key": "PSMR-FORO",
+      "enabled": true,
+      "qualifier": "TRK",
+      "name": "MinRepo - Foro 07",
+      "longName": "MinRepo - Foro 07"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/integration/test_identity.py",
+      "enabled": true,
+      "qualifier": "UTS",
+      "name": "test_identity.py",
+      "longName": "backend/tests/integration/test_identity.py",
+      "path": "backend/tests/integration/test_identity.py"
+    },
+    {
+      "key": "PSMR-FORO:frontend/src/app/App.tsx",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "App.tsx",
+      "longName": "frontend/src/app/App.tsx",
+      "path": "frontend/src/app/App.tsx"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/tasks/domain.py",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "domain.py",
+      "longName": "backend/app/tasks/domain.py",
+      "path": "backend/app/tasks/domain.py"
+    },
+    {
+      "key": "PSMR-FORO:backend/migrations/versions/0005_integrate_identity_records.py",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "0005_integrate_identity_records.py",
+      "longName": "backend/migrations/versions/0005_integrate_identity_records.py",
+      "path": "backend/migrations/versions/0005_integrate_identity_records.py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/cdh_sessions/api.py",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "api.py",
+      "longName": "backend/app/cdh_sessions/api.py",
+      "path": "backend/app/cdh_sessions/api.py"
+    },
+    {
+      "key": "PSMR-FORO:frontend/src/features/identity/Identity.tsx",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "Identity.tsx",
+      "longName": "frontend/src/features/identity/Identity.tsx",
+      "path": "frontend/src/features/identity/Identity.tsx"
+    },
+    {
+      "key": "PSMR-FORO:frontend/src/features/records/ResolutionsView.tsx",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "ResolutionsView.tsx",
+      "longName": "frontend/src/features/records/ResolutionsView.tsx",
+      "path": "frontend/src/features/records/ResolutionsView.tsx"
+    },
+    {
+      "key": "PSMR-FORO:frontend/src/features/shared/forms.tsx",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "forms.tsx",
+      "longName": "frontend/src/features/shared/forms.tsx",
+      "path": "frontend/src/features/shared/forms.tsx"
+    },
+    {
+      "key": "PSMR-FORO:frontend/src/features/records/VersionEditor.tsx",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "VersionEditor.tsx",
+      "longName": "frontend/src/features/records/VersionEditor.tsx",
+      "path": "frontend/src/features/records/VersionEditor.tsx"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/bdd/steps/test_cu07_agregar_version.py",
+      "enabled": true,
+      "qualifier": "UTS",
+      "name": "test_cu07_agregar_version.py",
+      "longName": "backend/tests/bdd/steps/test_cu07_agregar_version.py",
+      "path": "backend/tests/bdd/steps/test_cu07_agregar_version.py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/records/api.py",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "api.py",
+      "longName": "backend/app/records/api.py",
+      "path": "backend/app/records/api.py"
+    },
+    {
+      "key": "PSMR-FORO:frontend/src/features/sessions/SessionsView.tsx",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "SessionsView.tsx",
+      "longName": "frontend/src/features/sessions/SessionsView.tsx",
+      "path": "frontend/src/features/sessions/SessionsView.tsx"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/identity/service.py",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "service.py",
+      "longName": "backend/app/identity/service.py",
+      "path": "backend/app/identity/service.py"
+    },
+    {
+      "key": "PSMR-FORO:frontend/src/features/traceability/TraceView.tsx",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "TraceView.tsx",
+      "longName": "frontend/src/features/traceability/TraceView.tsx",
+      "path": "frontend/src/features/traceability/TraceView.tsx"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/integration/test_certified_work.py",
+      "enabled": true,
+      "qualifier": "UTS",
+      "name": "test_certified_work.py",
+      "longName": "backend/tests/integration/test_certified_work.py",
+      "path": "backend/tests/integration/test_certified_work.py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/integration/test_authenticated_records.py",
+      "enabled": true,
+      "qualifier": "UTS",
+      "name": "test_authenticated_records.py",
+      "longName": "backend/tests/integration/test_authenticated_records.py",
+      "path": "backend/tests/integration/test_authenticated_records.py"
+    },
+    {
+      "key": "PSMR-FORO:frontend/src/features/tasks/TasksView.tsx",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "TasksView.tsx",
+      "longName": "frontend/src/features/tasks/TasksView.tsx",
+      "path": "frontend/src/features/tasks/TasksView.tsx"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/unit/test_task_service.py",
+      "enabled": true,
+      "qualifier": "UTS",
+      "name": "test_task_service.py",
+      "longName": "backend/tests/unit/test_task_service.py",
+      "path": "backend/tests/unit/test_task_service.py"
+    },
+    {
+      "key": "PSMR-FORO:frontend/tests/TasksView.test.tsx",
+      "enabled": true,
+      "qualifier": "UTS",
+      "name": "TasksView.test.tsx",
+      "longName": "frontend/tests/TasksView.test.tsx",
+      "path": "frontend/tests/TasksView.test.tsx"
+    }
+  ],
+  "facets": []
+}

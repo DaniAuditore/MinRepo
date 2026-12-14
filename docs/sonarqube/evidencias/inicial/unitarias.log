@@ -1,0 +1,75 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-8.4.2, pluggy-1.7.0
+rootdir: C:\Users\00rap\Documents\GitHub\Pruebas-Software_MinRepo\MinRepo\backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0, bdd-8.1.0, cov-7.1.0
+collected 162 items
+
+backend\tests\unit\test_audit_rules.py ..                                [  1%]
+backend\tests\unit\test_cdh_session_rules.py ...................         [ 12%]
+backend\tests\unit\test_cdh_session_service.py ..........                [ 19%]
+backend\tests\unit\test_database.py ..                                   [ 20%]
+backend\tests\unit\test_db_target.py ........                            [ 25%]
+backend\tests\unit\test_http_boundary.py ....                            [ 27%]
+backend\tests\unit\test_identity_credentials.py ........                 [ 32%]
+backend\tests\unit\test_identity_service.py ....                         [ 35%]
+backend\tests\unit\test_liveness.py .                                    [ 35%]
+backend\tests\unit\test_records_direct_service.py ..........             [ 41%]
+backend\tests\unit\test_records_intake_service.py ...................... [ 55%]
+                                                                         [ 55%]
+backend\tests\unit\test_records_period_service.py ..........             [ 61%]
+backend\tests\unit\test_records_rules.py ...............                 [ 70%]
+backend\tests\unit\test_task_review_rules.py .                           [ 71%]
+backend\tests\unit\test_task_rules.py .........                          [ 77%]
+backend\tests\unit\test_task_service.py ...                              [ 79%]
+backend\tests\unit\test_traceability_policy.py .......................   [ 93%]
+backend\tests\unit\test_version_content.py ....                          [ 95%]
+backend\tests\unit\test_version_service.py .......                       [100%]
+
+- generated xml file: C:\Users\00rap\Documents\GitHub\Pruebas-Software_MinRepo\MinRepo\docs\sonarqube\evidencias\inicial\unitarias.xml -
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.13-final-0 _______________
+
+Name                                     Stmts   Miss Branch BrPart  Cover   Missing
+------------------------------------------------------------------------------------
+backend\app\__init__.py                      0      0      0      0   100%
+backend\app\account_lifecycle.py            11      1      0      0    91%   18
+backend\app\cdh_sessions\__init__.py         0      0      0      0   100%
+backend\app\cdh_sessions\api.py             60      5      0      0    92%   28-35
+backend\app\cdh_sessions\domain.py          81      0     32      0   100%
+backend\app\cdh_sessions\repository.py      42     21      4      0    46%   19, 34, 37, 42, 54-65, 68, 76-80, 83, 92-99, 102
+backend\app\cdh_sessions\service.py         39      0     10      0   100%
+backend\app\core\__init__.py                 0      0      0      0   100%
+backend\app\core\actor.py                   33      4      6      1    82%   31-33, 46
+backend\app\core\audit.py                   16      1      0      0    94%   31
+backend\app\core\database.py                10      2      0      0    80%   13, 18
+backend\app\core\errors.py                  33      0      0      0   100%
+backend\app\core\sql_actor.py                7      2      0      0    71%   15-16
+backend\app\identity\api.py                 40     17      0      0    58%   26-34, 39-42, 47-51, 56-57, 62
+backend\app\identity\browser.py             20      4      6      1    73%   13-20, 38
+backend\app\identity\credentials.py         24      0      2      0   100%
+backend\app\identity\input.py               19      1      2      1    90%   31
+backend\app\identity\service.py             80      8     20      0    90%   20-38
+backend\app\identity\store.py               44     20      2      0    52%   22, 28-35, 41-51, 55-58, 62, 69, 78-86, 90, 99, 108-123
+backend\app\main.py                         31      0      0      0   100%
+backend\app\records\__init__.py              0      0      0      0   100%
+backend\app\records\api.py                 155      5      4      0    97%   34-41
+backend\app\records\domain.py              161      0     24      0   100%
+backend\app\records\repository.py          109     72     18      0    29%   35, 54, 57, 60, 63-68, 73-77, 80, 93-106, 109-113, 116-120, 125-141, 147-155, 160-170, 181-205, 210-222, 233-243, 248-266, 271-312, 329-336, 339-340, 343-354, 359-361, 368-377
+backend\app\records\service.py             227      8     92      6    96%   196, 359, 362, 458-460, 463, 502
+backend\app\records\version_api.py          53      7      0      0    87%   25-26, 68, 77-78, 89, 94
+backend\app\records\version_content.py      20      2     16      2    83%   15->26, 31-32
+backend\app\records\version_service.py      55      0     22      0   100%
+backend\app\records\version_store.py        36     13      0      0    64%   28-29, 38, 49-59, 65-77, 81-86, 90-99
+backend\app\tasks\api.py                    87     26      8      0    64%   29-39, 100, 107-116, 121, 128-132, 144-153, 160, 171
+backend\app\tasks\domain.py                 49      0     12      0   100%
+backend\app\tasks\repository.py             44     29      6      0    30%   14-28, 32-40, 44-53, 59, 71-79, 83-98, 107-115, 119-127, 131-139, 143-156
+backend\app\tasks\service.py                98      6     44      4    93%   52, 77->82, 104-105, 114, 183, 200
+backend\app\traceability\api.py             34      0      2      0   100%
+backend\app\traceability\projection.py      17      0      6      0   100%
+backend\app\traceability\repository.py      57     21     10      0    54%   55-92, 96-98, 107, 114
+backend\app\traceability\service.py         48      0     24      0   100%
+------------------------------------------------------------------------------------
+TOTAL                                     1840    275    372     15    84%
+Coverage XML written to file backend/coverage.xml
+============================= 162 passed in 3.01s =============================

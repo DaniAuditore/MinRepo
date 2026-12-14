@@ -1,0 +1,21 @@
+{
+  "task": {
+    "id": "8024a31e-6fbc-4dd1-9082-feb2abd757da",
+    "type": "REPORT",
+    "componentId": "b9c7e8cc-719d-4ea7-82da-4ea4c7e3aba8",
+    "componentKey": "PSMR",
+    "componentName": "PSMR",
+    "componentQualifier": "TRK",
+    "analysisId": "6b1fbb65-bdb2-46b7-9f16-4aa30950dc8d",
+    "status": "SUCCESS",
+    "submittedAt": "2026-12-14T23:09:40+0000",
+    "submitterLogin": "admin",
+    "startedAt": "2026-12-14T23:09:42+0000",
+    "executedAt": "2026-12-14T23:09:44+0000",
+    "executionTimeMs": 2387,
+    "hasScannerContext": true,
+    "warningCount": 0,
+    "warnings": [],
+    "infoMessages": []
+  }
+}

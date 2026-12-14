@@ -1,0 +1,29 @@
+{
+  "paging": {
+    "pageIndex": 1,
+    "pageSize": 10,
+    "total": 1
+  },
+  "analyses": [
+    {
+      "key": "b7041854-4e3c-4136-9943-9da25f9857dd",
+      "date": "2026-12-14T23:11:03+0000",
+      "events": [
+        {
+          "key": "0b62a712-b026-4d6e-85e8-03de4b37f255",
+          "category": "SQ_UPGRADE",
+          "name": "26.12.0.136340"
+        },
+        {
+          "key": "c70fe0d9-e7bf-4314-a91f-d143f7f4eb62",
+          "category": "VERSION",
+          "name": "0.1.0"
+        }
+      ],
+      "projectVersion": "0.1.0",
+      "manualNewCodePeriodBaseline": false,
+      "revision": "98c071c2ff4030bb8e150baecbad90acbc462377",
+      "detectedCI": "undetected"
+    }
+  ]
+}

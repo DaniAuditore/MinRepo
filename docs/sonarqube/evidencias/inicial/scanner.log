@@ -1,0 +1,131 @@
+ Container minrepo-foro-scanner-run-b72d5a039a7e Creating 
+ Container minrepo-foro-scanner-run-b72d5a039a7e Created 
+23:11:00.018 WARN  Property 'sonar.working.directory' with value '/tmp/.scannerwork' is overridden with value '/tmp/psmr-scan'
+23:11:00.022 INFO  Scanner configuration file: /opt/sonar-scanner/conf/sonar-scanner.properties
+23:11:00.024 INFO  Project root configuration file: /usr/src/sonar-project.properties
+23:11:00.040 INFO  SonarScanner CLI 8.5.0.16571
+23:11:00.048 INFO  Linux 5.15.167.4-microsoft-standard-WSL2 amd64
+23:11:00.733 INFO  Communicating with SonarQube Community Build 26.12.0.136340
+23:11:00.734 INFO  JRE provisioning: os[linux], arch[x86_64]
+23:11:02.422 INFO  Starting SonarScanner Engine...
+23:11:02.423 INFO  Java 21.0.13.1 Eclipse Adoptium (64-bit)
+23:11:03.058 INFO  Load global settings
+23:11:03.132 INFO  Load global settings (done) | time=73ms
+23:11:03.138 INFO  Server id: 303924D4-AaJ2yYHevpWMEmkHRiGN
+23:11:03.374 INFO  Loading required plugins
+23:11:03.375 INFO  Load plugins index
+23:11:03.390 INFO  Load plugins index (done) | time=13ms
+23:11:03.390 INFO  Load/download plugins
+23:11:03.666 INFO  Load/download plugins (done) | time=276ms
+23:11:03.888 INFO  Load project settings for component key: 'PSMR-FORO'
+23:11:03.903 INFO  Load project settings for component key: 'PSMR-FORO' (done) | time=14ms
+23:11:03.918 INFO  Process project properties
+23:11:05.531 INFO  Process project properties (done) | time=1612ms
+23:11:05.537 INFO  Project key: PSMR-FORO
+23:11:05.537 INFO  Base dir: /usr/src
+23:11:05.537 INFO  Working dir: /tmp/psmr-scan
+23:11:05.583 INFO  Load quality profiles
+23:11:05.611 INFO  Load quality profiles (done) | time=27ms
+23:11:05.633 INFO  Load active rules
+23:11:05.754 INFO  Load active rules (done) | time=120ms
+23:11:05.759 INFO  Load analysis cache
+23:11:05.768 INFO  Load analysis cache (404) | time=8ms
+23:11:05.846 INFO  Preprocessing files...
+23:11:07.457 INFO  3 languages detected in 146 preprocessed files (done) | time=1610ms
+23:11:07.457 INFO  104 files ignored because of scm ignore settings
+23:11:07.459 INFO  Loading plugins for detected languages
+23:11:07.459 INFO  Load/download plugins
+23:11:08.324 INFO  Load/download plugins (done) | time=865ms
+23:11:08.455 INFO  Load project repositories
+23:11:08.543 INFO  Load project repositories (done) | time=87ms
+23:11:08.569 INFO  Indexing files...
+23:11:08.570 INFO  Project configuration:
+23:11:09.122 INFO  146 files indexed (done) | time=552ms
+23:11:09.123 INFO  Quality profile for css: Sonar way comprehensive
+23:11:09.123 INFO  Quality profile for py: Sonar way comprehensive
+23:11:09.123 INFO  Quality profile for ts: Sonar way comprehensive
+23:11:09.125 INFO  ------------- Run sensors on module MinRepo - Foro 07
+23:11:09.148 INFO  Load metrics repository
+23:11:09.160 INFO  Load metrics repository (done) | time=12ms
+23:11:09.675 INFO  Sensor IaC YAML File Type Classification Sensor [iac]
+23:11:09.678 INFO  Sensor IaC YAML File Type Classification Sensor [iac] (done) | time=3ms
+23:11:09.678 INFO  Sensor IaC hadolint report Sensor [iac]
+23:11:09.678 INFO  Sensor IaC hadolint report Sensor [iac] (done) | time=0ms
+23:11:09.679 INFO  Sensor Java Config Sensor [iac]
+23:11:09.679 INFO  There are no files to be analyzed for the Java language
+23:11:09.679 INFO  Sensor Java Config Sensor [iac] (done) | time=0ms
+23:11:09.679 INFO  Sensor IaC Docker Sensor [iac]
+23:11:09.683 INFO  There are no files to be analyzed for the Docker language
+23:11:09.683 INFO  Sensor IaC Docker Sensor [iac] (done) | time=4ms
+23:11:09.683 INFO  Sensor Python Sensor [python]
+23:11:26.895 INFO  Starting global symbols computation
+23:11:26.896 INFO  105 source files to be analyzed
+23:11:27.773 INFO  105/105 source files have been analyzed
+23:11:27.773 INFO  Finished step global symbols computation in 877ms
+23:11:27.844 INFO  Starting rules execution
+23:11:27.844 INFO  105 source files to be analyzed
+23:11:29.693 INFO  105/105 source files have been analyzed
+23:11:29.693 INFO  Finished step rules execution in 1848ms
+23:11:29.693 INFO  The Python analyzer was able to leverage cached data from previous analyses for 0 out of 105 files. These files were not parsed.
+23:11:29.695 INFO  Sensor Python Sensor [python] (done) | time=20011ms
+23:11:29.695 INFO  Sensor Cobertura Sensor for Python coverage [python]
+23:11:45.414 INFO  Python test coverage
+23:11:45.415 INFO  Parsing report '/usr/src/backend/coverage.xml'
+23:11:45.540 INFO  Sensor Cobertura Sensor for Python coverage [python] (done) | time=15845ms
+23:11:45.540 INFO  Sensor PythonXUnitSensor [python]
+23:12:01.396 INFO  Sensor PythonXUnitSensor [python] (done) | time=15855ms
+23:12:01.396 INFO  Sensor Python Dependency Sensor [python]
+23:12:01.398 INFO  Sensor Python Dependency Sensor [python] (done) | time=2ms
+23:12:01.398 INFO  Sensor JavaScript/TypeScript Coverage [javascript]
+23:12:01.400 INFO  Analysing [/usr/src/frontend/coverage/lcov.info]
+23:12:01.628 INFO  Sensor JavaScript/TypeScript Coverage [javascript] (done) | time=229ms
+23:12:01.628 INFO  Sensor TextAndSecretsSensor [text]
+23:12:01.640 INFO  Available processors: 16
+23:12:01.640 INFO  Using 16 threads for analysis.
+23:12:01.819 INFO  Start fetching files for the text and secrets analysis
+23:12:01.823 INFO  Using Git CLI to retrieve dirty files
+23:12:01.832 WARN  Retrieving only language associated files, make sure to run the analysis inside a git repository to make use of inclusions specified via "sonar.text.inclusions"
+23:12:01.833 INFO  Starting the text and secrets analysis
+23:12:01.833 INFO  133 source files to be analyzed for the text and secrets analysis
+23:12:01.964 INFO  133/133 source files have been analyzed for the text and secrets analysis
+23:12:01.967 INFO  Sensor TextAndSecretsSensor [text] (done) | time=339ms
+23:12:01.969 INFO  ------------- Run sensors on project
+23:12:02.149 INFO  Sensor JavaScript/TypeScript/CSS analysis [javascript]
+23:12:02.387 INFO  Detected os: Linux arch: amd64 alpine: false. Platform: LINUX_X64
+23:12:02.388 INFO  Deploy location /opt/sonar-scanner/.sonar/js/node-runtime, tagetRuntime: /opt/sonar-scanner/.sonar/js/node-runtime/node,  version: /opt/sonar-scanner/.sonar/js/node-runtime/version.txt
+23:12:04.705 INFO  Using embedded Node.js runtime.
+23:12:04.705 INFO  Using Node.js executable: '/opt/sonar-scanner/.sonar/js/node-runtime/node'.
+23:12:06.981 INFO  Memory configuration: OS (15430 MB), Node.js (4288 MB).
+23:12:07.013 INFO  gRPC analyze-project server listening on 127.0.0.1:34061
+23:12:07.125 INFO  Plugin version: [14.6.0.46571]
+23:12:11.005 INFO  Found 1 tsconfig.json file(s): [/usr/src/frontend/tsconfig.json]
+23:12:23.343 INFO  28 source files to be analyzed
+23:12:23.344 INFO  Creating TypeScript(6.0.3) program with configuration file /usr/src/frontend/tsconfig.json [lib: lib.es2022.d.ts, lib.dom.d.ts, lib.dom.iterable.d.ts]
+23:12:23.344 INFO  Analyzing 27 file(s) from tsconfig /usr/src/frontend/tsconfig.json (322 total files in program)
+23:12:23.344 INFO  28/28 source files have been analyzed
+23:12:23.352 INFO  Hit the cache for 0 out of 27
+23:12:23.352 INFO  Miss the cache for 27 out of 27: ANALYSIS_MODE_INELIGIBLE [27/27]
+23:12:23.352 INFO  Sensor JavaScript/TypeScript/CSS analysis [javascript] (done) | time=21203ms
+23:12:23.353 INFO  Sensor IaC Project Sensor [iac]
+23:12:23.353 INFO  Sensor IaC Project Sensor [iac] (done) | time=0ms
+23:12:23.353 INFO  Sensor Zero Coverage Sensor
+23:12:23.356 INFO  Sensor Zero Coverage Sensor (done) | time=2ms
+23:12:23.356 INFO  ------------- Gather SCA dependencies on project
+23:12:23.358 INFO  Dependency analysis skipped
+23:12:23.360 INFO  SCM Publisher SCM provider for this project is: git
+23:12:23.361 INFO  SCM Publisher 132 source files to be analyzed
+23:12:24.556 INFO  SCM Publisher 132/132 source files have been analyzed (done) | time=1195ms
+23:12:24.564 INFO  CPD Executor 10 files had no CPD blocks
+23:12:24.565 INFO  CPD Executor Calculating CPD for 57 files
+23:12:24.585 INFO  CPD Executor CPD calculation finished (done) | time=20ms
+23:12:24.587 INFO  SCM revision ID '98c071c2ff4030bb8e150baecbad90acbc462377'
+23:12:25.072 INFO  Analysis report generated in 480ms, dir size=1.5 MB
+23:12:25.339 INFO  Analysis report compressed in 267ms, zip size=801.4 kB
+23:12:25.391 INFO  Analysis report uploaded in 52ms
+23:12:25.393 INFO  ANALYSIS SUCCESSFUL, you can find the results at: http://sonar:9000/dashboard?id=PSMR-FORO
+23:12:25.394 INFO  Note that you will be able to access the updated dashboard once the server has processed the submitted analysis report
+23:12:25.394 INFO  More about the report processing at http://sonar:9000/api/ce/task?id=bf0d90a3-c0de-45e7-9d70-61a576a191b4
+23:12:25.583 INFO  Analysis total time: 1:23.123 min
+23:12:25.584 INFO  SonarScanner Engine completed successfully
+23:12:25.626 INFO  EXECUTION SUCCESS
+23:12:25.628 INFO  Total time: 1:25.606s

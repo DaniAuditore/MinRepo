@@ -1,0 +1,10 @@
+{
+  "settings": [
+    {
+      "key": "sonar.multi-quality-mode.enabled",
+      "value": "false",
+      "parentValue": "true"
+    }
+  ],
+  "setSecuredSettings": []
+}
