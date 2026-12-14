@@ -2,10 +2,9 @@
 
 import argparse
 import os
-from pathlib import Path
 import subprocess
 import sys
-
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -13,7 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 def run(command, output, name, cwd=ROOT):
     print(name, flush=True)
     with (output / f"{name}.log").open("w", encoding="utf-8") as log:
-        process = subprocess.run(command, cwd=cwd, stdout=log, stderr=subprocess.STDOUT)
+        process = subprocess.run(
+            command, cwd=cwd, stdout=log, stderr=subprocess.STDOUT, check=False
+        )
     if process.returncode:
         print(f"Salida {process.returncode}. Consulte {output / (name + '.log')}")
     return process.returncode
@@ -39,24 +40,53 @@ def main():
         parser.error("TEST_DATABASE_URL debe apuntar a PostgreSQL de pruebas aislado")
     output = args.output
     output.mkdir(parents=True, exist_ok=True)
-    npm = ["node", str(args.npm_cli.resolve())] if args.npm_cli else [
-        "npm.cmd" if os.name == "nt" else "npm"
-    ]
+    npm = (
+        ["node", str(args.npm_cli.resolve())]
+        if args.npm_cli
+        else ["npm.cmd" if os.name == "nt" else "npm"]
+    )
     pytest = [sys.executable, "-m", "pytest", "--color=no", "-rs"]
     ruff = [sys.executable, "-m", "ruff"]
     commands = [
-        (pytest + ["tests/integration", f"--junitxml={output / 'integracion.xml'}"], "integracion", ROOT / "backend"),
-        (pytest + ["tests/bdd", f"--junitxml={output / 'bdd.xml'}"], "bdd", ROOT / "backend"),
-        (pytest + [
-            "backend/tests/unit", "--cov=backend/app",
-            "--cov-config=backend/pyproject.toml", "--cov-branch",
-            "--cov-report=term-missing", "--cov-report=xml:backend/coverage.xml",
-            f"--junitxml={output / 'unitarias.xml'}",
-        ], "unitarias", ROOT),
+        (
+            pytest + ["tests/integration", f"--junitxml={output / 'integracion.xml'}"],
+            "integracion",
+            ROOT / "backend",
+        ),
+        (
+            pytest + ["tests/bdd", f"--junitxml={output / 'bdd.xml'}"],
+            "bdd",
+            ROOT / "backend",
+        ),
+        (
+            pytest
+            + [
+                "backend/tests/unit",
+                "--cov=backend/app",
+                "--cov-config=backend/pyproject.toml",
+                "--cov-branch",
+                "--cov-report=term-missing",
+                "--cov-report=xml:backend/coverage.xml",
+                f"--junitxml={output / 'unitarias.xml'}",
+            ],
+            "unitarias",
+            ROOT,
+        ),
         (ruff + ["check", "."], "ruff-check", ROOT / "backend"),
         (ruff + ["format", "--check", "."], "ruff-format", ROOT / "backend"),
-        (npm + ["run", "coverage", "--", "--reporter=default", "--reporter=junit",
-                f"--outputFile.junit={output / 'frontend.xml'}"], "frontend", ROOT / "frontend"),
+        (
+            npm
+            + [
+                "run",
+                "coverage",
+                "--",
+                "--reporter=default",
+                "--reporter=junit",
+                f"--outputFile.junit={output / 'frontend.xml'}",
+            ],
+            "frontend",
+            ROOT / "frontend",
+        ),
         (npm + ["run", "lint"], "eslint", ROOT / "frontend"),
         (npm + ["run", "build"], "build", ROOT / "frontend"),
     ]

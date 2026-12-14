@@ -6,6 +6,8 @@
 
 Ejecute desde la raíz de MinRepo, en PowerShell. Se utilizaron Python 3.12.13, Node 24.14.1 y npm 11.11.0, más uv para instalar el backend desde su lockfile. Los scripts usan ambos lockfiles y el Compose del repositorio, que fija PostgreSQL 17.12, SonarQube Community Build 26.12.0.136340 y la imagen del scanner. El binario OCI informó SonarScanner CLI 8.5.0.16571.
 
+Verifique `node --version` y `npm.cmd --version` desde la misma terminal. Para una instalación local de npm, el script de pruebas admite `--npm-cli RUTA/npm-cli.js` y usa el ejecutable `node` del `PATH`.
+
 1. Copie `.env.example` a `.env.foro`. Sustituya las tres contraseñas de ejemplo por valores distintos y aleatorios y actualice las URL del mismo archivo. Mantenga libre el puerto loopback 9000 para SonarQube y el 55432 para PostgreSQL de pruebas.
 2. Inicie exclusivamente SonarQube y PostgreSQL de pruebas.
 
@@ -22,6 +24,7 @@ Ejecute desde la raíz de MinRepo, en PowerShell. Se utilizaron Python 3.12.13, 
    $headers = @{ Authorization = 'Bearer ' + $env:SONAR_TOKEN }
    Invoke-RestMethod -Method Post -Uri "$sonar/api/projects/create" -Headers $headers -Body @{
        project='PSMR-FORO'; name='MinRepo - Foro 07'; mainBranch='main'; visibility='private'
+       newCodeDefinitionType='NUMBER_OF_DAYS'; newCodeDefinitionValue='30'
    }
    foreach ($language in 'py', 'ts', 'css') {
        Invoke-RestMethod -Method Post -Uri "$sonar/api/qualityprofiles/add_project" -Headers $headers -Body @{
@@ -30,11 +33,11 @@ Ejecute desde la raíz de MinRepo, en PowerShell. Se utilizaron Python 3.12.13, 
    }
    ```
 
-   Se conserva el gate incorporado **Sonar way** y la definición heredada de código nuevo `PREVIOUS_VERSION`, tal como las devuelve la API en las dos mediciones. Las métricas de la tabla principal son globales. Consulte [la referencia de modo](https://docs.sonarsource.com/sonarqube-community-build/instance-administration/analysis-functions/instance-mode/standard-experience) y el [Web API de la instancia](http://127.0.0.1:9000/web_api).
+   Se conserva el gate incorporado **Sonar way**. La creación fija 30 días de código nuevo para la rama `main`. La consulta con `branch=main` devuelve `NUMBER_OF_DAYS`; la consulta del proyecto sin rama devuelve el valor heredado `PREVIOUS_VERSION`. Las métricas de la tabla principal son globales. Consulte [la referencia de modo](https://docs.sonarsource.com/sonarqube-community-build/instance-administration/analysis-functions/instance-mode/standard-experience) y el [Web API de la instancia](http://127.0.0.1:9000/web_api).
 
 ## Repetir la comparación
 
-Use dos checkouts limpios con la revisión indicada en cada `evidencias/<fase>/ejecucion.json`. Para el original cree un worktree desechable con `git worktree add --detach ../MinRepo-linea-base 98c071c2ff4030bb8e150baecbad90acbc462377`. Copie allí el directorio `scripts/` de esta rama y su `.env.foro`. Use un directorio de salida nuevo por medición. El primer análisis debe realizarse antes del posterior en el proyecto `PSMR-FORO` recién creado. El escáner comprueba que los archivos de código y pruebas coincidan con la revisión confirmada en Git.
+Use dos checkouts limpios con la revisión indicada en cada `evidencias/<fase>/ejecucion.json`. Para la línea base, cree un clon completo con `git clone --no-hardlinks . ../MinRepo-linea-base` y `git -C ../MinRepo-linea-base switch --detach 98c071c2ff4030bb8e150baecbad90acbc462377`. Copie allí el directorio `scripts/` de esta rama y su `.env.foro`. El clon completo permite al scanner acceder a los datos SCM dentro del montaje de Docker. Use un directorio de salida nuevo por medición. El primer análisis debe realizarse antes del posterior en el proyecto `PSMR-FORO` recién creado. El escáner comprueba que los archivos de código y pruebas coincidan con la revisión confirmada en Git.
 
 En cada checkout instale dependencias, cargue la URL de prueba y ejecute las suites y el scanner.
 

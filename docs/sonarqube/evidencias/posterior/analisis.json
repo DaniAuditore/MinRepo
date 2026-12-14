@@ -1,0 +1,39 @@
+{
+  "paging": {
+    "pageIndex": 1,
+    "pageSize": 10,
+    "total": 2
+  },
+  "analyses": [
+    {
+      "key": "7f5a2b38-30cd-43b1-bed5-9a09216c13c6",
+      "date": "2026-12-14T23:20:01+0000",
+      "events": [
+        {
+          "key": "a11a55b6-1928-471a-9c28-de1e3e3443d5",
+          "category": "VERSION",
+          "name": "0.1.0"
+        }
+      ],
+      "projectVersion": "0.1.0",
+      "manualNewCodePeriodBaseline": false,
+      "revision": "ec7863311504f82af342fb79f34ce5d396e82f9a",
+      "detectedCI": "undetected"
+    },
+    {
+      "key": "b7041854-4e3c-4136-9943-9da25f9857dd",
+      "date": "2026-12-14T23:11:03+0000",
+      "events": [
+        {
+          "key": "0b62a712-b026-4d6e-85e8-03de4b37f255",
+          "category": "SQ_UPGRADE",
+          "name": "26.12.0.136340"
+        }
+      ],
+      "projectVersion": "0.1.0",
+      "manualNewCodePeriodBaseline": false,
+      "revision": "98c071c2ff4030bb8e150baecbad90acbc462377",
+      "detectedCI": "undetected"
+    }
+  ]
+}

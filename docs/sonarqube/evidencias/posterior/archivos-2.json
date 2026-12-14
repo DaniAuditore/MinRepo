@@ -1,0 +1,248 @@
+{
+  "paging": {
+    "pageIndex": 2,
+    "pageSize": 100,
+    "total": 133
+  },
+  "baseComponent": {
+    "key": "PSMR-FORO",
+    "name": "MinRepo - Foro 07",
+    "qualifier": "TRK",
+    "tags": [],
+    "visibility": "private",
+    "isAiCodeFixEnabled": false
+  },
+  "components": [
+    {
+      "key": "PSMR-FORO:backend/tests/unit/test_http_boundary.py",
+      "name": "test_http_boundary.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/unit/test_http_boundary.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/integration/test_identity.py",
+      "name": "test_identity.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/integration/test_identity.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/unit/test_identity_credentials.py",
+      "name": "test_identity_credentials.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/unit/test_identity_credentials.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/bdd/steps/test_identity_scenarios.py",
+      "name": "test_identity_scenarios.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/bdd/steps/test_identity_scenarios.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/unit/test_identity_service.py",
+      "name": "test_identity_service.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/unit/test_identity_service.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/unit/test_liveness.py",
+      "name": "test_liveness.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/unit/test_liveness.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/integration/test_liveness_boundary.py",
+      "name": "test_liveness_boundary.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/integration/test_liveness_boundary.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/integration/test_migration.py",
+      "name": "test_migration.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/integration/test_migration.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/integration/test_records_direct.py",
+      "name": "test_records_direct.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/integration/test_records_direct.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/unit/test_records_direct_service.py",
+      "name": "test_records_direct_service.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/unit/test_records_direct_service.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/integration/test_records_intake.py",
+      "name": "test_records_intake.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/integration/test_records_intake.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/unit/test_records_intake_service.py",
+      "name": "test_records_intake_service.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/unit/test_records_intake_service.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/integration/test_records_period.py",
+      "name": "test_records_period.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/integration/test_records_period.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/unit/test_records_period_service.py",
+      "name": "test_records_period_service.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/unit/test_records_period_service.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/unit/test_records_rules.py",
+      "name": "test_records_rules.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/unit/test_records_rules.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/integration/test_task_review.py",
+      "name": "test_task_review.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/integration/test_task_review.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/unit/test_task_review_rules.py",
+      "name": "test_task_review_rules.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/unit/test_task_review_rules.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/unit/test_task_rules.py",
+      "name": "test_task_rules.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/unit/test_task_rules.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/unit/test_task_service.py",
+      "name": "test_task_service.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/unit/test_task_service.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/integration/test_tasks.py",
+      "name": "test_tasks.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/integration/test_tasks.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/integration/test_traceability.py",
+      "name": "test_traceability.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/integration/test_traceability.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/unit/test_traceability_policy.py",
+      "name": "test_traceability_policy.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/unit/test_traceability_policy.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/unit/test_version_content.py",
+      "name": "test_version_content.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/unit/test_version_content.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/unit/test_version_service.py",
+      "name": "test_version_service.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/unit/test_version_service.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/integration/test_version_work.py",
+      "name": "test_version_work.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/integration/test_version_work.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:frontend/tests/TraceView.test.tsx",
+      "name": "TraceView.test.tsx",
+      "qualifier": "UTS",
+      "path": "frontend/tests/TraceView.test.tsx",
+      "language": "ts"
+    },
+    {
+      "key": "PSMR-FORO:frontend/src/features/traceability/TraceView.tsx",
+      "name": "TraceView.tsx",
+      "qualifier": "FIL",
+      "path": "frontend/src/features/traceability/TraceView.tsx",
+      "language": "ts"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/records/version_api.py",
+      "name": "version_api.py",
+      "qualifier": "FIL",
+      "path": "backend/app/records/version_api.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/records/version_content.py",
+      "name": "version_content.py",
+      "qualifier": "FIL",
+      "path": "backend/app/records/version_content.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/records/version_service.py",
+      "name": "version_service.py",
+      "qualifier": "FIL",
+      "path": "backend/app/records/version_service.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/records/version_store.py",
+      "name": "version_store.py",
+      "qualifier": "FIL",
+      "path": "backend/app/records/version_store.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:frontend/tests/VersionEditor.test.tsx",
+      "name": "VersionEditor.test.tsx",
+      "qualifier": "UTS",
+      "path": "frontend/tests/VersionEditor.test.tsx",
+      "language": "ts"
+    },
+    {
+      "key": "PSMR-FORO:frontend/src/features/records/VersionEditor.tsx",
+      "name": "VersionEditor.tsx",
+      "qualifier": "FIL",
+      "path": "frontend/src/features/records/VersionEditor.tsx",
+      "language": "ts"
+    }
+  ]
+}

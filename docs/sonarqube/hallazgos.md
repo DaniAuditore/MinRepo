@@ -52,3 +52,9 @@ if kind in {"resolution", "resolution_version"}:
 ```
 
 `_scope` combina detección del tipo, acceso al objeto, bloqueos y proyección de versiones. La densidad de decisiones eleva el riesgo de cambiar inadvertidamente la autorización vigente o la secuencia de bloqueos al extender el historial. Se propone separar el alcance de resoluciones en una función específica y conservar las verificaciones de los demás tipos. Para validar ese cambio, habría que ejecutar los casos de historial por rol, revocación, inexistencia, trazabilidad y concurrencia sobre PostgreSQL. Este hallazgo queda pendiente dentro del límite de dos correcciones.
+
+## Verificación posterior
+
+- **H01** quedó `CLOSED/FIXED` tras el commit `763c5c1`. La complejidad del archivo pasó de 16 a 14. [Diff](evidencias/correcciones/H01.diff) · [Prueba dirigida](evidencias/correcciones/H01-pruebas.log) · [Medida del archivo](evidencias/posterior/H01-complejidad.json)
+- **H02** quedó `CLOSED/FIXED` tras el commit `06e9d2f` y el espaciado requerido por Ruff en `ec78633`. [Diff](evidencias/correcciones/H02.diff) · [Espaciado](evidencias/correcciones/H02-espaciado.diff) · [Prueba dirigida](evidencias/correcciones/H02-pruebas.log)
+- **H03** sigue `OPEN`. La consulta por ID confirma los estados de los tres hallazgos. [API posterior](evidencias/posterior/verificacion_issues.json)

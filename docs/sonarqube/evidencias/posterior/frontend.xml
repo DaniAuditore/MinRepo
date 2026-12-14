@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="46" failures="0" errors="0" time="4.3675536">
+    <testsuite name="tests/App.test.tsx" timestamp="2026-12-14T23:19:53.107Z" hostname="Syntel" tests="5" failures="0" errors="0" skipped="0" time="0.1888059">
+        <testcase classname="tests/App.test.tsx" name="renders the Phase 00 title and reports liveness from the same-origin API" time="0.120529">
+        </testcase>
+        <testcase classname="tests/App.test.tsx" name="does not report liveness: unsuccessful HTTP status" time="0.0139383">
+        </testcase>
+        <testcase classname="tests/App.test.tsx" name="does not report liveness: unexpected health value" time="0.0209458">
+        </testcase>
+        <testcase classname="tests/App.test.tsx" name="does not report liveness: non-JSON body" time="0.0155595">
+        </testcase>
+        <testcase classname="tests/App.test.tsx" name="reports that the API is unavailable when the health request fails" time="0.016226">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/AppNavigation.test.tsx" timestamp="2026-12-14T23:19:53.110Z" hostname="Syntel" tests="1" failures="0" errors="0" skipped="0" time="0.2354792">
+        <testcase classname="tests/AppNavigation.test.tsx" name="navigates between service status, sessions, requests and resolutions" time="0.2342577">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/http.test.ts" timestamp="2026-12-14T23:19:53.110Z" hostname="Syntel" tests="5" failures="0" errors="0" skipped="0" time="0.0117242">
+        <testcase classname="tests/http.test.ts" name="sends JSON mutations with the application header and no client role" time="0.0084669">
+        </testcase>
+        <testcase classname="tests/http.test.ts" name="turns validation failures into field messages" time="0.0007617">
+        </testcase>
+        <testcase classname="tests/http.test.ts" name="explains status 401 without inventing success" time="0.000388">
+        </testcase>
+        <testcase classname="tests/http.test.ts" name="explains status 403 without inventing success" time="0.0002766">
+        </testcase>
+        <testcase classname="tests/http.test.ts" name="explains status 500 without inventing success" time="0.0002929">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/Identity.test.tsx" timestamp="2026-12-14T23:19:53.111Z" hostname="Syntel" tests="2" failures="0" errors="0" skipped="0" time="0.3941411">
+        <testcase classname="tests/Identity.test.tsx" name="signs in with a same-origin mutation and clears the displayed session after logout" time="0.2380744">
+        </testcase>
+        <testcase classname="tests/Identity.test.tsx" name="loads the accounts of a current director, creates an account and deactivates it" time="0.1545716">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/RequestsView.test.tsx" timestamp="2026-12-14T23:19:53.112Z" hostname="Syntel" tests="7" failures="0" errors="0" skipped="0" time="0.5347916">
+        <testcase classname="tests/RequestsView.test.tsx" name="CP-04-01: submits a request with an operation key and lists it as pending" time="0.1456873">
+        </testcase>
+        <testcase classname="tests/RequestsView.test.tsx" name="CP-04-02: shows the missing reference and keeps the form" time="0.0610723">
+        </testcase>
+        <testcase classname="tests/RequestsView.test.tsx" name="retries an uncertain submission with the same operation key" time="0.0602697">
+        </testcase>
+        <testcase classname="tests/RequestsView.test.tsx" name="CP-04-04: corrects a returned request sending the expected revision" time="0.0540336">
+        </testcase>
+        <testcase classname="tests/RequestsView.test.tsx" name="CP-05-01: Dirección approves fixing sensitivity, year and session" time="0.1317669">
+        </testcase>
+        <testcase classname="tests/RequestsView.test.tsx" name="CP-05-02: a return without observation shows the server requirement" time="0.0620722">
+        </testcase>
+        <testcase classname="tests/RequestsView.test.tsx" name="shows the authentication requirement when the API rejects the session" time="0.0182188">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/ResolutionsView.test.tsx" timestamp="2026-12-14T23:19:53.113Z" hostname="Syntel" tests="5" failures="0" errors="0" skipped="0" time="0.48936">
+        <testcase classname="tests/ResolutionsView.test.tsx" name="lists authorized resolutions with their period versions" time="0.0679585">
+        </testcase>
+        <testcase classname="tests/ResolutionsView.test.tsx" name="CP-06-01: Dirección creates a resolution directly with an operation key" time="0.2174437">
+        </testcase>
+        <testcase classname="tests/ResolutionsView.test.tsx" name="CP-06-02: shows a missing classification without leaving a record" time="0.0309731">
+        </testcase>
+        <testcase classname="tests/ResolutionsView.test.tsx" name="CP-07-01: adds a period version to a resolution" time="0.0714009">
+        </testcase>
+        <testcase classname="tests/ResolutionsView.test.tsx" name="CP-07-02: reports a duplicated period from the server" time="0.1001635">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/SessionsView.test.tsx" timestamp="2026-12-14T23:19:53.114Z" hostname="Syntel" tests="5" failures="0" errors="0" skipped="0" time="0.3179215">
+        <testcase classname="tests/SessionsView.test.tsx" name="CP-16-01: shows the yearly calendar with unconfirmed dates, never invented" time="0.0585539">
+        </testcase>
+        <testcase classname="tests/SessionsView.test.tsx" name="registers a session through the API and refreshes the calendar" time="0.1157154">
+        </testcase>
+        <testcase classname="tests/SessionsView.test.tsx" name="CP-16-02: shows the rejected field and keeps the typed data" time="0.0659788">
+        </testcase>
+        <testcase classname="tests/SessionsView.test.tsx" name="CP-16-03: reports a server denial" time="0.0294522">
+        </testcase>
+        <testcase classname="tests/SessionsView.test.tsx" name="maintains a session sending the expected revision" time="0.0466398">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/TasksView.test.tsx" timestamp="2026-12-14T23:19:53.115Z" hostname="Syntel" tests="10" failures="0" errors="0" skipped="0" time="1.2231934">
+        <testcase classname="tests/TasksView.test.tsx" name="presents assigned work and records progress through the backend" time="0.2851926">
+        </testcase>
+        <testcase classname="tests/TasksView.test.tsx" name="reuses the progress key after an uncertain result and starts a new operation after success" time="0.1389728">
+        </testcase>
+        <testcase classname="tests/TasksView.test.tsx" name="retries a committed advance after reload without recording it twice" time="0.1854793">
+        </testcase>
+        <testcase classname="tests/TasksView.test.tsx" name="handles progress response 403 without automatically resending" time="0.0789729">
+        </testcase>
+        <testcase classname="tests/TasksView.test.tsx" name="handles progress response 409 without automatically resending" time="0.0876675">
+        </testcase>
+        <testcase classname="tests/TasksView.test.tsx" name="handles progress response 422 without automatically resending" time="0.0679206">
+        </testcase>
+        <testcase classname="tests/TasksView.test.tsx" name="handles progress response 503 without automatically resending" time="0.0630541">
+        </testcase>
+        <testcase classname="tests/TasksView.test.tsx" name="does not offer another account the pending operation after logout" time="0.1431554">
+        </testcase>
+        <testcase classname="tests/TasksView.test.tsx" name="lets a funcionario assign a version to a practitioner with a stable operation key" time="0.0799711">
+        </testcase>
+        <testcase classname="tests/TasksView.test.tsx" name="sends an explicit approval only after opening a pending task the funcionario supervises" time="0.0913144">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/TraceView.test.tsx" timestamp="2026-12-14T23:19:53.117Z" hostname="Syntel" tests="2" failures="0" errors="0" skipped="0" time="0.4399958">
+        <testcase classname="tests/TraceView.test.tsx" name="shows object history to staff without exposing the global audit view" time="0.2539386">
+        </testcase>
+        <testcase classname="tests/TraceView.test.tsx" name="filters and pages the director audit while distinguishing local provisioning from an actor" time="0.1846026">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/VersionEditor.test.tsx" timestamp="2026-12-14T23:19:53.117Z" hostname="Syntel" tests="4" failures="0" errors="0" skipped="0" time="0.5321409">
+        <testcase classname="tests/VersionEditor.test.tsx" name="saves the assigned draft with its expected revision and selected tags" time="0.3177446">
+        </testcase>
+        <testcase classname="tests/VersionEditor.test.tsx" name="reloads the current version after a conflict without treating the old draft as saved" time="0.0888218">
+        </testcase>
+        <testcase classname="tests/VersionEditor.test.tsx" name="includes a reason for a non-applicable vote and clears current vote fields under consensus" time="0.0776034">
+        </testcase>
+        <testcase classname="tests/VersionEditor.test.tsx" name="adds a catalog tag only after confirmation and keeps the text when the server rejects it" time="0.0466147">
+        </testcase>
+    </testsuite>
+</testsuites>

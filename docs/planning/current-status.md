@@ -1,3 +1,9 @@
+# Foro 07 — Evaluación con SonarQube
+
+Rama `feature/sonarqube-quality-analysis`. Comparación de la revisión original `98c071c2ff4030bb8e150baecbad90acbc462377` con `ec7863311504f82af342fb79f34ce5d396e82f9a` en Standard Experience. SonarQube confirmó `FIXED` para H01 y H02. Code Smells 141 → 139, cobertura global 80,9 % → 81,1 %, duplicación 0,6 % en ambas e issues activos nuevos 0. Quality Gate `OK` en ambos análisis. [Comparación del foro](../sonarqube/comparacion_metricas.md)
+
+Las verificaciones de `scripts/pruebas-sonar.py` aprobaron 322 pruebas en la revisión posterior (164 unitarias, 78 de integración, 34 BDD y 46 frontend) y los chequeos de Ruff, ESLint, TypeScript y build. `scripts/analizar-sonar.py` y `scripts/comparar-sonar.py` respaldan la comparabilidad y la resolución de los issues. H03, la complejidad del alcance del historial, queda pendiente junto con la deuda restante. [Informe y reproducción](../sonarqube/README.md)
+
 # F12 — CU-08 completo; candidato de Avance 02
 
 Rama `team/final-validation`. Revisión funcional y SonarQube: `ac51229eb51b9003773e923dc769ea585b880e6a`. **43/43 CP de alcance y 10/24 CU completos (41,67 %)**. CP-08-04/05 aprobados localmente con una certificación sintética persistida y una copia de trabajo independiente. [Matriz](../traceability/avance-02.md) · [Cierre F12, comandos y resultados](../../evidence/f12/README.md).

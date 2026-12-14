@@ -1,11 +1,10 @@
 """Genera o verifica los hashes de las evidencias del foro."""
 
 import argparse
-from datetime import datetime, timezone
 import hashlib
 import json
+from datetime import UTC, datetime
 from pathlib import Path
-
 
 ROOT = Path(__file__).resolve().parents[1] / "docs" / "sonarqube"
 EVIDENCE = ROOT / "evidencias"
@@ -17,11 +16,15 @@ def provenance(path):
         return "Interfaz local de SonarQube capturada con Chromium"
     if path.name.startswith(("bdd.", "integracion.", "unitarias.")):
         return "Pytest y reporte JUnit"
-    if path.name.startswith("frontend.") or path.name in {"cobertura-frontend.info", "eslint.log", "build.log"}:
+    if path.name.startswith("frontend.") or path.name in {
+        "cobertura-frontend.info",
+        "eslint.log",
+        "build.log",
+    }:
         return "Vitest, V8, ESLint o Vite"
     if path.name.startswith("ruff-"):
         return "Ruff"
-    if path.name == "cobertura-python.xml":
+    if path.name.endswith("cobertura-python.xml"):
         return "Coverage.py"
     if path.name in {"scanner.log", "report-task.txt", "ejecucion.json"}:
         return "SonarScanner CLI y script de ejecución"
@@ -36,7 +39,8 @@ def provenance(path):
 
 def evidence_files():
     return sorted(
-        path for path in EVIDENCE.rglob("*")
+        path
+        for path in EVIDENCE.rglob("*")
         if path.is_file() and path != MANIFEST and not path.name.startswith(".")
     )
 
@@ -58,22 +62,35 @@ def main():
             for entry in json.loads(MANIFEST.read_text(encoding="utf-8"))["archivos"]
         }
         if actual != expected:
-            different = sorted(key for key in actual.keys() | expected.keys() if actual.get(key) != expected.get(key))
-            raise RuntimeError(f"Archivos ausentes, adicionales o modificados: {different}")
+            different = sorted(
+                key
+                for key in actual.keys() | expected.keys()
+                if actual.get(key) != expected.get(key)
+            )
+            raise RuntimeError(
+                f"Archivos ausentes, adicionales o modificados: {different}"
+            )
         print(f"SHA-256 verificado: {len(files)} archivos")
         return
 
     data = {
-        "generadoUtc": datetime.now(timezone.utc).isoformat(),
-        "archivos": [{
-            "ruta": path.relative_to(ROOT).as_posix(),
-            "fechaArchivoUtc": datetime.fromtimestamp(path.stat().st_mtime, timezone.utc).isoformat(),
-            "bytes": path.stat().st_size,
-            "sha256": sha256(path),
-            "procedencia": provenance(path),
-        } for path in files],
+        "generadoUtc": datetime.now(UTC).isoformat(),
+        "archivos": [
+            {
+                "ruta": path.relative_to(ROOT).as_posix(),
+                "fechaArchivoUtc": datetime.fromtimestamp(
+                    path.stat().st_mtime, UTC
+                ).isoformat(),
+                "bytes": path.stat().st_size,
+                "sha256": sha256(path),
+                "procedencia": provenance(path),
+            }
+            for path in files
+        ],
     }
-    MANIFEST.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    MANIFEST.write_text(
+        json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
 
 
 if __name__ == "__main__":

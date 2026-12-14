@@ -1,17 +1,16 @@
 """Ejecuta el scanner del foro, espera Compute Engine y conserva la evidencia."""
 
 import argparse
-from datetime import datetime, timezone
 import json
 import os
-from pathlib import Path
 import re
 import shutil
 import subprocess
 import time
+from datetime import UTC, datetime
+from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import ProxyHandler, Request, build_opener
-
 
 ROOT = Path(__file__).resolve().parents[1]
 HOST = "http://127.0.0.1:9000"
@@ -29,9 +28,12 @@ OPENER = build_opener(ProxyHandler({}))
 
 def get(endpoint, **params):
     query = f"?{urlencode(params)}" if params else ""
-    request = Request(f"{HOST}/api/{endpoint}{query}", headers={
-        "Authorization": f"Bearer {os.environ['SONAR_TOKEN']}",
-    })
+    request = Request(
+        f"{HOST}/api/{endpoint}{query}",
+        headers={
+            "Authorization": f"Bearer {os.environ['SONAR_TOKEN']}",
+        },
+    )
     with OPENER.open(request, timeout=30) as response:
         return json.load(response)
 
@@ -70,10 +72,14 @@ def main():
     parser.add_argument("output", type=lambda value: Path(value).resolve())
     parser.add_argument("--env-file", default=".env.foro")
     parser.add_argument("--compose-project", default="minrepo-foro")
-    parser.add_argument("--issues", nargs="*", default=[], help="IDs a verificar en el segundo análisis")
+    parser.add_argument(
+        "--issues", nargs="*", default=[], help="IDs a verificar en el segundo análisis"
+    )
     args = parser.parse_args()
     if not os.environ.get("SONAR_TOKEN"):
-        parser.error("Defina SONAR_TOKEN en el proceso con permisos de consulta y análisis")
+        parser.error(
+            "Defina SONAR_TOKEN en el proceso con permisos de consulta y análisis"
+        )
     output = args.output
     output.mkdir(parents=True, exist_ok=True)
     if (output / "scanner.log").exists():
@@ -87,67 +93,146 @@ def main():
     if mode["settings"][0]["value"] != "false":
         raise RuntimeError("Seleccione Standard Experience antes de ejecutar el foro")
     save(output, "modo", mode)
-    revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    revision = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
+    ).strip()
     changed = subprocess.check_output(
-        ["git", "status", "--porcelain", "--", "backend", "frontend", "sonar-project.properties"],
-        cwd=ROOT, text=True,
+        [
+            "git",
+            "status",
+            "--porcelain",
+            "--",
+            "backend",
+            "frontend",
+            "sonar-project.properties",
+        ],
+        cwd=ROOT,
+        text=True,
     )
     if changed.strip():
-        raise RuntimeError("Confirme los cambios de código y pruebas antes del análisis")
+        raise RuntimeError(
+            "Confirme los cambios de código y pruebas antes del análisis"
+        )
 
-    for source, target in (("backend/coverage.xml", "cobertura-python.xml"),
-                           ("frontend/coverage/lcov.info", "cobertura-frontend.info")):
+    for source, target in (
+        ("backend/coverage.xml", "cobertura-python.xml"),
+        ("frontend/coverage/lcov.info", "cobertura-frontend.info"),
+    ):
         shutil.copyfile(ROOT / source, output / target)
-    started_at = datetime.now(timezone.utc).isoformat()
+    started_at = datetime.now(UTC).isoformat()
     command = [
-        "docker", "compose", "--env-file", args.env_file, "-p", args.compose_project,
-        "--profile", "quality", "run", "--rm", "-T", "--no-deps",
-        "--volume", f"{output}:/foro", "scanner", "-Dsonar.working.directory=/tmp/psmr-scan",
-        "-Dsonar.scanner.metadataFilePath=/foro/report-task.txt", "-Dsonar.qualitygate.wait=false",
-        f"-Dsonar.projectKey={PROJECT}", "-Dsonar.projectName=MinRepo - Foro 07",
-        f"-Dsonar.sources={SOURCES}", f"-Dsonar.scm.revision={revision}",
+        "docker",
+        "compose",
+        "--env-file",
+        args.env_file,
+        "-p",
+        args.compose_project,
+        "--profile",
+        "quality",
+        "run",
+        "--rm",
+        "-T",
+        "--no-deps",
+        "--volume",
+        f"{output}:/foro",
+        "scanner",
+        "-Dsonar.working.directory=/tmp/psmr-scan",
+        "-Dsonar.scanner.metadataFilePath=/foro/report-task.txt",
+        "-Dsonar.qualitygate.wait=false",
+        f"-Dsonar.projectKey={PROJECT}",
+        "-Dsonar.projectName=MinRepo - Foro 07",
+        f"-Dsonar.sources={SOURCES}",
+        f"-Dsonar.scm.revision={revision}",
     ]
     with (output / "scanner.log").open("w", encoding="utf-8") as stream:
-        scanner = subprocess.run(command, cwd=ROOT, stdout=stream, stderr=subprocess.STDOUT)
-    print(f"Salida scanner: {scanner.returncode}. Consulte {output / 'scanner.log'}", flush=True)
+        scanner = subprocess.run(
+            command, cwd=ROOT, stdout=stream, stderr=subprocess.STDOUT, check=False
+        )
+    print(
+        f"Salida scanner: {scanner.returncode}. Consulte {output / 'scanner.log'}",
+        flush=True,
+    )
     scanner.check_returncode()
     metadata = dict(
         line.split("=", 1)
-        for line in (output / "report-task.txt").read_text(encoding="utf-8").splitlines()
+        for line in (output / "report-task.txt")
+        .read_text(encoding="utf-8")
+        .splitlines()
         if "=" in line
     )
     task = wait_for_task(metadata["ceTaskId"])
     save(output, "tarea", task)
     if task["task"]["status"] != "SUCCESS":
-        raise RuntimeError("El procesamiento no finalizó con SUCCESS. Consulte tarea.json")
+        raise RuntimeError(
+            "El procesamiento no finalizó con SUCCESS. Consulte tarea.json"
+        )
     analysis_id = task["task"]["analysisId"]
     print(f"Compute Engine SUCCESS. Análisis {analysis_id}", flush=True)
 
     scan_log = (output / "scanner.log").read_text(encoding="utf-8", errors="replace")
     version = re.search(r"SonarScanner CLI ([\d.]+)", scan_log)
-    save(output, "ejecucion", {
-        "revision": revision,
-        "analysisId": analysis_id,
-        "ceTaskId": metadata["ceTaskId"],
-        "startedAtUtc": started_at,
-        "serverVersion": status["version"],
-        "scannerVersion": version.group(1) if version else None,
-        "scannerExitCode": scanner.returncode,
-        "sources": SOURCES.split(","),
-        "command": command,
-    })
+    save(
+        output,
+        "ejecucion",
+        {
+            "revision": revision,
+            "analysisId": analysis_id,
+            "ceTaskId": metadata["ceTaskId"],
+            "startedAtUtc": started_at,
+            "serverVersion": status["version"],
+            "scannerVersion": version.group(1) if version else None,
+            "scannerExitCode": scanner.returncode,
+            "sources": SOURCES.split(","),
+            "command": command,
+        },
+    )
     save(output, "analisis", get("project_analyses/search", project=PROJECT, ps=10))
-    save(output, "metricas", get("measures/component", component=PROJECT, metricKeys=METRICS))
-    save(output, "quality_gate", get("qualitygates/project_status", analysisId=analysis_id))
+    save(
+        output,
+        "metricas",
+        get("measures/component", component=PROJECT, metricKeys=METRICS),
+    )
+    save(
+        output,
+        "quality_gate",
+        get("qualitygates/project_status", analysisId=analysis_id),
+    )
     gate = get("qualitygates/get_by_project", project=PROJECT)
-    save(output, "config_gate", get("qualitygates/show", name=gate["qualityGate"]["name"]))
+    save(
+        output,
+        "config_gate",
+        get("qualitygates/show", name=gate["qualityGate"]["name"]),
+    )
     save(output, "perfiles", get("qualityprofiles/search", project=PROJECT))
     save(output, "periodo_codigo_nuevo", get("new_code_periods/show", project=PROJECT))
-    export_pages(output, "archivos", "components/tree", "components", component=PROJECT, qualifiers="FIL,UTS")
-    export_pages(output, "issues", "issues/search", "issues", components=PROJECT, resolved="false")
+    save(
+        output,
+        "periodo_rama_main",
+        get("new_code_periods/show", project=PROJECT, branch="main"),
+    )
+    export_pages(
+        output,
+        "archivos",
+        "components/tree",
+        "components",
+        component=PROJECT,
+        qualifiers="FIL,UTS",
+    )
+    export_pages(
+        output,
+        "issues",
+        "issues/search",
+        "issues",
+        components=PROJECT,
+        resolved="false",
+    )
     export_pages(output, "hotspots", "hotspots/search", "hotspots", project=PROJECT)
     if args.issues:
-        save(output, "verificacion_issues", get("issues/search", issues=",".join(args.issues)))
+        save(
+            output,
+            "verificacion_issues",
+            get("issues/search", issues=",".join(args.issues)),
+        )
 
 
 if __name__ == "__main__":

@@ -1,0 +1,16 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\00rap\Documents\GitHub\Pruebas-Software_MinRepo\MinRepo\backend\.venv\Scripts\python.exe
+rootdir: C:\Users\00rap\Documents\GitHub\Pruebas-Software_MinRepo\MinRepo\backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0, bdd-8.1.0, cov-7.1.0
+collecting ... collected 7 items
+
+tests/unit/test_version_service.py::test_edit_denials_do_not_append_or_audit[ACADE-alta-True-False-NotFound] PASSED [ 14%]
+tests/unit/test_version_service.py::test_edit_denials_do_not_append_or_audit[Pregrado-baja-False-False-NotFound] PASSED [ 28%]
+tests/unit/test_version_service.py::test_edit_denials_do_not_append_or_audit[Direcci\xf3n-baja-False-False-Forbidden] PASSED [ 42%]
+tests/unit/test_version_service.py::test_edit_denials_do_not_append_or_audit[Funcionario-baja-True-True-Conflict] PASSED [ 57%]
+tests/unit/test_version_service.py::test_edit_denials_do_not_append_or_audit[None-baja-True-False-NotFound] PASSED [ 71%]
+tests/unit/test_version_service.py::test_save_revision_with_current_tags_keeps_author_and_previous_content PASSED [ 85%]
+tests/unit/test_version_service.py::test_catalog_requires_direction_and_records_only_success PASSED [100%]
+
+============================== 7 passed in 0.32s ==============================

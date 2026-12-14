@@ -1,0 +1,20 @@
+commit ec7863311504f82af342fb79f34ce5d396e82f9a
+Author:     JA-ufro <j.aravena08@ufromail.cl>
+AuthorDate: Mon Dec 14 20:19:15 2026 -0300
+Commit:     JA-ufro <j.aravena08@ufromail.cl>
+CommitDate: Mon Dec 14 20:19:15 2026 -0300
+
+    style(records): satisfy import spacing for H02
+
+diff --git a/backend/app/records/version_service.py b/backend/app/records/version_service.py
+index 68e3f4a..20f0ac2 100644
+--- a/backend/app/records/version_service.py
++++ b/backend/app/records/version_service.py
+@@ -10,7 +10,6 @@ from app.records.domain import visible_sensitivities
+ from app.records.version_content import merge_content
+ from app.records.version_store import Tag, WorkRevision
+ 
+-
+ _VERSION_NOT_FOUND_MESSAGE = "La versión no existe"
+ 
+ 

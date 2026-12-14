@@ -1,0 +1,24 @@
+I001 [*] Import block is un-sorted or un-formatted
+  --> app\records\version_service.py:1:1
+   |
+ 1 | / from uuid import UUID
+ 2 | |
+ 3 | | from sqlalchemy import Connection
+ 4 | |
+ 5 | | from app.core.audit import AuditEntry, write_audit
+ 6 | | from app.core.errors import Conflict, Forbidden, NotFound, ValidationFailed
+ 7 | | from app.core.sql_actor import load_active_actor
+ 8 | | from app.records import version_store as store
+ 9 | | from app.records.domain import visible_sensitivities
+10 | | from app.records.version_content import merge_content
+11 | | from app.records.version_store import Tag, WorkRevision
+   | |_______________________________________________________^
+help: Organize imports
+   |
+12 |
+   -
+13 | _VERSION_NOT_FOUND_MESSAGE = "La versión no existe"
+   |
+
+Found 1 error.
+[*] 1 fixable with `--fix`.

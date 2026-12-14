@@ -1,0 +1,21 @@
+{
+  "task": {
+    "id": "91d9ad20-a51e-4376-b3a1-04d66210a1fe",
+    "type": "REPORT",
+    "componentId": "d204e236-946c-4873-8222-960d9f12458e",
+    "componentKey": "PSMR-FORO",
+    "componentName": "MinRepo - Foro 07",
+    "componentQualifier": "TRK",
+    "analysisId": "7f5a2b38-30cd-43b1-bed5-9a09216c13c6",
+    "status": "SUCCESS",
+    "submittedAt": "2026-12-14T23:21:22+0000",
+    "submitterLogin": "admin",
+    "startedAt": "2026-12-14T23:21:23+0000",
+    "executedAt": "2026-12-14T23:21:24+0000",
+    "executionTimeMs": 1222,
+    "hasScannerContext": true,
+    "warningCount": 0,
+    "warnings": [],
+    "infoMessages": []
+  }
+}

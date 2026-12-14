@@ -6,7 +6,6 @@ from tempfile import NamedTemporaryFile
 import markdown
 from playwright.sync_api import sync_playwright
 
-
 REPORT = Path(__file__).resolve().parents[1] / "docs" / "sonarqube"
 
 STYLE = """
@@ -26,6 +25,8 @@ pre { padding: 2mm 3mm; background: #eef3f7; white-space: pre-wrap; break-inside
 table { border-collapse: collapse; margin: 3mm 0; width: 100%; font-size: 9pt; }
 th { color: #fff; background: #23486a; text-align: left; }
 th, td { padding: 1.35mm 2mm; border: 1px solid #ccd8e1; vertical-align: top; }
+.tabla-hallazgos th:nth-child(2) { width: 13%; }
+.tabla-hallazgos th:nth-child(3) { width: 31%; }
 tr { break-inside: avoid; }
 img { display: block; width: 100%; height: auto; max-height: 117mm; object-fit: contain; object-position: left; }
 figure { margin: 3mm 0; break-inside: avoid; }
@@ -48,7 +49,7 @@ def main():
     body = markdown.markdown(source, extensions=["tables", "fenced_code", "md_in_html"])
     html = (
         '<!doctype html><html lang="es"><head><meta charset="utf-8">'
-        '<title>MinRepo · Evaluación de calidad con SonarQube</title>'
+        "<title>MinRepo · Evaluación de calidad con SonarQube</title>"
         f"<style>{STYLE}</style></head><body>{body}</body></html>"
     )
     with NamedTemporaryFile(dir=REPORT, suffix=".html", delete=False) as stream:
@@ -65,11 +66,20 @@ def main():
             if missing:
                 raise RuntimeError(f"Imágenes ausentes: {missing}")
             page.pdf(
-                path=REPORT / "Informe_SonarQube_MinRepo.pdf", format="A4",
-                margin={"top": "15mm", "bottom": "16mm", "left": "17mm", "right": "17mm"},
-                print_background=True, display_header_footer=True,
-                header_template="<span></span>", footer_template=FOOTER,
-                outline=True, tagged=True,
+                path=REPORT / "Informe_SonarQube_MinRepo.pdf",
+                format="A4",
+                margin={
+                    "top": "15mm",
+                    "bottom": "16mm",
+                    "left": "17mm",
+                    "right": "17mm",
+                },
+                print_background=True,
+                display_header_footer=True,
+                header_template="<span></span>",
+                footer_template=FOOTER,
+                outline=True,
+                tagged=True,
             )
     finally:
         temporary.unlink()

@@ -1,0 +1,15 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\00rap\Documents\GitHub\Pruebas-Software_MinRepo\MinRepo\backend\.venv\Scripts\python.exe
+rootdir: C:\Users\00rap\Documents\GitHub\Pruebas-Software_MinRepo\MinRepo\backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0, bdd-8.1.0, cov-7.1.0
+collecting ... collected 6 items
+
+tests/unit/test_version_content.py::test_incompatible_vote_data_is_rejected[changes0] PASSED [ 16%]
+tests/unit/test_version_content.py::test_incompatible_vote_data_is_rejected[changes1] PASSED [ 33%]
+tests/unit/test_version_content.py::test_incompatible_vote_data_is_rejected[changes2] PASSED [ 50%]
+tests/unit/test_version_content.py::test_editable_allows_incomplete_fields_and_consensus_removes_current_vote PASSED [ 66%]
+tests/unit/test_version_content.py::test_unavailable_content_requires_reason_and_available_content_clears_it[historical_draft-historical_draft_reason] PASSED [ 83%]
+tests/unit/test_version_content.py::test_unavailable_content_requires_reason_and_available_content_clears_it[institutional_dialogue-institutional_dialogue_reason] PASSED [100%]
+
+============================== 6 passed in 0.28s ==============================
