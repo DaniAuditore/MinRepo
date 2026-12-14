@@ -84,10 +84,12 @@ def test_edit_denials_do_not_append_or_audit(
         assigned,
         locked,
     )
-    with pytest.raises(error):
+    with pytest.raises(error) as caught:
         version_service.save_work(
             None, actor_id, version_id, 1, {"summary": "Denegado"}
         )
+    if error is NotFound:
+        assert caught.value.body() == {"message": "La versión no existe"}
     assert len(saved) == 1
     assert base.events == []
 
