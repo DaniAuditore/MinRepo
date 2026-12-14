@@ -27,11 +27,11 @@ def merge_content(previous: dict, changes: dict) -> dict:
         ("historical_draft", "historical_draft_reason"),
         ("institutional_dialogue", "institutional_dialogue_reason"),
     ]:
-        if current.get(field) == "No disponible":
-            if not current.get(reason):
-                raise ValidationFailed(
-                    {reason: "Explique por qué el contenido no está disponible"}
-                )
-        else:
+        if current.get(field) != "No disponible":
             current.pop(reason, None)
+            continue
+        if not current.get(reason):
+            raise ValidationFailed(
+                {reason: "Explique por qué el contenido no está disponible"}
+            )
     return {name: value for name, value in current.items() if value is not None}
