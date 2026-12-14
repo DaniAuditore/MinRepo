@@ -10,7 +10,6 @@ from app.records.domain import visible_sensitivities
 from app.records.version_content import merge_content
 from app.records.version_store import Tag, WorkRevision
 
-
 _VERSION_NOT_FOUND_MESSAGE = "La versión no existe"
 
 
