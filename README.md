@@ -73,6 +73,8 @@ Los informes son `backend/coverage.xml` y `frontend/coverage/lcov.info`. Las tab
 
 El [informe del Foro 07](docs/sonarqube/README.md) documenta una evaluación independiente del Avance 02, con su propia comparación reproducible y las evidencias de ambos análisis.
 
+[Informe PDF del Foro 07](docs/sonarqube/Informe_SonarQube_MinRepo.pdf) · [Informe Word editable](docs/sonarqube/Informe_SonarQube_MinRepo.docx)
+
 1. Genere ambos informes sobre el código a analizar. Inicie `docker compose --profile quality up -d sonar`; espere a que `http://127.0.0.1:9000/api/system/status` indique `UP`.
 2. Para reproducir este avance use la instancia con el análisis F00 y seleccione ese análisis como referencia explícita. Una instalación nueva necesita reproducir primero [la línea base F00](evidence/sonarqube/baseline.md); un análisis inicial del avance por sí solo no mide el código nuevo respecto de F00. No reduzca el Quality Gate.
 3. Cree un token de análisis del proyecto e inyéctelo como `SONAR_TOKEN` **solo** en el proceso del scanner. No lo escriba en archivos versionados, argumentos de línea de comandos ni registros. Ejecute:

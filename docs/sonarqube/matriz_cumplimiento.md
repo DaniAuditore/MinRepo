@@ -14,7 +14,7 @@ La actividad se rige por «07 - Análisis del proyecto con SonarQube», publicad
 | CA08 | Ejecutar regresión | Suites existentes y verificaciones pertinentes con resultados reales | Logs y JUnit |
 | CA09 | Comparar resultados | Valores rastreables a la API y diferencias en puntos porcentuales | Tabla y JSON |
 | CA10 | Interpretar impacto | Responder las cinco preguntas con datos de ambas mediciones | Conclusiones del informe |
-| CA11 | Preparar PDF | Secciones completas, capturas legibles, paginación y versión editable | Informe PDF y fuente |
+| CA11 | Preparar informe | PDF y Word con secciones completas, capturas legibles y paginación | Informe PDF, Word editable y fuente común |
 | CA12 | Actualizar repositorio | Commits trazables y guía operativa. Publicación si el remoto la autoriza | Rama, guía y verificación remota |
 | CA13 | Garantizar integridad | Sólo datos observados y archivos identificados por SHA-256 | Manifiesto y auditoría |
 | CA14 | Auditar la entrega | Cada criterio evaluado con evidencia y pendientes explícitos | Auditoría final |

@@ -4,6 +4,8 @@ Rama `feature/sonarqube-quality-analysis`. Comparación de la revisión original
 
 Las verificaciones de `scripts/pruebas-sonar.py` aprobaron 322 pruebas en la revisión posterior (164 unitarias, 78 de integración, 34 BDD y 46 frontend) y los chequeos de Ruff, ESLint, TypeScript y build. `scripts/analizar-sonar.py` y `scripts/comparar-sonar.py` respaldan la comparabilidad y la resolución de los issues. H03, la complejidad del alcance del historial, queda pendiente junto con la deuda restante. [Informe y reproducción](../sonarqube/README.md)
 
+El cierre documental incorporó capturas del estado corregido de H01 y H02 y generó los formatos PDF y Word desde `informe.md` con `python scripts/exportar-informe.py --docker`. Se verificaron la maquetación de ambos formatos y el manifiesto SHA-256. [Informe PDF](../sonarqube/Informe_SonarQube_MinRepo.pdf) · [Informe Word](../sonarqube/Informe_SonarQube_MinRepo.docx) · [Auditoría](../sonarqube/auditoria_final.md)
+
 # F12 — CU-08 completo; candidato de Avance 02
 
 Rama `team/final-validation`. Revisión funcional y SonarQube: `ac51229eb51b9003773e923dc769ea585b880e6a`. **43/43 CP de alcance y 10/24 CU completos (41,67 %)**. CP-08-04/05 aprobados localmente con una certificación sintética persistida y una copia de trabajo independiente. [Matriz](../traceability/avance-02.md) · [Cierre F12, comandos y resultados](../../evidence/f12/README.md).

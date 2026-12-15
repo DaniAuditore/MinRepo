@@ -1,0 +1,14 @@
+[
+  {
+    "archivo": "H01.png",
+    "url": "http://127.0.0.1:9000/project/issues?id=PSMR-FORO&issues=c3ffd28b-cd8c-45c1-b03e-ad322346c93e&open=c3ffd28b-cd8c-45c1-b03e-ad322346c93e&s=TYPE_SEVERITY",
+    "capturadoUtc": "2026-12-15T02:20:58.736227+00:00",
+    "navegador": "Chromium 160.0.8195.19"
+  },
+  {
+    "archivo": "H02.png",
+    "url": "http://127.0.0.1:9000/project/issues?id=PSMR-FORO&issues=38a34c48-b3f3-468e-87af-2473db97daaa&open=38a34c48-b3f3-468e-87af-2473db97daaa&s=TYPE_SEVERITY",
+    "capturadoUtc": "2026-12-15T02:21:00.135716+00:00",
+    "navegador": "Chromium 160.0.8195.19"
+  }
+]

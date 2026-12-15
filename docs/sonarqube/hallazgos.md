@@ -2,11 +2,11 @@
 
 En la línea base de `PSMR-FORO` se detectaron 141 Code Smells. SonarQube reportó cero Bugs, Vulnerabilities y Security Hotspots en el alcance configurado. Se seleccionaron tres issues críticos que afectan las reglas de edición y la consulta de trazabilidad.
 
-| ID | Tipo y gravedad | Regla | Ubicación inicial | Acción |
-|---|---|---|---|---|
-| H01 | Code Smell · CRITICAL | `python:S3776` | `backend/app/records/version_content.py:4` | Reducir el anidamiento al normalizar los motivos de indisponibilidad. |
-| H02 | Code Smell · CRITICAL | `python:S1192` | `backend/app/records/version_service.py:20` | Centralizar el mensaje compartido por las tres negativas `NotFound`. |
-| H03 | Code Smell · CRITICAL | `python:S3776` | `backend/app/traceability/service.py:34` | Separar por tipo de objeto y validar autorización, concurrencia y proyección en un cambio posterior. |
+| ID | Tipo y gravedad | Regla | Ubicación inicial | Problema identificado | Acción propuesta |
+|---|---|---|---|---|---|
+| H01 | Code Smell · CRITICAL | `python:S3776` | `backend/app/records/version_content.py:4` | Validación de motivos con complejidad 16, sobre el límite de 15. | Reducir el anidamiento al normalizar los motivos de indisponibilidad. |
+| H02 | Code Smell · CRITICAL | `python:S1192` | `backend/app/records/version_service.py:20` | El mensaje de versión inexistente se repite en tres negativas. | Centralizar el mensaje compartido por las tres negativas `NotFound`. |
+| H03 | Code Smell · CRITICAL | `python:S3776` | `backend/app/traceability/service.py:34` | El alcance de historial concentra decisiones y alcanza complejidad 19. | Separar por tipo de objeto y validar autorización, concurrencia y proyección en un cambio posterior. |
 
 ## H01 · Normalización de contenido editable
 
@@ -55,6 +55,6 @@ if kind in {"resolution", "resolution_version"}:
 
 ## Verificación posterior
 
-- **H01** quedó `CLOSED/FIXED` tras el commit `763c5c1`. La complejidad del archivo pasó de 16 a 14. [Diff](evidencias/correcciones/H01.diff) · [Prueba dirigida](evidencias/correcciones/H01-pruebas.log) · [Medida del archivo](evidencias/posterior/H01-complejidad.json)
-- **H02** quedó `CLOSED/FIXED` tras el commit `06e9d2f` y el espaciado requerido por Ruff en `ec78633`. [Diff](evidencias/correcciones/H02.diff) · [Espaciado](evidencias/correcciones/H02-espaciado.diff) · [Prueba dirigida](evidencias/correcciones/H02-pruebas.log)
+- **H01** quedó `CLOSED/FIXED` tras el commit `763c5c1`. La complejidad del archivo pasó de 16 a 14. [Captura del cierre](evidencias/posterior/hallazgos/H01.png) · [Diff](evidencias/correcciones/H01.diff) · [Prueba dirigida](evidencias/correcciones/H01-pruebas.log) · [Medida del archivo](evidencias/posterior/H01-complejidad.json)
+- **H02** quedó `CLOSED/FIXED` tras el commit `06e9d2f` y el espaciado requerido por Ruff en `ec78633`. [Captura del cierre](evidencias/posterior/hallazgos/H02.png) · [Diff](evidencias/correcciones/H02.diff) · [Espaciado](evidencias/correcciones/H02-espaciado.diff) · [Prueba dirigida](evidencias/correcciones/H02-pruebas.log)
 - **H03** sigue `OPEN`. La consulta por ID confirma los estados de los tres hallazgos. [API posterior](evidencias/posterior/verificacion_issues.json)

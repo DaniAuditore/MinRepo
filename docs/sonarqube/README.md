@@ -1,6 +1,6 @@
 # Foro 07 · Calidad de MinRepo
 
-[Informe PDF](Informe_SonarQube_MinRepo.pdf) · [Versión editable](informe.md) · [Hallazgos](hallazgos.md) · [Comparación](comparacion_metricas.md) · [Auditoría](auditoria_final.md) · [Matriz](matriz_cumplimiento.md) · [Manifiesto](evidencias/manifiesto.json)
+[Informe PDF](Informe_SonarQube_MinRepo.pdf) · [Informe Word editable](Informe_SonarQube_MinRepo.docx) · [Fuente común](informe.md) · [Hallazgos](hallazgos.md) · [Comparación](comparacion_metricas.md) · [Auditoría](auditoria_final.md) · [Matriz](matriz_cumplimiento.md) · [Manifiesto](evidencias/manifiesto.json)
 
 ## Entorno
 
@@ -59,10 +59,12 @@ python -X utf8 scripts/comparar-sonar.py ../reproduccion-inicial ../reproduccion
 
 Vitest genera LCOV y el script convierte sólo los separadores de las rutas `SF:` a barras portables. Coverage.py genera XML con rutas relativas. SonarQube incluye las migraciones mantenidas en el alcance estático. La integración y BDD usan PostgreSQL y se registran por separado de la cobertura unitaria. Los archivos de pruebas se clasifican con las propiedades originales.
 
-## Capturas, PDF e integridad
+## Capturas, PDF, Word e integridad
 
 Con Python, instale `playwright` y `markdown` en un entorno local. Ejecute `python -m playwright install chromium`. Mientras cada medición siga visible, ejecute `python scripts/capturar-sonar.py RUTA_DE_EVIDENCIA` y, para hallazgos, añada `--issues H01=ID_H01 H02=ID_H02 H03=ID_H03`. De forma manual, la interfaz del proyecto se encuentra en [dashboard](http://127.0.0.1:9000/dashboard?id=PSMR-FORO) y [hallazgos](http://127.0.0.1:9000/project/issues?id=PSMR-FORO).
 
-Ejecute `python scripts/exportar-informe.py` para regenerar el PDF desde `informe.md`. Compruebe las evidencias versionadas con `python scripts/manifiesto-sonar.py --verify`. Los archivos se conservan en Git sin normalización de finales de línea.
+Instale `pypandoc-binary==1.17` y `python-docx==1.2.0` en un entorno Python. Ejecute `python scripts/exportar-informe.py --docker` para componer el DOCX desde `informe.md` y exportar la misma maquetación a PDF con LibreOffice en la imagen fijada por digest. Para usar LibreOffice del equipo, ejecute el script con `soffice` disponible en el `PATH`.
+
+Tras regenerar los documentos, ejecute `python scripts/manifiesto-sonar.py` para actualizar sus hashes. Compruebe ambos formatos y las evidencias versionadas con `python scripts/manifiesto-sonar.py --verify`. Los archivos de evidencia se conservan en Git sin normalización de finales de línea.
 
 Al terminar, revoque el token temporal en **My Account → Security** y ejecute `Remove-Item Env:SONAR_TOKEN`. Si desea detener los servicios, use `docker compose --env-file .env.foro -p minrepo-foro --profile quality --profile test stop sonar sonar-db test-db`. Esto conserva los volúmenes de SonarQube.

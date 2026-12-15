@@ -1,29 +1,23 @@
-<div class="portada" markdown="1">
-
-**Universidad de La Frontera**<br>
+**Universidad de La Frontera**\
 Pruebas de Software
 
 # Evaluación y mejora de la calidad del código mediante SonarQube
 
-**Proyecto MinRepo · PSMR**<br>
+**Proyecto MinRepo · PSMR**\
 Foro 07
 
-**Equipo del proyecto consignado en el SRS 1.2**<br>
-Daniel Opazo, Nicolas Toledo, Martin Zuñiga, Esteban Massa y Joaquin Aravena.
+**Integrantes**\
+Daniel Opazo, Nicolás Toledo, Martín Zuñiga, Esteban Massa y Joaquín Aravena.
 
 14 de diciembre de 2026
 
-</div>
-
-<div class="salto"></div>
-
-## 1. Descripción del proyecto
+## 1. Descripción del proyecto {#proyecto}
 
 MinRepo contiene PSMR, una plataforma académica de memoria institucional para resoluciones del Consejo de Derechos Humanos. Incluye sesiones, clasificación y registro de resoluciones, edición versionada, asignación de tareas y trazabilidad. El navegador utiliza una interfaz React 19 con TypeScript y Vite. La API FastAPI se ejecuta en Python 3.12 y utiliza servicios de aplicación, reglas de dominio y persistencia síncrona con SQLAlchemy, psycopg y PostgreSQL 17. Alembic mantiene el esquema.
 
 Se analizaron las fuentes `backend/app`, `backend/migrations` y `frontend/src`. Las pruebas en `backend/tests` y `frontend/tests` se indexaron por separado. Por la delimitación de directorios, las dependencias, binarios, documentación y evidencias quedaron fuera de las fuentes. Se incluyeron las migraciones mantenidas por el equipo porque se ejecutan al desplegar el sistema.
 
-## 2. Configuración y metodología
+## 2. Configuración y metodología {#metodologia}
 
 | Elemento | Configuración de ambas mediciones |
 |---|---|
@@ -38,64 +32,53 @@ Una corrida diagnóstica previa con el perfil predeterminado Sonar way core, en 
 
 Los logs confirman que el scanner leyó ambos informes de cobertura y que Compute Engine procesó las dos mediciones. Se normalizaron los separadores de ruta de LCOV al ejecutar Vitest en Windows. La cobertura de SonarQube usa el alcance completo de fuentes, mientras que la cobertura de terminal de Python corresponde a las pruebas unitarias de la aplicación. Las migraciones se ejercitaron contra PostgreSQL en integración.
 
-<div class="salto"></div>
+### 2.1. Resultados iniciales {#resultados-iniciales}
 
-### 2.1. Resultados iniciales
-
-<figure>
-<img src="evidencias/inicial/dashboard.png" alt="Vista Overall Code de MinRepo antes de la intervención">
-<figcaption>Figura 1. Dashboard inicial del proyecto PSMR-FORO en SonarQube, vista Overall Code.</figcaption>
-</figure>
+![Figura 1. Dashboard inicial de PSMR-FORO en SonarQube, vista Overall Code.](evidencias/inicial/dashboard.png){#fig-inicial width=176mm}
 
 **Tabla 1. Métricas globales originales**
 
-| Bugs | Vulnerabilities | Code Smells | Coverage | Duplications |
-|---:|---:|---:|---:|---:|
-| 0 | 0 | 141 | 80,9 % | 0,6 % |
+| Métrica | Inicial | Métrica | Inicial |
+|---|---:|---|---:|
+| Bugs | 0 | Maintainability Rating | A |
+| Vulnerabilities | 0 | Security Rating | A |
+| Code Smells | 141 | Reliability Rating | A |
+| Coverage | 80,9 % | Quality Gate | OK |
+| Duplications | 0,6 % | Security Hotspots | 0 |
 
-| Maintainability Rating | Security Rating | Reliability Rating | Quality Gate |
-|---:|---:|---:|---:|
-| A | A | A | OK |
+Se detectaron 18 Code Smells críticos, 65 mayores y 58 menores. La deuda estimada fue 952 minutos. El rating de mantenibilidad A resume la proporción de deuda respecto del tamaño del código. El Quality Gate informó `OK` con una lista de condiciones evaluadas vacía.
 
-Se detectaron 18 Code Smells críticos, 65 mayores y 58 menores. La deuda estimada fue 952 minutos. El rating A de mantenibilidad proviene de la proporción de deuda calculada sobre el tamaño del código. Puede coexistir con issues críticos en funciones concretas. El scanner registró cero Security Hotspots. El gate informó `OK` con una lista de condiciones evaluadas vacía.
+Línea base [`98c071c`](https://github.com/DaniAuditore/MinRepo/commit/98c071c2ff4030bb8e150baecbad90acbc462377). Análisis `b7041854-4e3c-4136-9943-9da25f9857dd`, procesado el 14 de diciembre de 2026 a las 20:12:28 (UTC−03). Tarea CE `bf0d90a3-c0de-45e7-9d70-61a576a191b4`.
 
-Línea base `98c071c2ff4030bb8e150baecbad90acbc462377`. Análisis `b7041854-4e3c-4136-9943-9da25f9857dd`, procesado el 14 de diciembre de 2026 a las 20:12:28 (UTC−03). Tarea CE `bf0d90a3-c0de-45e7-9d70-61a576a191b4`.
-
-<div class="salto"></div>
-
-## 3. Hallazgos identificados
+## 3. Hallazgos identificados {#hallazgos}
 
 **Tabla 2. Selección por impacto y gravedad**
 
-<div class="tabla-hallazgos" markdown="1">
-
-| ID | Regla | Componente y línea | Tipo y gravedad | Acción |
-|---|---|---|---|---|
-| H01 | `python:S3776` | `records/version_content.py:4` | Code Smell · CRITICAL | Reducir anidamiento en la validación de motivos. |
-| H02 | `python:S1192` | `records/version_service.py:20` | Code Smell · CRITICAL | Centralizar el mensaje repetido de versión inexistente. |
-| H03 | `python:S3776` | `traceability/service.py:34` | Code Smell · CRITICAL | Separar la resolución de alcance por tipo de objeto en un avance posterior. |
-
-</div>
+| ID | Tipo y gravedad | Regla SonarQube | Archivo y línea | Problema identificado | Acción propuesta |
+|---|---|---|---|---|---|
+| H01 | Code Smell · CRITICAL | `python:S3776` | version_content.py, L4 | Validación de motivos con complejidad 16, sobre el límite de 15. | Reducir el anidamiento de esa validación. |
+| H02 | Code Smell · CRITICAL | `python:S1192` | version_service.py, L20 | El mensaje «La versión no existe» se repite en tres negativas. | Centralizar el mensaje en una constante. |
+| H03 | Code Smell · CRITICAL | `python:S3776` | traceability/service.py, L34 | El alcance de historial concentra decisiones y alcanza complejidad 19. | Separar el alcance por tipo de objeto en un avance posterior. |
 
 ### H01. Complejidad al validar motivos de indisponibilidad
 
-Issue `c3ffd28b-cd8c-45c1-b03e-ad322346c93e`. En `merge_content`, las reglas de voto conviven con la validación anidada de motivos dentro de una iteración. SonarQube registró complejidad cognitiva 16 frente al límite 15. El anidamiento expone al equipo a cambios que conserven motivos obsoletos, omitan un error obligatorio o alteren su precedencia. Se verificaron las dos parejas campo/motivo y la compatibilidad con respuestas de voto. Véase figura 3.
+Issue `c3ffd28b-cd8c-45c1-b03e-ad322346c93e`. En `records/version_content.py`, `merge_content` reúne reglas de voto y validación anidada de motivos. El anidamiento aumenta el riesgo de conservar un motivo obsoleto, omitir un error obligatorio o alterar su precedencia. Se verificaron ambas parejas campo/motivo y la compatibilidad con las reglas de voto. Véanse [figura 4](#fig-h01-abierto) y [figura 5](#fig-h01-cerrado).
 
 ### H02. Texto duplicado en negativas de acceso
 
-Issue `38a34c48-b3f3-468e-87af-2473db97daaa`. `_editable_version` repite tres veces el mensaje «La versión no existe». Los caminos de inexistencia, visibilidad insuficiente y falta de tarea activa para Pregrado comparten deliberadamente la respuesta 404. Mantener tres mensajes separados facilita que diverjan. Una constante privada conserva el mismo cuerpo de respuesta en los tres caminos. Se comprobó el tipo de excepción, el mensaje y la ausencia de escritura y eventos de auditoría en las negativas. Véase figura 4.
+Issue `38a34c48-b3f3-468e-87af-2473db97daaa`. En `records/version_service.py`, `_editable_version` entrega la misma respuesta 404 ante inexistencia, visibilidad insuficiente o falta de tarea activa para Pregrado. Mantener tres mensajes separados facilita que diverjan. Se comprobó la excepción, el cuerpo compartido y la ausencia de escritura o eventos en las negativas. Véanse [figura 6](#fig-h02-abierto) y [figura 7](#fig-h02-cerrado).
 
 ### H03. Complejidad del alcance de historial
 
-Issue `86549278-104d-4cd7-a24d-a7e5d4e92442`. `_scope` alcanza 19 frente al límite 15. Determina los objetos consultables, ordena los bloqueos y aplica controles de visibilidad según tipo y rol. Se propone aislar la rama de resolución y versión, conservando la secuencia de consultas y bloqueos. Su riesgo está en omitir una condición de acceso o modificar el alcance de eventos. La intervención futura requiere probar acceso por rol, revocación y concurrencia sobre PostgreSQL. Se mantiene pendiente. Véase figura 5.
+Issue `86549278-104d-4cd7-a24d-a7e5d4e92442`. `_scope` determina los objetos consultables, ordena los bloqueos y aplica controles de visibilidad según tipo y rol. Se propone aislar la rama de resolución y versión para facilitar la revisión de permisos, alcance de eventos y orden de consultas. La intervención futura requiere verificar acceso por rol, revocación y concurrencia sobre PostgreSQL. Se mantiene pendiente. Véase [figura 2](#fig-h03-abierto).
 
-<div class="salto"></div>
+![Figura 2. H03 abierto en la línea base, regla python:S3776.](evidencias/hallazgos/H03.png){#fig-h03-abierto width=160mm}
 
-## 4. Correcciones implementadas
+## 4. Correcciones implementadas {#correcciones}
 
-### H01. Simplificación del flujo de validación
+### 4.1. H01 · Simplificación del flujo de validación
 
-Commit [763c5c1](https://github.com/DaniAuditore/MinRepo/commit/763c5c1). Se reemplazó el anidamiento por un flujo que limpia los motivos que dejan de aplicar antes de validar los casos restantes.
+Se reemplazó el anidamiento por un flujo que limpia los motivos que dejan de aplicar antes de validar los casos restantes. [Commit 763c5c1](https://github.com/DaniAuditore/MinRepo/commit/763c5c1c5a00aa16d944ade67b0e4a4299139a4b)
 
 **Antes**
 
@@ -121,9 +104,9 @@ if not current.get(reason):
     )
 ```
 
-### H02. Una fuente para el mensaje de versión inexistente
+### 4.2. H02 · Una fuente para el mensaje de versión inexistente
 
-Commit [06e9d2f](https://github.com/DaniAuditore/MinRepo/commit/06e9d2f). Los tres `raise NotFound` reutilizan la constante. El tipo de excepción y las condiciones de acceso se preservaron.
+Los tres `raise NotFound` reutilizan la constante. El tipo de excepción y las condiciones de acceso se preservaron. [Commit 06e9d2f](https://github.com/DaniAuditore/MinRepo/commit/06e9d2f9245102c06550d965281b7795f9f4b33b)
 
 ```python
 # Antes, este literal se repetía en las tres negativas.
@@ -134,18 +117,28 @@ _VERSION_NOT_FOUND_MESSAGE = "La versión no existe"
 raise NotFound(_VERSION_NOT_FOUND_MESSAGE)
 ```
 
-El commit [70a0d7f](https://github.com/DaniAuditore/MinRepo/commit/70a0d7f) añadió dos casos unitarios de caracterización para H01 y verificó el cuerpo 404 en las pruebas existentes de H02. Las 13 comprobaciones dirigidas pasaron en las fuentes originales. Tras las correcciones pasaron las 6 pruebas dirigidas de H01 y las 7 de H02, además de la regresión completa. La sección siguiente separa el efecto de las pruebas añadidas del cambio en las fuentes.
+### 4.3. Pruebas de caracterización y regresión {#pruebas}
 
-<div class="salto"></div>
+Se añadieron dos casos unitarios de caracterización para H01 y se verificó el cuerpo 404 en las pruebas existentes de H02. Pasaron las 13 comprobaciones dirigidas sobre las fuentes originales y, tras las correcciones, las 6 de H01, las 7 de H02 y las suites de la tabla 3. [Commit 70a0d7f](https://github.com/DaniAuditore/MinRepo/commit/70a0d7fbee4ec9bde1e264cdced00a0a90a15816)
 
-## 5. Resultados posteriores
+**Tabla 3. Resultado de las suites**
 
-<figure>
-<img src="evidencias/posterior/dashboard.png" alt="Vista Overall Code de MinRepo tras corregir H01 y H02">
-<figcaption>Figura 2. Dashboard posterior del mismo proyecto y modo en SonarQube.</figcaption>
-</figure>
+| Suite | Inicial | Posterior |
+|---|---:|---:|
+| Backend unitarias | 162 | 164 |
+| Integración PostgreSQL | 78 | 78 |
+| BDD | 34 | 34 |
+| Frontend Vitest | 46 | 46 |
+| **Total aprobado** | **320** | **322** |
+| Fallidas u omitidas | 0 | 0 |
 
-**Tabla 3. Comparación de código global**
+Ruff, ESLint, TypeScript y build aprobaron. La [sección 5.1](#interpretacion) distingue el aporte de las pruebas nuevas y el de los cambios en las fuentes.
+
+## 5. Resultados posteriores {#resultados-posteriores}
+
+![Figura 3. Dashboard posterior de PSMR-FORO en SonarQube, vista Overall Code.](evidencias/posterior/dashboard.png){#fig-posterior width=176mm}
+
+**Tabla 4. Comparación de código global**
 
 | Métrica | Inicial | Posterior | Variación |
 |---|---:|---:|---:|
@@ -162,47 +155,44 @@ El commit [70a0d7f](https://github.com/DaniAuditore/MinRepo/commit/70a0d7f) aña
 | Deuda técnica estimada | 952 min | 940 min | −12 min |
 | Complejidad cognitiva | 562 | 560 | −2 |
 
-H01 y H02 quedaron `CLOSED/FIXED`. H03 permanece `OPEN`. Los IDs activos sólo cambiaron por esos dos cierres. El gate posterior evaluó cobertura nueva 100,0 %, duplicación nueva 0,0 % y cero issues nuevos. El análisis inicial registró `OK` sin condiciones efectivas. La configuración del gate fue la misma en ambas mediciones.
+H01 y H02 quedaron `CLOSED/FIXED`. H03 permanece `OPEN`. El conjunto de IDs activos sólo cambió por esos dos cierres. El gate posterior evaluó cobertura nueva 100,0 %, duplicación nueva 0,0 % y cero issues nuevos. El análisis inicial registró `OK` sin condiciones efectivas. La configuración del gate fue la misma en ambas mediciones.
 
-<div class="salto"></div>
+### 5.1. Interpretación de cobertura y duplicación {#interpretacion}
 
-## 6. Conclusiones
+**Cobertura.** SonarQube combina líneas ejecutadas y condiciones cubiertas. El aumento de 80,9 % a 81,1 % equivale a 0,2 puntos porcentuales. Quedaron 505 líneas y 157 condiciones sin cubrir, frente a 507 y 160 inicialmente. Con el código original, los casos de caracterización cubrieron dos líneas y tres ramas adicionales de Python. Las fuentes corregidas añadieron dos líneas instrumentadas y cubiertas, y el LCOV de frontend fue idéntico.
+
+**Duplicación.** El 0,6 % representa la proporción de líneas que forman parte de bloques duplicados identificados por SonarQube. Se mantuvo en ambas mediciones. Eliminar un literal repetido resolvió H02 según su regla, mientras que la detección de bloques duplicados opera sobre secuencias más amplias. [Definición de métricas de SonarQube](https://docs.sonarsource.com/sonarqube-community-build/user-guide/code-metrics/metrics-definition)
+
+## 6. Conclusiones {#conclusiones}
 
 1. **Estado general de calidad.** El análisis posterior registró ratings A/A/A, cobertura global de 81,1 % y duplicación de 0,6 %. Quedaron 139 Code Smells, 16 de ellos críticos. El Quality Gate incorporado evaluó los cambios recientes. La deuda global sigue disponible para priorización.
 2. **Problemas más importantes.** Los dos hallazgos de complejidad afectan la comprensión de reglas de edición e historial. El mensaje duplicado de versión inexistente afecta una respuesta HTTP que debe mantenerse uniforme. Los tres fueron críticos según las reglas activas de SonarQube.
-3. **Cambios aplicados.** Se aplanó la validación de motivos y se centralizó el texto de las tres negativas 404. La regresión verificó 164 unitarias Python, 78 de integración, 34 BDD y 46 frontend, con cero fallos y omisiones. Ruff, ESLint, tipado y build pasaron. Una corrección de espaciado de H02 exigida por Ruff quedó en el commit [ec78633](https://github.com/DaniAuditore/MinRepo/commit/ec78633).
-4. **Métricas que mejoraron.** Se resolvieron dos Code Smells, la deuda estimada bajó 12 minutos y la complejidad de H01 pasó de 16 a 14. El aumento de cobertura global de 0,2 puntos porcentuales refleja ambos cambios de fuente y pruebas. Con el código original, la caracterización cubrió dos líneas y tres ramas adicionales de Python. El cambio de fuentes añadió dos líneas instrumentadas y cubiertas. Las ramas de Python no cambiaron por ese ajuste y el LCOV del frontend fue idéntico.
+3. **Cambios aplicados.** Se aplanó la validación de motivos y se centralizó el texto de las tres negativas 404. La regresión aprobó las 322 pruebas de la [sección 4.3](#pruebas). El ajuste de espaciado de H02 exigido por Ruff quedó en el [commit ec78633](https://github.com/DaniAuditore/MinRepo/commit/ec7863311504f82af342fb79f34ce5d396e82f9a).
+4. **Métricas que mejoraron.** Se resolvieron dos Code Smells, la deuda estimada bajó 12 minutos y la complejidad de H01 pasó de 16 a 14. La cobertura global aumentó 0,2 puntos porcentuales. La [sección 5.1](#interpretacion) detalla el aporte de las pruebas y de los cambios en el código.
 5. **Trabajo pendiente.** Priorizar H03 por su relación con permisos y trazabilidad. Después, revisar las funciones complejas de sesiones y tareas y los mensajes de estado de la interfaz señalados por reglas de accesibilidad. Agrupar los avisos de pruebas y APIs deprecadas para tratarlos con regresiones específicas. Revisar las funciones vacías de migraciones históricas en su contexto.
 
 El análisis estático cubre los lenguajes y reglas activados y la edición Community tiene detección limitada de inyecciones. El scanner registró que omitió el análisis de dependencias. Las pruebas dinámicas verifican los escenarios ejecutados. Los ceros registrados en Bugs, Vulnerabilities y Security Hotspots se interpretan dentro de ese alcance.
 
-## 7. Reproducibilidad y repositorio
+## 7. Reproducibilidad y repositorio {#reproducibilidad}
 
-Revisión posterior `ec7863311504f82af342fb79f34ce5d396e82f9a`. Análisis `7f5a2b38-30cd-43b1-bed5-9a09216c13c6`, procesado el 14 de diciembre de 2026 a las 20:21:24 (UTC−03). Tarea CE `91d9ad20-a51e-4376-b3a1-04d66210a1fe`.
+Revisión posterior [`ec78633`](https://github.com/DaniAuditore/MinRepo/commit/ec7863311504f82af342fb79f34ce5d396e82f9a). Análisis `7f5a2b38-30cd-43b1-bed5-9a09216c13c6`, procesado el 14 de diciembre de 2026 a las 20:21:24 (UTC−03). Tarea CE `91d9ad20-a51e-4376-b3a1-04d66210a1fe`.
 
-Use los dos commits indicados. Instale dependencias desde los lockfiles, levante SonarQube y PostgreSQL de prueba con Compose y ejecute `scripts/pruebas-sonar.py` y `scripts/analizar-sonar.py` para cada revisión. La guía incluye la configuración del proyecto y la comprobación SHA-256 de las evidencias. [Rama de trabajo](https://github.com/DaniAuditore/MinRepo/tree/feature/sonarqube-quality-analysis) · [Guía de reproducción](https://github.com/DaniAuditore/MinRepo/blob/feature/sonarqube-quality-analysis/docs/sonarqube/README.md)
+Use los dos commits indicados. Instale dependencias desde los lockfiles, levante SonarQube y PostgreSQL de prueba con Compose y ejecute `scripts/pruebas-sonar.py` y `scripts/analizar-sonar.py` para cada revisión. La guía incluye la configuración del proyecto y la comprobación SHA-256 de las evidencias. [Repositorio MinRepo](https://github.com/DaniAuditore/MinRepo) · [Rama de trabajo](https://github.com/DaniAuditore/MinRepo/tree/feature/sonarqube-quality-analysis) · [Guía de reproducción](https://github.com/DaniAuditore/MinRepo/blob/feature/sonarqube-quality-analysis/docs/sonarqube/README.md)
 
 **Referencias.** Oscar Raúl Aguayo Benzan, «07 - Análisis del proyecto con SonarQube», enunciado del foro. Gabriel Aillapán San Martín, «Guía Rápida para uso de SonarQube con Docker», material docente. Documentación de SonarSource. [Instalación con Docker](https://docs.sonarsource.com/sonarqube-community-build/server-installation/from-docker-image/set-up-and-start-container) · [Standard Experience](https://docs.sonarsource.com/sonarqube-community-build/instance-administration/analysis-functions/instance-mode/standard-experience) · [Definición de métricas](https://docs.sonarsource.com/sonarqube-community-build/user-guide/code-metrics/metrics-definition)
 
-<div class="salto"></div>
+## Anexo. Evidencias de los hallazgos {#anexo}
 
-## Anexo. Evidencias de los hallazgos
+Los recortes destacan la regla, el archivo y el estado en la interfaz. El repositorio conserva las capturas originales completas. Las figuras 5 y 7 se tomaron de los resultados existentes del análisis posterior.
 
-<figure>
-<img src="evidencias/hallazgos/H01.png" alt="Issue inicial H01 abierto en SonarQube">
-<figcaption>Figura 3. H01, regla python:S3776 en la validación de contenido editable.</figcaption>
-</figure>
+### H01 · Validación de contenido editable
 
-<figure>
-<img src="evidencias/hallazgos/H02.png" alt="Issue inicial H02 abierto en SonarQube">
-<figcaption>Figura 4. H02, regla python:S1192 en la edición de versiones.</figcaption>
-</figure>
+![Figura 4. H01 abierto en la línea base, regla python:S3776.](evidencias/hallazgos/H01.png){#fig-h01-abierto width=176mm}
 
-<div class="salto"></div>
+![Figura 5. H01 en estado Closed (Fixed).](evidencias/posterior/hallazgos/H01.png){#fig-h01-cerrado width=176mm}
 
-### Evidencia del hallazgo pendiente
+### H02 · Mensaje de versión inexistente
 
-<figure>
-<img src="evidencias/hallazgos/H03.png" alt="Issue inicial H03 abierto en SonarQube">
-<figcaption>Figura 5. H03, regla python:S3776 en la consulta de historial por objeto.</figcaption>
-</figure>
+![Figura 6. H02 abierto en la línea base, regla python:S1192.](evidencias/hallazgos/H02.png){#fig-h02-abierto width=176mm}
+
+![Figura 7. H02 en estado Closed (Fixed).](evidencias/posterior/hallazgos/H02.png){#fig-h02-cerrado width=176mm}

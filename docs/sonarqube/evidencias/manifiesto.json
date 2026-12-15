@@ -1,5 +1,5 @@
 {
-  "generadoUtc": "2026-12-14T23:26:26.076301+00:00",
+  "generadoUtc": "2026-12-15T02:31:23.831644+00:00",
   "archivos": [
     {
       "ruta": "evidencias/correcciones/caracterizacion-antes.log",
@@ -443,6 +443,27 @@
       "procedencia": "Web API local de SonarQube"
     },
     {
+      "ruta": "evidencias/posterior/hallazgos/capturas.json",
+      "fechaArchivoUtc": "2026-12-15T02:21:00.187552+00:00",
+      "bytes": 615,
+      "sha256": "72cd7a746172e22c7bfabf5d1f652fddb3aa09d0a34e5bb4d24e3d90e7fa3085",
+      "procedencia": "Interfaz local de SonarQube capturada con Chromium"
+    },
+    {
+      "ruta": "evidencias/posterior/hallazgos/H01.png",
+      "fechaArchivoUtc": "2026-12-15T02:20:58.735665+00:00",
+      "bytes": 146341,
+      "sha256": "5cb5d1b0ef8c0278a9cd66e8b899e17c059c313f37b78024f9edcf29b4a74258",
+      "procedencia": "Interfaz local de SonarQube capturada con Chromium"
+    },
+    {
+      "ruta": "evidencias/posterior/hallazgos/H02.png",
+      "fechaArchivoUtc": "2026-12-15T02:21:00.134718+00:00",
+      "bytes": 138383,
+      "sha256": "80fc0b9ea7a4aebf709958ba6c45b1e32099cf5dc0ade60950f7470b24895cb6",
+      "procedencia": "Interfaz local de SonarQube capturada con Chromium"
+    },
+    {
       "ruta": "evidencias/posterior/hotspots.json",
       "fechaArchivoUtc": "2026-12-14T23:21:25.774976+00:00",
       "bytes": 125,
@@ -728,6 +749,20 @@
       "bytes": 640,
       "sha256": "29dd847e561126ea1857e1f17327ca9ef6a26f4402d931a9d7625746836742f9",
       "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "Informe_SonarQube_MinRepo.docx",
+      "fechaArchivoUtc": "2026-12-15T02:30:51.726460+00:00",
+      "bytes": 925692,
+      "sha256": "2ef795a23b280e7efb2f4a7c9d3554f2eed8f6d2143cbc32ef11f82648951655",
+      "procedencia": "Informe desde informe.md con Pandoc, python-docx y LibreOffice"
+    },
+    {
+      "ruta": "Informe_SonarQube_MinRepo.pdf",
+      "fechaArchivoUtc": "2026-12-15T02:30:51.727514+00:00",
+      "bytes": 1004590,
+      "sha256": "89bb71747df5ce5f0a132a1841b2c13296096bd5c2dbf065e2e4cf36e77ad1de",
+      "procedencia": "Informe desde informe.md con Pandoc, python-docx y LibreOffice"
     }
   ]
 }
