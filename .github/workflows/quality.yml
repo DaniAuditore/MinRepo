@@ -35,6 +35,7 @@ jobs:
           uv run --locked ruff check .
           uv run --locked ruff format --check .
           uv run --locked pytest tests/integration --junitxml=reports/integration.xml
+          python ../scripts/foro08/verify.py --junit reports/integration.xml
           uv run --locked pytest tests/bdd --junitxml=reports/bdd.xml
       - name: Generate repository-relative unit coverage
         run: uv run --project backend --locked pytest backend/tests/unit --cov=backend/app --cov-config=backend/pyproject.toml --cov-branch --cov-report=term-missing --cov-report=xml:backend/coverage.xml --junitxml=backend/reports/unit.xml
