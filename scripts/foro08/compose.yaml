@@ -1,0 +1,11 @@
+# PostgreSQL y el ejecutor comparten solo loopback, incluso si el host usa 55432.
+services:
+  test-db:
+    network_mode: none
+    ports: !reset []
+    command: ["postgres", "-p", "55432"]
+    environment:
+      PGPORT: "55432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-p", "55432", "-U", "psmr_test", "-d", "psmr_test"]
+      interval: 1s
