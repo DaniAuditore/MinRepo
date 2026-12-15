@@ -3,9 +3,13 @@
 from uuid import uuid4
 
 import pytest
+from fastapi.testclient import TestClient
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
 
+from app.core.actor import Actor
+from app.main import app
+from app.records.api import records_transactor
 from app.records.domain import Period, ResolutionDraft
 from app.records.repository import SqlRecordsStore
 from app.records.service import add_period
@@ -71,3 +75,29 @@ def test_bottom_up_service_commits_period_and_audit(db_engine, accounts, catalog
             "resolution_version.created",
             actor,
         )
+
+
+def test_top_down_missing_resolution(monkeypatch):
+    actor, resolution, session = uuid4(), uuid4(), uuid4()
+    calls = []
+
+    class MissingResolution:
+        def load_active_actor(self, account_id):
+            calls.append(("actor", account_id))
+            return Actor(account_id, "Funcionario")
+
+        def lock_resolution(self, resolution_id) -> None:
+            calls.append(("resolution", resolution_id))
+
+    def transactor():
+        return lambda work: work(MissingResolution(), actor)
+
+    monkeypatch.setitem(app.dependency_overrides, records_transactor, transactor)
+    with TestClient(app) as client:
+        result = client.post(
+            f"/api/resolutions/{resolution}/versions",
+            json={"year": 2024, "session_id": str(session)},
+        )
+    assert calls == [("actor", actor), ("resolution", resolution)]
+    assert result.status_code == 404
+    assert result.json() == {"detail": {"message": "La resolución no existe"}}
