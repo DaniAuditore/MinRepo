@@ -1,0 +1,22 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\00rap\Documents\GitHub\Pruebas-Software_MinRepo\MinRepo\backend\.venv\Scripts\python.exe
+rootdir: C:\Users\00rap\Documents\GitHub\Pruebas-Software_MinRepo\MinRepo\backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0, bdd-8.1.0, cov-7.1.0
+collecting ... collected 13 items
+
+tests/unit/test_version_content.py::test_incompatible_vote_data_is_rejected[changes0] PASSED [  7%]
+tests/unit/test_version_content.py::test_incompatible_vote_data_is_rejected[changes1] PASSED [ 15%]
+tests/unit/test_version_content.py::test_incompatible_vote_data_is_rejected[changes2] PASSED [ 23%]
+tests/unit/test_version_content.py::test_editable_allows_incomplete_fields_and_consensus_removes_current_vote PASSED [ 30%]
+tests/unit/test_version_content.py::test_unavailable_content_requires_reason_and_available_content_clears_it[historical_draft-historical_draft_reason] PASSED [ 38%]
+tests/unit/test_version_content.py::test_unavailable_content_requires_reason_and_available_content_clears_it[institutional_dialogue-institutional_dialogue_reason] PASSED [ 46%]
+tests/unit/test_version_service.py::test_edit_denials_do_not_append_or_audit[ACADE-alta-True-False-NotFound] PASSED [ 53%]
+tests/unit/test_version_service.py::test_edit_denials_do_not_append_or_audit[Pregrado-baja-False-False-NotFound] PASSED [ 61%]
+tests/unit/test_version_service.py::test_edit_denials_do_not_append_or_audit[Direcci\xf3n-baja-False-False-Forbidden] PASSED [ 69%]
+tests/unit/test_version_service.py::test_edit_denials_do_not_append_or_audit[Funcionario-baja-True-True-Conflict] PASSED [ 76%]
+tests/unit/test_version_service.py::test_edit_denials_do_not_append_or_audit[None-baja-True-False-NotFound] PASSED [ 84%]
+tests/unit/test_version_service.py::test_save_revision_with_current_tags_keeps_author_and_previous_content PASSED [ 92%]
+tests/unit/test_version_service.py::test_catalog_requires_direction_and_records_only_success PASSED [100%]
+
+============================= 13 passed in 0.32s ==============================

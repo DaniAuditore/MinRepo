@@ -1,0 +1,104 @@
+{
+  "component": {
+    "key": "PSMR",
+    "name": "PSMR",
+    "qualifier": "TRK",
+    "measures": [
+      {
+        "metric": "complexity",
+        "value": "1052"
+      },
+      {
+        "metric": "duplicated_lines_density",
+        "value": "0.6",
+        "bestValue": false
+      },
+      {
+        "metric": "sqale_index",
+        "value": "0",
+        "bestValue": true
+      },
+      {
+        "metric": "sqale_rating",
+        "value": "1.0",
+        "bestValue": true
+      },
+      {
+        "metric": "bugs",
+        "value": "0",
+        "bestValue": true
+      },
+      {
+        "metric": "lines_to_cover",
+        "value": "2702"
+      },
+      {
+        "metric": "uncovered_conditions",
+        "value": "160",
+        "bestValue": false
+      },
+      {
+        "metric": "branch_coverage",
+        "value": "79.9",
+        "bestValue": false
+      },
+      {
+        "metric": "ncloc",
+        "value": "5450"
+      },
+      {
+        "metric": "line_coverage",
+        "value": "81.2",
+        "bestValue": false
+      },
+      {
+        "metric": "coverage",
+        "value": "80.9",
+        "bestValue": false
+      },
+      {
+        "metric": "reliability_rating",
+        "value": "1.0",
+        "bestValue": true
+      },
+      {
+        "metric": "code_smells",
+        "value": "0",
+        "bestValue": true
+      },
+      {
+        "metric": "security_rating",
+        "value": "1.0",
+        "bestValue": true
+      },
+      {
+        "metric": "security_hotspots",
+        "value": "0",
+        "bestValue": true
+      },
+      {
+        "metric": "alert_status",
+        "value": "OK"
+      },
+      {
+        "metric": "uncovered_lines",
+        "value": "507",
+        "bestValue": false
+      },
+      {
+        "metric": "cognitive_complexity",
+        "value": "562",
+        "bestValue": false
+      },
+      {
+        "metric": "vulnerabilities",
+        "value": "0",
+        "bestValue": true
+      },
+      {
+        "metric": "conditions_to_cover",
+        "value": "795"
+      }
+    ]
+  }
+}

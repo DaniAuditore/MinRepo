@@ -1,0 +1,38 @@
+{
+  "revision": "ec7863311504f82af342fb79f34ce5d396e82f9a",
+  "analysisId": "7f5a2b38-30cd-43b1-bed5-9a09216c13c6",
+  "ceTaskId": "91d9ad20-a51e-4376-b3a1-04d66210a1fe",
+  "startedAtUtc": "2026-12-14T23:19:57.885139+00:00",
+  "serverVersion": "26.12.0.136340",
+  "scannerVersion": "8.5.0.16571",
+  "scannerExitCode": 0,
+  "sources": [
+    "backend/app",
+    "backend/migrations",
+    "frontend/src"
+  ],
+  "command": [
+    "docker",
+    "compose",
+    "--env-file",
+    ".env.foro",
+    "-p",
+    "minrepo-foro",
+    "--profile",
+    "quality",
+    "run",
+    "--rm",
+    "-T",
+    "--no-deps",
+    "--volume",
+    "C:\\Users\\00rap\\Documents\\GitHub\\Pruebas-Software_MinRepo\\MinRepo\\docs\\sonarqube\\evidencias\\posterior:/foro",
+    "scanner",
+    "-Dsonar.working.directory=/tmp/psmr-scan",
+    "-Dsonar.scanner.metadataFilePath=/foro/report-task.txt",
+    "-Dsonar.qualitygate.wait=false",
+    "-Dsonar.projectKey=PSMR-FORO",
+    "-Dsonar.projectName=MinRepo - Foro 07",
+    "-Dsonar.sources=backend/app,backend/migrations,frontend/src",
+    "-Dsonar.scm.revision=ec7863311504f82af342fb79f34ce5d396e82f9a"
+  ]
+}

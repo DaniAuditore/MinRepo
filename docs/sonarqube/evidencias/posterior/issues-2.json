@@ -1,0 +1,2500 @@
+{
+  "total": 139,
+  "p": 2,
+  "ps": 100,
+  "paging": {
+    "pageIndex": 2,
+    "pageSize": 100,
+    "total": 139
+  },
+  "effortTotal": 940,
+  "issues": [
+    {
+      "key": "d46fe9a9-3e1f-4165-b431-21153eab23c9",
+      "rule": "python:S9073",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/unit/test_records_direct_service.py",
+      "project": "PSMR-FORO",
+      "line": 77,
+      "hash": "15bd6b898fc0188fc065a1381b6315ed",
+      "textRange": {
+        "startLine": 77,
+        "endLine": 77,
+        "startOffset": 4,
+        "endOffset": 52
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Split this composite assertion into separate assertions.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "pytest"
+      ],
+      "creationDate": "2026-12-10T17:55:32+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "429699c7-e5c0-40df-8234-819e362d308f",
+      "rule": "python:S5778",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/unit/test_records_direct_service.py",
+      "project": "PSMR-FORO",
+      "line": 97,
+      "hash": "e271d0a9cb6429e885f0623d69fa0d8a",
+      "textRange": {
+        "startLine": 97,
+        "endLine": 97,
+        "startOffset": 4,
+        "endOffset": 34
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/tests/unit/test_records_direct_service.py",
+              "textRange": {
+                "startLine": 98,
+                "endLine": 98,
+                "startOffset": 8,
+                "endOffset": 61
+              },
+              "msg": "Invocation possibly throwing an exception.",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/tests/unit/test_records_direct_service.py",
+              "textRange": {
+                "startLine": 98,
+                "endLine": 98,
+                "startOffset": 45,
+                "endOffset": 60
+              },
+              "msg": "Invocation possibly throwing an exception.",
+              "msgFormattings": []
+            }
+          ]
+        }
+      ],
+      "status": "OPEN",
+      "message": "Refactor this exception test to have only one invocation possibly throwing an exception.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "tests",
+        "pytest",
+        "unittest"
+      ],
+      "creationDate": "2026-12-10T17:55:32+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "86ebcd17-5047-4521-8909-b9ef6b6f31f6",
+      "rule": "python:S5778",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/unit/test_records_direct_service.py",
+      "project": "PSMR-FORO",
+      "line": 104,
+      "hash": "bd9070bcb6e8ae59f975ae5c34139924",
+      "textRange": {
+        "startLine": 104,
+        "endLine": 104,
+        "startOffset": 4,
+        "endOffset": 41
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/tests/unit/test_records_direct_service.py",
+              "textRange": {
+                "startLine": 105,
+                "endLine": 105,
+                "startOffset": 8,
+                "endOffset": 57
+              },
+              "msg": "Invocation possibly throwing an exception.",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/tests/unit/test_records_direct_service.py",
+              "textRange": {
+                "startLine": 105,
+                "endLine": 105,
+                "startOffset": 41,
+                "endOffset": 56
+              },
+              "msg": "Invocation possibly throwing an exception.",
+              "msgFormattings": []
+            }
+          ]
+        }
+      ],
+      "status": "OPEN",
+      "message": "Refactor this exception test to have only one invocation possibly throwing an exception.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "tests",
+        "pytest",
+        "unittest"
+      ],
+      "creationDate": "2026-12-10T17:55:32+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "6bd684e6-736a-4755-8f5c-2073973ef7ec",
+      "rule": "python:S9073",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/unit/test_records_direct_service.py",
+      "project": "PSMR-FORO",
+      "line": 115,
+      "hash": "623b230a8ce6f171f2928421162bdbb6",
+      "textRange": {
+        "startLine": 115,
+        "endLine": 115,
+        "startOffset": 4,
+        "endOffset": 72
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Split this composite assertion into separate assertions.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "pytest"
+      ],
+      "creationDate": "2026-12-10T17:55:32+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "7aded27c-bae6-4bc3-a088-bb190ab89f51",
+      "rule": "python:S5886",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/app/records/service.py",
+      "project": "PSMR-FORO",
+      "line": 168,
+      "hash": "c518987da9b099f2c1e0f8f83b0d6276",
+      "textRange": {
+        "startLine": 168,
+        "endLine": 168,
+        "startOffset": 11,
+        "endOffset": 59
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/records/service.py",
+              "textRange": {
+                "startLine": 163,
+                "endLine": 163,
+                "startOffset": 4,
+                "endOffset": 18
+              },
+              "msg": "Function definition.",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/records/service.py",
+              "textRange": {
+                "startLine": 163,
+                "endLine": 163,
+                "startOffset": 63,
+                "endOffset": 75
+              },
+              "msg": "Type hint.",
+              "msgFormattings": []
+            }
+          ]
+        }
+      ],
+      "status": "OPEN",
+      "message": "Return a value of type \"RequestDraft\" instead of \"DataclassInstance\" or update function \"_request_draft\" type hint.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "typing"
+      ],
+      "creationDate": "2026-12-10T17:54:07+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "7810a91b-dc3a-4ce6-844c-0e8ea3e9ba71",
+      "rule": "python:S1192",
+      "severity": "CRITICAL",
+      "component": "PSMR-FORO:backend/app/records/service.py",
+      "project": "PSMR-FORO",
+      "line": 221,
+      "hash": "248e016b8997243839af88f6f2f39be0",
+      "textRange": {
+        "startLine": 221,
+        "endLine": 221,
+        "startOffset": 23,
+        "endOffset": 47
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/records/service.py",
+              "textRange": {
+                "startLine": 225,
+                "endLine": 225,
+                "startOffset": 23,
+                "endOffset": 47
+              },
+              "msg": "Duplication",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/records/service.py",
+              "textRange": {
+                "startLine": 265,
+                "endLine": 265,
+                "startOffset": 23,
+                "endOffset": 47
+              },
+              "msg": "Duplication",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/records/service.py",
+              "textRange": {
+                "startLine": 282,
+                "endLine": 282,
+                "startOffset": 23,
+                "endOffset": 47
+              },
+              "msg": "Duplication",
+              "msgFormattings": []
+            }
+          ]
+        }
+      ],
+      "status": "OPEN",
+      "message": "Define a constant instead of duplicating this literal \"La solicitud no existe\" 4 times.",
+      "effort": "8min",
+      "debt": "8min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "design"
+      ],
+      "creationDate": "2026-12-10T17:54:07+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "DISTINCT",
+      "cleanCodeAttributeCategory": "ADAPTABLE",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "53cf63ad-44b9-4099-b76c-b7269b667d78",
+      "rule": "python:S1700",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/app/records/domain.py",
+      "project": "PSMR-FORO",
+      "line": 75,
+      "hash": "a434e1166ddfa413f5d6a7a7d748de1f",
+      "textRange": {
+        "startLine": 75,
+        "endLine": 75,
+        "startOffset": 4,
+        "endOffset": 12
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/records/domain.py",
+              "textRange": {
+                "startLine": 73,
+                "endLine": 73,
+                "startOffset": 6,
+                "endOffset": 14
+              },
+              "msg": "Class declaration",
+              "msgFormattings": []
+            }
+          ]
+        }
+      ],
+      "status": "OPEN",
+      "message": "Rename field \"decision\"",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "brain-overload"
+      ],
+      "creationDate": "2026-12-10T17:51:30+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "IDENTIFIABLE",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "7396f93e-055f-447e-8fe1-6aa4ab06d5b5",
+      "rule": "python:S9073",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/integration/test_records_intake.py",
+      "project": "PSMR-FORO",
+      "line": 73,
+      "hash": "44a6a871eca60d7b467ad8f0155c4adf",
+      "textRange": {
+        "startLine": 73,
+        "endLine": 73,
+        "startOffset": 4,
+        "endOffset": 62
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Split this composite assertion into separate assertions.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "pytest"
+      ],
+      "creationDate": "2026-12-10T17:51:30+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "1c4efe9c-85f0-4569-81fb-ca36e951c4f4",
+      "rule": "python:S9073",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/integration/test_records_intake.py",
+      "project": "PSMR-FORO",
+      "line": 74,
+      "hash": "076a3fd8c6b9a3173d514baec5be33d1",
+      "textRange": {
+        "startLine": 74,
+        "endLine": 74,
+        "startOffset": 4,
+        "endOffset": 58
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Split this composite assertion into separate assertions.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "pytest"
+      ],
+      "creationDate": "2026-12-10T17:51:30+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "eb4d4c52-bb3b-422a-8243-56d19dd458c0",
+      "rule": "python:S9073",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/integration/test_records_intake.py",
+      "project": "PSMR-FORO",
+      "line": 166,
+      "hash": "1d2f5acdc9a1472abfe0737c2189b0a8",
+      "textRange": {
+        "startLine": 166,
+        "endLine": 166,
+        "startOffset": 4,
+        "endOffset": 80
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Split this composite assertion into separate assertions.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "pytest"
+      ],
+      "creationDate": "2026-12-10T17:51:30+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "785eaa97-4087-48b2-965c-22710818043a",
+      "rule": "python:S9073",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/integration/test_records_intake.py",
+      "project": "PSMR-FORO",
+      "line": 276,
+      "hash": "bf4372eeb0bef04904f84638d46564d1",
+      "textRange": {
+        "startLine": 276,
+        "endLine": 276,
+        "startOffset": 4,
+        "endOffset": 43
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Split this composite assertion into separate assertions.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "pytest"
+      ],
+      "creationDate": "2026-12-10T17:51:30+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "1a3c0cc7-4360-4cf4-9d9f-e266f9a0e30f",
+      "rule": "python:S9073",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/integration/test_records_intake.py",
+      "project": "PSMR-FORO",
+      "line": 277,
+      "hash": "6d6480bb6330c7b41a43258931b844f1",
+      "textRange": {
+        "startLine": 277,
+        "endLine": 277,
+        "startOffset": 4,
+        "endOffset": 82
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Split this composite assertion into separate assertions.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "pytest"
+      ],
+      "creationDate": "2026-12-10T17:51:30+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "b8e798cb-9404-4975-a9f3-1b2b15d045fb",
+      "rule": "python:S9073",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/unit/test_records_intake_service.py",
+      "project": "PSMR-FORO",
+      "line": 56,
+      "hash": "6b2d86721612acea80e8c2d533e269c4",
+      "textRange": {
+        "startLine": 56,
+        "endLine": 56,
+        "startOffset": 4,
+        "endOffset": 77
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Split this composite assertion into separate assertions.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "pytest"
+      ],
+      "creationDate": "2026-12-10T17:51:30+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "58aa02f8-c16e-4bad-83cf-62cdfac953d6",
+      "rule": "python:S9073",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/unit/test_records_intake_service.py",
+      "project": "PSMR-FORO",
+      "line": 66,
+      "hash": "af50697206f589aac35b9872f7f259bd",
+      "textRange": {
+        "startLine": 66,
+        "endLine": 66,
+        "startOffset": 4,
+        "endOffset": 49
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Split this composite assertion into separate assertions.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "pytest"
+      ],
+      "creationDate": "2026-12-10T17:51:30+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "c1ad62a1-27fc-4fdc-a641-3230f9499642",
+      "rule": "python:S9073",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/unit/test_records_intake_service.py",
+      "project": "PSMR-FORO",
+      "line": 90,
+      "hash": "b6fe5dfeba6347c7932d8294d3c9fa8a",
+      "textRange": {
+        "startLine": 90,
+        "endLine": 90,
+        "startOffset": 4,
+        "endOffset": 66
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Split this composite assertion into separate assertions.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "pytest"
+      ],
+      "creationDate": "2026-12-10T17:51:30+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "941653ae-b71b-47be-aae3-19a6ab966631",
+      "rule": "python:S9073",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/unit/test_records_intake_service.py",
+      "project": "PSMR-FORO",
+      "line": 170,
+      "hash": "0412fe25a078f5a560d1214b16b65bfa",
+      "textRange": {
+        "startLine": 170,
+        "endLine": 170,
+        "startOffset": 4,
+        "endOffset": 70
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Split this composite assertion into separate assertions.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "pytest"
+      ],
+      "creationDate": "2026-12-10T17:51:30+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "9b734f37-0483-44d8-b6ae-3acf92bafdab",
+      "rule": "python:S9073",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/unit/test_records_intake_service.py",
+      "project": "PSMR-FORO",
+      "line": 173,
+      "hash": "4f9a30c18bafef106f3275b871700144",
+      "textRange": {
+        "startLine": 173,
+        "endLine": 173,
+        "startOffset": 4,
+        "endOffset": 75
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Split this composite assertion into separate assertions.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "pytest"
+      ],
+      "creationDate": "2026-12-10T17:51:30+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "5d61fbd9-2ed8-4d2c-8e7b-82c92ac5e68e",
+      "rule": "python:S9073",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/unit/test_records_intake_service.py",
+      "project": "PSMR-FORO",
+      "line": 224,
+      "hash": "ca8b6d8c07aa5d700683f1b497d1e3ab",
+      "textRange": {
+        "startLine": 224,
+        "endLine": 224,
+        "startOffset": 4,
+        "endOffset": 56
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Split this composite assertion into separate assertions.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "pytest"
+      ],
+      "creationDate": "2026-12-10T17:51:30+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "26424334-8308-4d36-b1ff-344a3d4da606",
+      "rule": "python:S5778",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/unit/test_records_intake_service.py",
+      "project": "PSMR-FORO",
+      "line": 231,
+      "hash": "e271d0a9cb6429e885f0623d69fa0d8a",
+      "textRange": {
+        "startLine": 231,
+        "endLine": 231,
+        "startOffset": 4,
+        "endOffset": 34
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/tests/unit/test_records_intake_service.py",
+              "textRange": {
+                "startLine": 232,
+                "endLine": 232,
+                "startOffset": 8,
+                "endOffset": 57
+              },
+              "msg": "Invocation possibly throwing an exception.",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/tests/unit/test_records_intake_service.py",
+              "textRange": {
+                "startLine": 232,
+                "endLine": 232,
+                "startOffset": 38,
+                "endOffset": 56
+              },
+              "msg": "Invocation possibly throwing an exception.",
+              "msgFormattings": []
+            }
+          ]
+        }
+      ],
+      "status": "OPEN",
+      "message": "Refactor this exception test to have only one invocation possibly throwing an exception.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "tests",
+        "pytest",
+        "unittest"
+      ],
+      "creationDate": "2026-12-10T17:51:30+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "73bb06b5-ca5b-4a29-a7ff-0f57bd4cd786",
+      "rule": "python:S9073",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/unit/test_records_intake_service.py",
+      "project": "PSMR-FORO",
+      "line": 233,
+      "hash": "edb76a9f0ff24d991f48791e9c6593d7",
+      "textRange": {
+        "startLine": 233,
+        "endLine": 233,
+        "startOffset": 4,
+        "endOffset": 77
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Split this composite assertion into separate assertions.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "pytest"
+      ],
+      "creationDate": "2026-12-10T17:51:30+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "30e4fa5b-c12c-4ea5-9974-56f3b572d06b",
+      "rule": "python:S9073",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/unit/test_records_intake_service.py",
+      "project": "PSMR-FORO",
+      "line": 242,
+      "hash": "6a966e8d699168fbb1b950881dc0bc07",
+      "textRange": {
+        "startLine": 242,
+        "endLine": 242,
+        "startOffset": 4,
+        "endOffset": 79
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Split this composite assertion into separate assertions.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "pytest"
+      ],
+      "creationDate": "2026-12-10T17:51:30+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "d7af0207-1851-4db4-8acb-d7886a1bf2ba",
+      "rule": "python:S9073",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/unit/test_records_intake_service.py",
+      "project": "PSMR-FORO",
+      "line": 253,
+      "hash": "adf392df6b5550cb6d99a1aaf1f6528d",
+      "textRange": {
+        "startLine": 253,
+        "endLine": 253,
+        "startOffset": 4,
+        "endOffset": 73
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Split this composite assertion into separate assertions.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "pytest"
+      ],
+      "creationDate": "2026-12-10T17:51:30+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "58ce7ccb-909d-467d-94a0-da73aa9dd647",
+      "rule": "python:S5778",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/unit/test_records_intake_service.py",
+      "project": "PSMR-FORO",
+      "line": 262,
+      "hash": "7014fe4f71d7e2d8151dd92886d3484c",
+      "textRange": {
+        "startLine": 262,
+        "endLine": 262,
+        "startOffset": 4,
+        "endOffset": 50
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/tests/unit/test_records_intake_service.py",
+              "textRange": {
+                "startLine": 263,
+                "endLine": 263,
+                "startOffset": 8,
+                "endOffset": 58
+              },
+              "msg": "Invocation possibly throwing an exception.",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/tests/unit/test_records_intake_service.py",
+              "textRange": {
+                "startLine": 263,
+                "endLine": 263,
+                "startOffset": 38,
+                "endOffset": 57
+              },
+              "msg": "Invocation possibly throwing an exception.",
+              "msgFormattings": []
+            }
+          ]
+        }
+      ],
+      "status": "OPEN",
+      "message": "Refactor this exception test to have only one invocation possibly throwing an exception.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "tests",
+        "pytest",
+        "unittest"
+      ],
+      "creationDate": "2026-12-10T17:51:30+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "2cf9e6ea-d1b4-42d5-ad7f-0e28b6d69fd1",
+      "rule": "python:S9073",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/unit/test_records_intake_service.py",
+      "project": "PSMR-FORO",
+      "line": 265,
+      "hash": "edb76a9f0ff24d991f48791e9c6593d7",
+      "textRange": {
+        "startLine": 265,
+        "endLine": 265,
+        "startOffset": 4,
+        "endOffset": 77
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Split this composite assertion into separate assertions.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "pytest"
+      ],
+      "creationDate": "2026-12-10T17:51:30+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "81a7b816-342e-431a-9bde-7d383559a77a",
+      "rule": "python:S5778",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/unit/test_records_intake_service.py",
+      "project": "PSMR-FORO",
+      "line": 282,
+      "hash": "6cf207b8ab5badef81f2d17a9cd4b43e",
+      "textRange": {
+        "startLine": 282,
+        "endLine": 282,
+        "startOffset": 4,
+        "endOffset": 33
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/tests/unit/test_records_intake_service.py",
+              "textRange": {
+                "startLine": 283,
+                "endLine": 283,
+                "startOffset": 8,
+                "endOffset": 69
+              },
+              "msg": "Invocation possibly throwing an exception.",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/tests/unit/test_records_intake_service.py",
+              "textRange": {
+                "startLine": 283,
+                "endLine": 283,
+                "startOffset": 38,
+                "endOffset": 68
+              },
+              "msg": "Invocation possibly throwing an exception.",
+              "msgFormattings": []
+            }
+          ]
+        }
+      ],
+      "status": "OPEN",
+      "message": "Refactor this exception test to have only one invocation possibly throwing an exception.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "tests",
+        "pytest",
+        "unittest"
+      ],
+      "creationDate": "2026-12-10T17:51:30+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "aaadb3e6-49d2-456b-970c-36b9137d69c1",
+      "rule": "python:S5778",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/unit/test_records_intake_service.py",
+      "project": "PSMR-FORO",
+      "line": 284,
+      "hash": "2a7da9a712931bb98b0bffc909d33e58",
+      "textRange": {
+        "startLine": 284,
+        "endLine": 284,
+        "startOffset": 4,
+        "endOffset": 33
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/tests/unit/test_records_intake_service.py",
+              "textRange": {
+                "startLine": 285,
+                "endLine": 285,
+                "startOffset": 8,
+                "endOffset": 62
+              },
+              "msg": "Invocation possibly throwing an exception.",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/tests/unit/test_records_intake_service.py",
+              "textRange": {
+                "startLine": 285,
+                "endLine": 285,
+                "startOffset": 43,
+                "endOffset": 61
+              },
+              "msg": "Invocation possibly throwing an exception.",
+              "msgFormattings": []
+            }
+          ]
+        }
+      ],
+      "status": "OPEN",
+      "message": "Refactor this exception test to have only one invocation possibly throwing an exception.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "tests",
+        "pytest",
+        "unittest"
+      ],
+      "creationDate": "2026-12-10T17:51:30+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "f90f5c10-0781-4fee-b350-e27327f916cd",
+      "rule": "python:S5778",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/unit/test_records_intake_service.py",
+      "project": "PSMR-FORO",
+      "line": 287,
+      "hash": "15975fe532788d172facc482d6db2525",
+      "textRange": {
+        "startLine": 287,
+        "endLine": 287,
+        "startOffset": 4,
+        "endOffset": 33
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/tests/unit/test_records_intake_service.py",
+              "textRange": {
+                "startLine": 288,
+                "endLine": 288,
+                "startOffset": 8,
+                "endOffset": 57
+              },
+              "msg": "Invocation possibly throwing an exception.",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/tests/unit/test_records_intake_service.py",
+              "textRange": {
+                "startLine": 288,
+                "endLine": 288,
+                "startOffset": 38,
+                "endOffset": 56
+              },
+              "msg": "Invocation possibly throwing an exception.",
+              "msgFormattings": []
+            }
+          ]
+        }
+      ],
+      "status": "OPEN",
+      "message": "Refactor this exception test to have only one invocation possibly throwing an exception.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "tests",
+        "pytest",
+        "unittest"
+      ],
+      "creationDate": "2026-12-10T17:51:30+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "5bd16d32-ee96-4fe8-819f-4b165c28b518",
+      "rule": "python:S9073",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/unit/test_records_rules.py",
+      "project": "PSMR-FORO",
+      "line": 49,
+      "hash": "3e8ac0c9df2146518eea141e4e2462e4",
+      "textRange": {
+        "startLine": 49,
+        "endLine": 49,
+        "startOffset": 4,
+        "endOffset": 58
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Split this composite assertion into separate assertions.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "pytest"
+      ],
+      "creationDate": "2026-12-10T17:51:30+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "961e7518-3d02-44f1-880a-2e86d11fd2d6",
+      "rule": "python:S1192",
+      "severity": "CRITICAL",
+      "component": "PSMR-FORO:backend/app/cdh_sessions/domain.py",
+      "project": "PSMR-FORO",
+      "line": 12,
+      "hash": "44f4a7c68a8e28dddcbfd7339d4f2e62",
+      "textRange": {
+        "startLine": 12,
+        "endLine": 12,
+        "startOffset": 50,
+        "endOffset": 65
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/cdh_sessions/domain.py",
+              "textRange": {
+                "startLine": 15,
+                "endLine": 15,
+                "startOffset": 70,
+                "endOffset": 85
+              },
+              "msg": "Duplication",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/cdh_sessions/domain.py",
+              "textRange": {
+                "startLine": 81,
+                "endLine": 81,
+                "startOffset": 29,
+                "endOffset": 44
+              },
+              "msg": "Duplication",
+              "msgFormattings": []
+            }
+          ]
+        }
+      ],
+      "status": "OPEN",
+      "message": "Define a constant instead of duplicating this literal \"Por confirmar\" 3 times.",
+      "effort": "6min",
+      "debt": "6min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "design"
+      ],
+      "creationDate": "2026-12-10T17:46:34+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "DISTINCT",
+      "cleanCodeAttributeCategory": "ADAPTABLE",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "002a64b5-50b5-489f-8bfa-8d29e237bf33",
+      "rule": "python:S3776",
+      "severity": "CRITICAL",
+      "component": "PSMR-FORO:backend/app/cdh_sessions/domain.py",
+      "project": "PSMR-FORO",
+      "line": 60,
+      "hash": "d99cb02cb77b47d09a7e316da6067837",
+      "textRange": {
+        "startLine": 60,
+        "endLine": 60,
+        "startOffset": 4,
+        "endOffset": 20
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/cdh_sessions/domain.py",
+              "textRange": {
+                "startLine": 62,
+                "endLine": 62,
+                "startOffset": 4,
+                "endOffset": 6
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/cdh_sessions/domain.py",
+              "textRange": {
+                "startLine": 64,
+                "endLine": 64,
+                "startOffset": 4,
+                "endOffset": 8
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/cdh_sessions/domain.py",
+              "textRange": {
+                "startLine": 66,
+                "endLine": 66,
+                "startOffset": 4,
+                "endOffset": 6
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/cdh_sessions/domain.py",
+              "textRange": {
+                "startLine": 68,
+                "endLine": 68,
+                "startOffset": 4,
+                "endOffset": 8
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/cdh_sessions/domain.py",
+              "textRange": {
+                "startLine": 70,
+                "endLine": 70,
+                "startOffset": 4,
+                "endOffset": 6
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/cdh_sessions/domain.py",
+              "textRange": {
+                "startLine": 72,
+                "endLine": 72,
+                "startOffset": 4,
+                "endOffset": 8
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/cdh_sessions/domain.py",
+              "textRange": {
+                "startLine": 74,
+                "endLine": 74,
+                "startOffset": 17,
+                "endOffset": 19
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/cdh_sessions/domain.py",
+              "textRange": {
+                "startLine": 75,
+                "endLine": 75,
+                "startOffset": 4,
+                "endOffset": 6
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/cdh_sessions/domain.py",
+              "textRange": {
+                "startLine": 75,
+                "endLine": 75,
+                "startOffset": 37,
+                "endOffset": 40
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/cdh_sessions/domain.py",
+              "textRange": {
+                "startLine": 77,
+                "endLine": 77,
+                "startOffset": 4,
+                "endOffset": 6
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/cdh_sessions/domain.py",
+              "textRange": {
+                "startLine": 79,
+                "endLine": 79,
+                "startOffset": 4,
+                "endOffset": 8
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/cdh_sessions/domain.py",
+              "textRange": {
+                "startLine": 81,
+                "endLine": 81,
+                "startOffset": 4,
+                "endOffset": 8
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/cdh_sessions/domain.py",
+              "textRange": {
+                "startLine": 82,
+                "endLine": 82,
+                "startOffset": 8,
+                "endOffset": 10
+              },
+              "msg": "+2 (incl 1 for nesting)",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/cdh_sessions/domain.py",
+              "textRange": {
+                "startLine": 84,
+                "endLine": 84,
+                "startOffset": 8,
+                "endOffset": 10
+              },
+              "msg": "+2 (incl 1 for nesting)",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/cdh_sessions/domain.py",
+              "textRange": {
+                "startLine": 86,
+                "endLine": 86,
+                "startOffset": 4,
+                "endOffset": 8
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/cdh_sessions/domain.py",
+              "textRange": {
+                "startLine": 87,
+                "endLine": 87,
+                "startOffset": 8,
+                "endOffset": 10
+              },
+              "msg": "+2 (incl 1 for nesting)",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/cdh_sessions/domain.py",
+              "textRange": {
+                "startLine": 89,
+                "endLine": 89,
+                "startOffset": 8,
+                "endOffset": 10
+              },
+              "msg": "+2 (incl 1 for nesting)",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/cdh_sessions/domain.py",
+              "textRange": {
+                "startLine": 91,
+                "endLine": 91,
+                "startOffset": 8,
+                "endOffset": 10
+              },
+              "msg": "+2 (incl 1 for nesting)",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/cdh_sessions/domain.py",
+              "textRange": {
+                "startLine": 91,
+                "endLine": 91,
+                "startOffset": 43,
+                "endOffset": 46
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/cdh_sessions/domain.py",
+              "textRange": {
+                "startLine": 93,
+                "endLine": 93,
+                "startOffset": 4,
+                "endOffset": 6
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        }
+      ],
+      "status": "OPEN",
+      "message": "Refactor this function to reduce its Cognitive Complexity from 25 to the 15 allowed.",
+      "effort": "15min",
+      "debt": "15min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "brain-overload"
+      ],
+      "creationDate": "2026-12-10T17:46:34+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "FOCUSED",
+      "cleanCodeAttributeCategory": "ADAPTABLE",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "e6d9203f-3930-48d1-985a-e00b98c984ed",
+      "rule": "python:S9073",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/bdd/steps/test_cu16_sesiones.py",
+      "project": "PSMR-FORO",
+      "line": 89,
+      "hash": "9b7842e7cfc3b683c6d9564cb5984b39",
+      "textRange": {
+        "startLine": 89,
+        "endLine": 89,
+        "startOffset": 4,
+        "endOffset": 70
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Split this composite assertion into separate assertions.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "pytest"
+      ],
+      "creationDate": "2026-12-10T17:45:28+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "c72adfa0-72db-46fb-b6bf-02689a273a6a",
+      "rule": "python:S9073",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/integration/test_cdh_sessions.py",
+      "project": "PSMR-FORO",
+      "line": 40,
+      "hash": "2ceea3c320c0d849db1a2a7335e7ca08",
+      "textRange": {
+        "startLine": 40,
+        "endLine": 40,
+        "startOffset": 4,
+        "endOffset": 73
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Split this composite assertion into separate assertions.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "pytest"
+      ],
+      "creationDate": "2026-12-10T17:45:28+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "634fb6e2-d2d3-4492-aa7c-079d25027bf7",
+      "rule": "python:S9073",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/integration/test_cdh_sessions.py",
+      "project": "PSMR-FORO",
+      "line": 47,
+      "hash": "9b7842e7cfc3b683c6d9564cb5984b39",
+      "textRange": {
+        "startLine": 47,
+        "endLine": 47,
+        "startOffset": 4,
+        "endOffset": 70
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Split this composite assertion into separate assertions.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "pytest"
+      ],
+      "creationDate": "2026-12-10T17:45:28+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "dff6785c-eee9-4f16-aa65-6fc1d5485ebf",
+      "rule": "python:S9073",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/unit/test_cdh_session_rules.py",
+      "project": "PSMR-FORO",
+      "line": 50,
+      "hash": "a9f866a011a2559ca0594a6bb42c145e",
+      "textRange": {
+        "startLine": 50,
+        "endLine": 50,
+        "startOffset": 4,
+        "endOffset": 60
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Split this composite assertion into separate assertions.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "pytest"
+      ],
+      "creationDate": "2026-12-10T17:45:28+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "51245069-7aab-45aa-8edb-cc87e464071e",
+      "rule": "python:S9073",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/unit/test_cdh_session_service.py",
+      "project": "PSMR-FORO",
+      "line": 46,
+      "hash": "e3ce0e901deff90d408813863f9148e9",
+      "textRange": {
+        "startLine": 46,
+        "endLine": 46,
+        "startOffset": 4,
+        "endOffset": 49
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Split this composite assertion into separate assertions.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "pytest"
+      ],
+      "creationDate": "2026-12-10T17:45:28+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "ec77ddee-0a05-4eac-890b-f99830c0f2c0",
+      "rule": "python:S9073",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:backend/tests/unit/test_cdh_session_service.py",
+      "project": "PSMR-FORO",
+      "line": 70,
+      "hash": "e3ce0e901deff90d408813863f9148e9",
+      "textRange": {
+        "startLine": 70,
+        "endLine": 70,
+        "startOffset": 4,
+        "endOffset": 49
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Split this composite assertion into separate assertions.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "martinzunigacampos@gmail.com",
+      "tags": [
+        "pytest"
+      ],
+      "creationDate": "2026-12-10T17:45:28+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "6c7d68ca-dbc3-4ecd-a044-14af1ec81c83",
+      "rule": "python:S1186",
+      "severity": "CRITICAL",
+      "component": "PSMR-FORO:backend/migrations/versions/0001_baseline.py",
+      "project": "PSMR-FORO",
+      "line": 9,
+      "hash": "d757a4bbe0edb31005cec4e90f3ed413",
+      "textRange": {
+        "startLine": 9,
+        "endLine": 9,
+        "startOffset": 4,
+        "endOffset": 11
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Add a nested comment explaining why this function is empty, or complete the implementation.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "suspicious"
+      ],
+      "creationDate": "2026-12-10T01:45:00+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "8f306dcd-9951-440a-85d2-ed146bd76a69",
+      "rule": "python:S1186",
+      "severity": "CRITICAL",
+      "component": "PSMR-FORO:backend/migrations/versions/0001_baseline.py",
+      "project": "PSMR-FORO",
+      "line": 13,
+      "hash": "a4583dad183011cd59f177e72bd55faa",
+      "textRange": {
+        "startLine": 13,
+        "endLine": 13,
+        "startOffset": 4,
+        "endOffset": 13
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Add a nested comment explaining why this function is empty, or complete the implementation.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "suspicious"
+      ],
+      "creationDate": "2026-12-10T01:45:00+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "b68fde32-0b1d-4d9f-bde9-50dd4b17eb1f",
+      "rule": "typescript:S6819",
+      "severity": "MAJOR",
+      "component": "PSMR-FORO:frontend/src/app/App.tsx",
+      "project": "PSMR-FORO",
+      "line": 43,
+      "hash": "b27b57042ba0b0cea44ba9a677d1d9d5",
+      "textRange": {
+        "startLine": 43,
+        "endLine": 43,
+        "startOffset": 8,
+        "endOffset": 45
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Use <output> instead of the \"status\" role to ensure accessibility across all devices.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "accessibility",
+        "react"
+      ],
+      "creationDate": "2026-12-10T01:43:53+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    }
+  ],
+  "components": [
+    {
+      "key": "PSMR-FORO:backend/migrations/versions/0001_baseline.py",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "0001_baseline.py",
+      "longName": "backend/migrations/versions/0001_baseline.py",
+      "path": "backend/migrations/versions/0001_baseline.py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/records/domain.py",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "domain.py",
+      "longName": "backend/app/records/domain.py",
+      "path": "backend/app/records/domain.py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/unit/test_cdh_session_rules.py",
+      "enabled": true,
+      "qualifier": "UTS",
+      "name": "test_cdh_session_rules.py",
+      "longName": "backend/tests/unit/test_cdh_session_rules.py",
+      "path": "backend/tests/unit/test_cdh_session_rules.py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/unit/test_records_direct_service.py",
+      "enabled": true,
+      "qualifier": "UTS",
+      "name": "test_records_direct_service.py",
+      "longName": "backend/tests/unit/test_records_direct_service.py",
+      "path": "backend/tests/unit/test_records_direct_service.py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/bdd/steps/test_cu16_sesiones.py",
+      "enabled": true,
+      "qualifier": "UTS",
+      "name": "test_cu16_sesiones.py",
+      "longName": "backend/tests/bdd/steps/test_cu16_sesiones.py",
+      "path": "backend/tests/bdd/steps/test_cu16_sesiones.py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/integration/test_cdh_sessions.py",
+      "enabled": true,
+      "qualifier": "UTS",
+      "name": "test_cdh_sessions.py",
+      "longName": "backend/tests/integration/test_cdh_sessions.py",
+      "path": "backend/tests/integration/test_cdh_sessions.py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/unit/test_cdh_session_service.py",
+      "enabled": true,
+      "qualifier": "UTS",
+      "name": "test_cdh_session_service.py",
+      "longName": "backend/tests/unit/test_cdh_session_service.py",
+      "path": "backend/tests/unit/test_cdh_session_service.py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/cdh_sessions/domain.py",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "domain.py",
+      "longName": "backend/app/cdh_sessions/domain.py",
+      "path": "backend/app/cdh_sessions/domain.py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/unit/test_records_rules.py",
+      "enabled": true,
+      "qualifier": "UTS",
+      "name": "test_records_rules.py",
+      "longName": "backend/tests/unit/test_records_rules.py",
+      "path": "backend/tests/unit/test_records_rules.py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/records/service.py",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "service.py",
+      "longName": "backend/app/records/service.py",
+      "path": "backend/app/records/service.py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/integration/test_records_intake.py",
+      "enabled": true,
+      "qualifier": "UTS",
+      "name": "test_records_intake.py",
+      "longName": "backend/tests/integration/test_records_intake.py",
+      "path": "backend/tests/integration/test_records_intake.py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/unit/test_records_intake_service.py",
+      "enabled": true,
+      "qualifier": "UTS",
+      "name": "test_records_intake_service.py",
+      "longName": "backend/tests/unit/test_records_intake_service.py",
+      "path": "backend/tests/unit/test_records_intake_service.py"
+    },
+    {
+      "key": "PSMR-FORO",
+      "enabled": true,
+      "qualifier": "TRK",
+      "name": "MinRepo - Foro 07",
+      "longName": "MinRepo - Foro 07"
+    },
+    {
+      "key": "PSMR-FORO:frontend/src/app/App.tsx",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "App.tsx",
+      "longName": "frontend/src/app/App.tsx",
+      "path": "frontend/src/app/App.tsx"
+    }
+  ],
+  "facets": []
+}

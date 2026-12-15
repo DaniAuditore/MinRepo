@@ -1,0 +1,768 @@
+{
+  "generadoUtc": "2026-12-15T02:31:23.831644+00:00",
+  "archivos": [
+    {
+      "ruta": "evidencias/correcciones/caracterizacion-antes.log",
+      "fechaArchivoUtc": "2026-12-14T23:16:14.314107+00:00",
+      "bytes": 2162,
+      "sha256": "71b0ee499cb7e1119c9c12d8f5e5846d213253332d7a88af0b74a65d820d2323",
+      "procedencia": "Ejecución dirigida de pruebas y verificaciones"
+    },
+    {
+      "ruta": "evidencias/correcciones/H01-pruebas.log",
+      "fechaArchivoUtc": "2026-12-14T23:16:31.168436+00:00",
+      "bytes": 1294,
+      "sha256": "1113e5e4071fe617b78a385221b07d558f3fd1bd46507feb75018e789e3ebeab",
+      "procedencia": "Ejecución dirigida de pruebas y verificaciones"
+    },
+    {
+      "ruta": "evidencias/correcciones/H01.diff",
+      "fechaArchivoUtc": "2026-12-14T23:17:25.208785+00:00",
+      "bytes": 1408,
+      "sha256": "d74af1282b9c5661500ba79a8bea65ee4d1b42814f82605981b5d74ee242d4f7",
+      "procedencia": "Git show del commit de corrección"
+    },
+    {
+      "ruta": "evidencias/correcciones/H02-espaciado.diff",
+      "fechaArchivoUtc": "2026-12-14T23:22:09.980201+00:00",
+      "bytes": 737,
+      "sha256": "d8c69eac837718759f3d7b13ad3e5cec39d6395fd6e301f54a34635c64352415",
+      "procedencia": "Git show del commit de corrección"
+    },
+    {
+      "ruta": "evidencias/correcciones/H02-formato-previo.log",
+      "fechaArchivoUtc": "2026-12-14T23:18:02.678506+00:00",
+      "bytes": 827,
+      "sha256": "b75452917309236e8bc63f5c24b49c752218800772ca743463b78bad86991c8c",
+      "procedencia": "Ejecución dirigida de pruebas y verificaciones"
+    },
+    {
+      "ruta": "evidencias/correcciones/H02-pruebas.log",
+      "fechaArchivoUtc": "2026-12-14T23:16:47.278705+00:00",
+      "bytes": 1389,
+      "sha256": "33994d84a98a873adfd24c04005a9c7b3aae6d4e8f1f1350d6b672c7dc1098e5",
+      "procedencia": "Ejecución dirigida de pruebas y verificaciones"
+    },
+    {
+      "ruta": "evidencias/correcciones/H02.diff",
+      "fechaArchivoUtc": "2026-12-14T23:17:25.236697+00:00",
+      "bytes": 1709,
+      "sha256": "f0202fd9cefd067404c78e3d30f9dd5930c4aa33004fb2de12342285c8bbd463",
+      "procedencia": "Git show del commit de corrección"
+    },
+    {
+      "ruta": "evidencias/correcciones/solo-caracterizacion-cobertura-python.xml",
+      "fechaArchivoUtc": "2026-12-14T23:17:39.222507+00:00",
+      "bytes": 83799,
+      "sha256": "671f281eba9167c09df23da0ada3f75e6eac2b7949f43ad96fe89aa42cab599f",
+      "procedencia": "Coverage.py"
+    },
+    {
+      "ruta": "evidencias/correcciones/solo-caracterizacion.log",
+      "fechaArchivoUtc": "2026-12-14T23:17:39.428569+00:00",
+      "bytes": 5509,
+      "sha256": "2215bf611391bb5098f870cd0482efa94943481dda1cc0cc51c90c334f43089b",
+      "procedencia": "Ejecución dirigida de pruebas y verificaciones"
+    },
+    {
+      "ruta": "evidencias/hallazgos/capturas.json",
+      "fechaArchivoUtc": "2026-12-14T23:15:10.190275+00:00",
+      "bytes": 920,
+      "sha256": "fb1d6df8069943f330046cf04a9b637a78eb52688743aedaff3e0a479839c2d3",
+      "procedencia": "Interfaz local de SonarQube capturada con Chromium"
+    },
+    {
+      "ruta": "evidencias/hallazgos/H01.png",
+      "fechaArchivoUtc": "2026-12-14T23:15:07.526198+00:00",
+      "bytes": 153472,
+      "sha256": "91af85542682d6da8eb28bd45a8f0ef1ded305ab4ec2dfb3ecc9ad1d3e97ab2e",
+      "procedencia": "Interfaz local de SonarQube capturada con Chromium"
+    },
+    {
+      "ruta": "evidencias/hallazgos/H02.png",
+      "fechaArchivoUtc": "2026-12-14T23:15:08.819428+00:00",
+      "bytes": 144353,
+      "sha256": "f432160d8edea9196a6e0cddb91e38dad6ea052942d6c17d138b5936e56d6c60",
+      "procedencia": "Interfaz local de SonarQube capturada con Chromium"
+    },
+    {
+      "ruta": "evidencias/hallazgos/H03.png",
+      "fechaArchivoUtc": "2026-12-14T23:15:10.137022+00:00",
+      "bytes": 156732,
+      "sha256": "34bcd9cdbfe7528de5bb8c40f2b0098c1d3bb1eafc0042311f3fc2b1f717014f",
+      "procedencia": "Interfaz local de SonarQube capturada con Chromium"
+    },
+    {
+      "ruta": "evidencias/inicial/analisis.json",
+      "fechaArchivoUtc": "2026-12-14T23:12:30.438100+00:00",
+      "bytes": 718,
+      "sha256": "f1bcc5a216a4e9829ce8b85db02fb968358f76800aacaf4936571ca719145e53",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/inicial/archivos-2.json",
+      "fechaArchivoUtc": "2026-12-14T23:12:30.526009+00:00",
+      "bytes": 8191,
+      "sha256": "2bd4f85deec2281cb0a0d4a3307e2b774c95ae327dea93fd436935af7f157049",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/inicial/archivos.json",
+      "fechaArchivoUtc": "2026-12-14T23:12:30.511393+00:00",
+      "bytes": 22248,
+      "sha256": "0a73597b42f4648de9500b9eba1c38ebabfaaa585bf5bfbe2f0d171fce97ba20",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/inicial/bdd.log",
+      "fechaArchivoUtc": "2026-12-14T23:03:40.418951+00:00",
+      "bytes": 1427,
+      "sha256": "78a6f1c5e84215d06d8048286ed11a45277dd93df92688c2c7354d6c3ca7925e",
+      "procedencia": "Pytest y reporte JUnit"
+    },
+    {
+      "ruta": "evidencias/inicial/bdd.xml",
+      "fechaArchivoUtc": "2026-12-14T23:03:40.281175+00:00",
+      "bytes": 4629,
+      "sha256": "278397965eb44725464c560a65619e464b7df2059ce832468f6cdc52ab41988a",
+      "procedencia": "Pytest y reporte JUnit"
+    },
+    {
+      "ruta": "evidencias/inicial/build.log",
+      "fechaArchivoUtc": "2026-12-14T23:03:56.403086+00:00",
+      "bytes": 533,
+      "sha256": "b90ef128cdae0ac5d95dcf3a8c6e8ffdb9d830e1f833e4a342eaecf5eda12278",
+      "procedencia": "Vitest, V8, ESLint o Vite"
+    },
+    {
+      "ruta": "evidencias/inicial/capturas.json",
+      "fechaArchivoUtc": "2026-12-14T23:13:31.913143+00:00",
+      "bytes": 429,
+      "sha256": "73c392b37dfb5013ec85a01d437b51d05b16dd0152c9116c61cc8c07689d155c",
+      "procedencia": "Interfaz local de SonarQube capturada con Chromium"
+    },
+    {
+      "ruta": "evidencias/inicial/cobertura-frontend.info",
+      "fechaArchivoUtc": "2026-12-14T23:10:59.254467+00:00",
+      "bytes": 23475,
+      "sha256": "7d9dbb93f5be4876f78c9b57fa1d95159de3fa671da45bdacf2e13533db9f8aa",
+      "procedencia": "Vitest, V8, ESLint o Vite"
+    },
+    {
+      "ruta": "evidencias/inicial/cobertura-python.xml",
+      "fechaArchivoUtc": "2026-12-14T23:10:59.253466+00:00",
+      "bytes": 83844,
+      "sha256": "14e98eb4e005a4cf3d93dd9145adf626de18add9b4b7719a42f84aadaaedefa0",
+      "procedencia": "Coverage.py"
+    },
+    {
+      "ruta": "evidencias/inicial/config_gate.json",
+      "fechaArchivoUtc": "2026-12-14T23:12:30.461653+00:00",
+      "bytes": 1188,
+      "sha256": "3cc0580cd702253a86d4c47e22287847d425455cfbefd2bdf78eced6f87392fc",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/inicial/dashboard.png",
+      "fechaArchivoUtc": "2026-12-14T23:13:30.722725+00:00",
+      "bytes": 101675,
+      "sha256": "12d8c17d4459f573bd0a9d122029dc8f973718d4c79a970f7cba8ca69526fc79",
+      "procedencia": "Interfaz local de SonarQube capturada con Chromium"
+    },
+    {
+      "ruta": "evidencias/inicial/ejecucion.json",
+      "fechaArchivoUtc": "2026-12-14T23:12:30.429168+00:00",
+      "bytes": 1156,
+      "sha256": "d3b1e50dede8c1e123d4b8a5f92712a573cf510814b7c6278ada67c47a431570",
+      "procedencia": "SonarScanner CLI y script de ejecución"
+    },
+    {
+      "ruta": "evidencias/inicial/eslint.log",
+      "fechaArchivoUtc": "2026-12-14T23:03:50.642681+00:00",
+      "bytes": 63,
+      "sha256": "a7fe45a32904df07aecf5cf7c5fe852e0e1e99819a5892c3e1291b115a0cd1fa",
+      "procedencia": "Vitest, V8, ESLint o Vite"
+    },
+    {
+      "ruta": "evidencias/inicial/frontend.log",
+      "fechaArchivoUtc": "2026-12-14T23:03:50.490472+00:00",
+      "bytes": 4093,
+      "sha256": "002eea44b69a87beec1cff7a01002150ce2fd96ae6690839b985541c1643fd8a",
+      "procedencia": "Vitest, V8, ESLint o Vite"
+    },
+    {
+      "ruta": "evidencias/inicial/frontend.xml",
+      "fechaArchivoUtc": "2026-12-14T23:03:50.402070+00:00",
+      "bytes": 9608,
+      "sha256": "f241ba0d4b65674e6483e12379a16eaf1b19ecb12b3b5b0eaf9176dc6973b045",
+      "procedencia": "Vitest, V8, ESLint o Vite"
+    },
+    {
+      "ruta": "evidencias/inicial/hotspots.json",
+      "fechaArchivoUtc": "2026-12-14T23:12:30.689503+00:00",
+      "bytes": 125,
+      "sha256": "6240b8818c2a8b6fa9b8e338890a8066d6f5f1ae233b652dd529981e578fd4f4",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/inicial/integracion.log",
+      "fechaArchivoUtc": "2026-12-14T23:03:31.492764+00:00",
+      "bytes": 1678,
+      "sha256": "b4eaf87bad1c7927115f8f183c75b719de8dbc49fb4c2d14feb7b618bdf0a30e",
+      "procedencia": "Pytest y reporte JUnit"
+    },
+    {
+      "ruta": "evidencias/inicial/integracion.xml",
+      "fechaArchivoUtc": "2026-12-14T23:03:31.393056+00:00",
+      "bytes": 10964,
+      "sha256": "a16e9e98c7741de3e399e7cd85e5e4385f9a20cadda9174a95534aac6391edea",
+      "procedencia": "Pytest y reporte JUnit"
+    },
+    {
+      "ruta": "evidencias/inicial/issues-2.json",
+      "fechaArchivoUtc": "2026-12-14T23:12:30.675448+00:00",
+      "bytes": 80156,
+      "sha256": "3b1ec5495d2d280e0ae8d980108ac41fb794646e449623acac348987f9c66f6d",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/inicial/issues.json",
+      "fechaArchivoUtc": "2026-12-14T23:12:30.627069+00:00",
+      "bytes": 183337,
+      "sha256": "37b1a10d2bd3ba01e224c43649e2658bb690691f213270563947c04362e247a6",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/inicial/metricas.json",
+      "fechaArchivoUtc": "2026-12-14T23:12:30.445465+00:00",
+      "bytes": 2164,
+      "sha256": "4c3b5c5bb1587b6d67d95818928dfe0edc6ed8678ed07bf9ed618e36b46f2a35",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/inicial/modo-interfaz.png",
+      "fechaArchivoUtc": "2026-12-14T23:13:31.863808+00:00",
+      "bytes": 172112,
+      "sha256": "4da8800bfdd8f7c0e02b16ebdd0ca7652b62c6e769549a28a58c2e8ea2951fa2",
+      "procedencia": "Interfaz local de SonarQube capturada con Chromium"
+    },
+    {
+      "ruta": "evidencias/inicial/modo.json",
+      "fechaArchivoUtc": "2026-12-14T23:10:59.196675+00:00",
+      "bytes": 175,
+      "sha256": "c0edd0882abe1daa9c45c81b3c9cc0727ac94c2c602a4843fb9dfa9be8661b53",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/inicial/perfiles.json",
+      "fechaArchivoUtc": "2026-12-14T23:12:30.478390+00:00",
+      "bytes": 13230,
+      "sha256": "b40299644f7c2cf9a4784460463d6da456541e299e8d5d00810b53cc45ae0658",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/inicial/periodo_codigo_nuevo.json",
+      "fechaArchivoUtc": "2026-12-14T23:12:30.483095+00:00",
+      "bytes": 88,
+      "sha256": "3d0407fdc1d74cb51bc63b899aefaf762c21d7c07f2041de4e04844d606b2574",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/inicial/quality_gate.json",
+      "fechaArchivoUtc": "2026-12-14T23:12:30.452810+00:00",
+      "bytes": 141,
+      "sha256": "3c0405384e6111a1e5d21e429559ddda5f5175fa9944561e0c3656d6597ccf75",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/inicial/report-task.txt",
+      "fechaArchivoUtc": "2026-12-14T23:12:25.393047+00:00",
+      "bytes": 258,
+      "sha256": "4be906ba1a022f38e0ac02dd6d8aa8c3e951a3c38600d7efe86717c6efc6172b",
+      "procedencia": "SonarScanner CLI y script de ejecución"
+    },
+    {
+      "ruta": "evidencias/inicial/ruff-check.log",
+      "fechaArchivoUtc": "2026-12-14T23:03:45.476008+00:00",
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "procedencia": "Ruff"
+    },
+    {
+      "ruta": "evidencias/inicial/ruff-format.log",
+      "fechaArchivoUtc": "2026-12-14T23:03:45.595715+00:00",
+      "bytes": 28,
+      "sha256": "1b2a949c4425b6097242b1e28a12a597d352c04edc11185a9a3012a5f542e9d6",
+      "procedencia": "Ruff"
+    },
+    {
+      "ruta": "evidencias/inicial/scanner.log",
+      "fechaArchivoUtc": "2026-12-14T23:12:25.628279+00:00",
+      "bytes": 8892,
+      "sha256": "9086cd7416c65f0d15bfe02c973d23abd6bb74ad547591ae1b79f3f861fb0609",
+      "procedencia": "SonarScanner CLI y script de ejecución"
+    },
+    {
+      "ruta": "evidencias/inicial/servidor.json",
+      "fechaArchivoUtc": "2026-12-14T23:10:59.191452+00:00",
+      "bytes": 98,
+      "sha256": "62e0399a3da00c3cb7f431255522428aee9c9ea3c5ea40ab4e04c7de1e6b7eb7",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/inicial/tarea.json",
+      "fechaArchivoUtc": "2026-12-14T23:12:30.421391+00:00",
+      "bytes": 658,
+      "sha256": "1047247b35da71db0225e1bf9309d6029c01ed83c0960c681ed8069892eb23ed",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/inicial/unitarias.log",
+      "fechaArchivoUtc": "2026-12-14T23:03:45.212318+00:00",
+      "bytes": 6235,
+      "sha256": "18b090cd7a02912bf43e4ceb16d50adc96bdb6267c5a885982e4af7940dfe302",
+      "procedencia": "Pytest y reporte JUnit"
+    },
+    {
+      "ruta": "evidencias/inicial/unitarias.xml",
+      "fechaArchivoUtc": "2026-12-14T23:03:45.132738+00:00",
+      "bytes": 22502,
+      "sha256": "4840c8800cd6c2291fa35bda1bb032450e5bb1c16502c90d0d41ccf7ad096110",
+      "procedencia": "Pytest y reporte JUnit"
+    },
+    {
+      "ruta": "evidencias/posterior/analisis.json",
+      "fechaArchivoUtc": "2026-12-14T23:21:25.572149+00:00",
+      "bytes": 1034,
+      "sha256": "86add6144b8a6a6e7eca41f0caebc37db68fc32b381d8d66dcd880240607b4eb",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/posterior/archivos-2.json",
+      "fechaArchivoUtc": "2026-12-14T23:21:25.658501+00:00",
+      "bytes": 8191,
+      "sha256": "2bd4f85deec2281cb0a0d4a3307e2b774c95ae327dea93fd436935af7f157049",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/posterior/archivos.json",
+      "fechaArchivoUtc": "2026-12-14T23:21:25.644415+00:00",
+      "bytes": 22248,
+      "sha256": "0a73597b42f4648de9500b9eba1c38ebabfaaa585bf5bfbe2f0d171fce97ba20",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/posterior/bdd.log",
+      "fechaArchivoUtc": "2026-12-14T23:19:45.277052+00:00",
+      "bytes": 1429,
+      "sha256": "73e7018111dc31964bd7ecf53e9858776f7efa2766d833f4e2977ff1fadee551",
+      "procedencia": "Pytest y reporte JUnit"
+    },
+    {
+      "ruta": "evidencias/posterior/bdd.xml",
+      "fechaArchivoUtc": "2026-12-14T23:19:45.182923+00:00",
+      "bytes": 4629,
+      "sha256": "35bb1c701a7bcca7ef7910272ea9d9d70d7434be8790795cc34ea452c6f0d23d",
+      "procedencia": "Pytest y reporte JUnit"
+    },
+    {
+      "ruta": "evidencias/posterior/build.log",
+      "fechaArchivoUtc": "2026-12-14T23:19:57.628440+00:00",
+      "bytes": 533,
+      "sha256": "39eb656b9c142ac89c9d0edfa6f978651925169d1deda4c355ca8b40f2ba3e36",
+      "procedencia": "Vitest, V8, ESLint o Vite"
+    },
+    {
+      "ruta": "evidencias/posterior/capturas.json",
+      "fechaArchivoUtc": "2026-12-14T23:21:55.263347+00:00",
+      "bytes": 215,
+      "sha256": "320dbd86af8ff5ed780cd4189d2446a98ce3f46c124ade9882dc6f462465960b",
+      "procedencia": "Interfaz local de SonarQube capturada con Chromium"
+    },
+    {
+      "ruta": "evidencias/posterior/cobertura-frontend.info",
+      "fechaArchivoUtc": "2026-12-14T23:19:57.884161+00:00",
+      "bytes": 23475,
+      "sha256": "7d9dbb93f5be4876f78c9b57fa1d95159de3fa671da45bdacf2e13533db9f8aa",
+      "procedencia": "Vitest, V8, ESLint o Vite"
+    },
+    {
+      "ruta": "evidencias/posterior/cobertura-python.xml",
+      "fechaArchivoUtc": "2026-12-14T23:19:57.879160+00:00",
+      "bytes": 83871,
+      "sha256": "b6bb425ba8c4b0f530ce12517ccff66312a42577862e2845360b6c767d66fad6",
+      "procedencia": "Coverage.py"
+    },
+    {
+      "ruta": "evidencias/posterior/config_gate.json",
+      "fechaArchivoUtc": "2026-12-14T23:21:25.596658+00:00",
+      "bytes": 1188,
+      "sha256": "3cc0580cd702253a86d4c47e22287847d425455cfbefd2bdf78eced6f87392fc",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/posterior/dashboard.png",
+      "fechaArchivoUtc": "2026-12-14T23:21:55.204812+00:00",
+      "bytes": 101388,
+      "sha256": "76b4f8a025075821b9469256e60a14b0ce8351d3ff652f65f629fd7360ff694e",
+      "procedencia": "Interfaz local de SonarQube capturada con Chromium"
+    },
+    {
+      "ruta": "evidencias/posterior/ejecucion.json",
+      "fechaArchivoUtc": "2026-12-14T23:21:25.564864+00:00",
+      "bytes": 1158,
+      "sha256": "7536a96c4cc1d57c1cc5ac0dfbaf26f310f12d1531fcd6310f04f7ef08472d38",
+      "procedencia": "SonarScanner CLI y script de ejecución"
+    },
+    {
+      "ruta": "evidencias/posterior/eslint.log",
+      "fechaArchivoUtc": "2026-12-14T23:19:53.350003+00:00",
+      "bytes": 63,
+      "sha256": "a7fe45a32904df07aecf5cf7c5fe852e0e1e99819a5892c3e1291b115a0cd1fa",
+      "procedencia": "Vitest, V8, ESLint o Vite"
+    },
+    {
+      "ruta": "evidencias/posterior/frontend.log",
+      "fechaArchivoUtc": "2026-12-14T23:19:53.179213+00:00",
+      "bytes": 3723,
+      "sha256": "bffb1e649d6180a2868fa4a746c270b4ff65961b4c91bd8275bf7fd01f954445",
+      "procedencia": "Vitest, V8, ESLint o Vite"
+    },
+    {
+      "ruta": "evidencias/posterior/frontend.xml",
+      "fechaArchivoUtc": "2026-12-14T23:19:53.118970+00:00",
+      "bytes": 9605,
+      "sha256": "3a1ef0d09ed4d03d83e9120930e5e15d133457a414e2fa91af8fac0e6a2897d4",
+      "procedencia": "Vitest, V8, ESLint o Vite"
+    },
+    {
+      "ruta": "evidencias/posterior/H01-complejidad.json",
+      "fechaArchivoUtc": "2026-12-14T23:22:23.653888+00:00",
+      "bytes": 260,
+      "sha256": "5e95fac420620bd3413f32d48fc04431ac8d64451c9af1f9a96176130083f83d",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/posterior/hallazgos/capturas.json",
+      "fechaArchivoUtc": "2026-12-15T02:21:00.187552+00:00",
+      "bytes": 615,
+      "sha256": "72cd7a746172e22c7bfabf5d1f652fddb3aa09d0a34e5bb4d24e3d90e7fa3085",
+      "procedencia": "Interfaz local de SonarQube capturada con Chromium"
+    },
+    {
+      "ruta": "evidencias/posterior/hallazgos/H01.png",
+      "fechaArchivoUtc": "2026-12-15T02:20:58.735665+00:00",
+      "bytes": 146341,
+      "sha256": "5cb5d1b0ef8c0278a9cd66e8b899e17c059c313f37b78024f9edcf29b4a74258",
+      "procedencia": "Interfaz local de SonarQube capturada con Chromium"
+    },
+    {
+      "ruta": "evidencias/posterior/hallazgos/H02.png",
+      "fechaArchivoUtc": "2026-12-15T02:21:00.134718+00:00",
+      "bytes": 138383,
+      "sha256": "80fc0b9ea7a4aebf709958ba6c45b1e32099cf5dc0ade60950f7470b24895cb6",
+      "procedencia": "Interfaz local de SonarQube capturada con Chromium"
+    },
+    {
+      "ruta": "evidencias/posterior/hotspots.json",
+      "fechaArchivoUtc": "2026-12-14T23:21:25.774976+00:00",
+      "bytes": 125,
+      "sha256": "6240b8818c2a8b6fa9b8e338890a8066d6f5f1ae233b652dd529981e578fd4f4",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/posterior/integracion.log",
+      "fechaArchivoUtc": "2026-12-14T23:19:36.388853+00:00",
+      "bytes": 1680,
+      "sha256": "1d0d2241a4e97698dfe4e41f8b4ae900d6626abad433f333be25d03985ccbdb4",
+      "procedencia": "Pytest y reporte JUnit"
+    },
+    {
+      "ruta": "evidencias/posterior/integracion.xml",
+      "fechaArchivoUtc": "2026-12-14T23:19:36.296340+00:00",
+      "bytes": 10964,
+      "sha256": "0a9641cfe409d945aea10d52dc191ab4dd5f0d98c68c127121963240245adcde",
+      "procedencia": "Pytest y reporte JUnit"
+    },
+    {
+      "ruta": "evidencias/posterior/issues-2.json",
+      "fechaArchivoUtc": "2026-12-14T23:21:25.763456+00:00",
+      "bytes": 76106,
+      "sha256": "d72c3aca62d8a9d7956f536b60841dc57bba4d1b24e64790bd62ccff43ba9b9c",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/posterior/issues.json",
+      "fechaArchivoUtc": "2026-12-14T23:21:25.729165+00:00",
+      "bytes": 178816,
+      "sha256": "4a9c54742c6f7f84515388b134c58ba9459d91c7bc75a0f3312a8fe76fa05037",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/posterior/metricas.json",
+      "fechaArchivoUtc": "2026-12-14T23:21:25.579460+00:00",
+      "bytes": 3007,
+      "sha256": "c46b5f63382a60a545d787d83ec151a1075ecb62653db533875499b406a2fbfb",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/posterior/modo.json",
+      "fechaArchivoUtc": "2026-12-14T23:19:57.819626+00:00",
+      "bytes": 175,
+      "sha256": "c0edd0882abe1daa9c45c81b3c9cc0727ac94c2c602a4843fb9dfa9be8661b53",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/posterior/perfiles.json",
+      "fechaArchivoUtc": "2026-12-14T23:21:25.613605+00:00",
+      "bytes": 13230,
+      "sha256": "34525a9a4ed7f5a0ec49ec067eadb893870aebf8b9ac40b18b613f23ad03cad3",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/posterior/periodo_codigo_nuevo.json",
+      "fechaArchivoUtc": "2026-12-14T23:21:25.617785+00:00",
+      "bytes": 88,
+      "sha256": "3d0407fdc1d74cb51bc63b899aefaf762c21d7c07f2041de4e04844d606b2574",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/posterior/periodo_rama_main.json",
+      "fechaArchivoUtc": "2026-12-14T23:22:13.544682+00:00",
+      "bytes": 108,
+      "sha256": "898af2d28318a8e639cf4c5e00dd41c9bcbcc27edd45b590298af8f0e1fad69b",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/posterior/quality_gate.json",
+      "fechaArchivoUtc": "2026-12-14T23:21:25.588305+00:00",
+      "bytes": 810,
+      "sha256": "2c2a2da80847754f9949bf129b21737cba86c073c66af53f6d4ae379427fb66c",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/posterior/report-task.txt",
+      "fechaArchivoUtc": "2026-12-14T23:21:22.437415+00:00",
+      "bytes": 258,
+      "sha256": "d163c0db3926a5be96ec191149659ab35f972d4e4d4b4592ed22271ecc56a1aa",
+      "procedencia": "SonarScanner CLI y script de ejecución"
+    },
+    {
+      "ruta": "evidencias/posterior/ruff-check.log",
+      "fechaArchivoUtc": "2026-12-14T23:19:49.490196+00:00",
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "procedencia": "Ruff"
+    },
+    {
+      "ruta": "evidencias/posterior/ruff-format.log",
+      "fechaArchivoUtc": "2026-12-14T23:19:49.585599+00:00",
+      "bytes": 28,
+      "sha256": "1b2a949c4425b6097242b1e28a12a597d352c04edc11185a9a3012a5f542e9d6",
+      "procedencia": "Ruff"
+    },
+    {
+      "ruta": "evidencias/posterior/scanner.log",
+      "fechaArchivoUtc": "2026-12-14T23:21:22.662273+00:00",
+      "bytes": 8880,
+      "sha256": "5d9e4a4e63ac2b8d40913e3515e69d12838b71e2d0506f69f6729cc25b250491",
+      "procedencia": "SonarScanner CLI y script de ejecución"
+    },
+    {
+      "ruta": "evidencias/posterior/servidor.json",
+      "fechaArchivoUtc": "2026-12-14T23:19:57.814909+00:00",
+      "bytes": 98,
+      "sha256": "62e0399a3da00c3cb7f431255522428aee9c9ea3c5ea40ab4e04c7de1e6b7eb7",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/posterior/tarea.json",
+      "fechaArchivoUtc": "2026-12-14T23:21:25.558071+00:00",
+      "bytes": 658,
+      "sha256": "c0f032a6d53551cf46320f2891c3fbcc8f7fbe664be83f99b8ef605a05255853",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/posterior/unitarias.log",
+      "fechaArchivoUtc": "2026-12-14T23:19:49.323150+00:00",
+      "bytes": 6230,
+      "sha256": "b9f6ef57dd99ce6635ebf29e2cfc6d5531eaab14eaa0b34c5970a279f5c4a320",
+      "procedencia": "Pytest y reporte JUnit"
+    },
+    {
+      "ruta": "evidencias/posterior/unitarias.xml",
+      "fechaArchivoUtc": "2026-12-14T23:19:49.245050+00:00",
+      "bytes": 22896,
+      "sha256": "9acf09b1b6573ef583cd97e884928dc3268b823bee582c199a133a096bd13c10",
+      "procedencia": "Pytest y reporte JUnit"
+    },
+    {
+      "ruta": "evidencias/posterior/verificacion_issues.json",
+      "fechaArchivoUtc": "2026-12-14T23:21:25.799481+00:00",
+      "bytes": 16591,
+      "sha256": "89b3fc1de5010f4c50e0fa64db2427687e675c3b4cb6c5475aff7b2f162ce88a",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/preliminar-core/analisis.json",
+      "fechaArchivoUtc": "2026-12-14T23:09:45.985761+00:00",
+      "bytes": 718,
+      "sha256": "ae9e0b3f2dd49152c88f9375b095040dfd8e457eecb4ce6dd88bd3bfd400179e",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/preliminar-core/archivos-2.json",
+      "fechaArchivoUtc": "2026-12-14T23:09:46.148634+00:00",
+      "bytes": 8007,
+      "sha256": "687d0ff5dfb3a8b3be3a42a551f3dd1541c88c702addff47951e2d5f4500a974",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/preliminar-core/archivos.json",
+      "fechaArchivoUtc": "2026-12-14T23:09:46.127677+00:00",
+      "bytes": 21729,
+      "sha256": "cd6bfbd71e0b2a121e70fe5f26b8dc1ffe75a74ab25e21829f45d61dd532125c",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/preliminar-core/capturas.json",
+      "fechaArchivoUtc": "2026-12-14T23:11:23.745133+00:00",
+      "bytes": 424,
+      "sha256": "0c5f06a4cb8c8e63f5330e040b5ed22e89266e38b474d9a18d45634cef0aa0da",
+      "procedencia": "Interfaz local de SonarQube capturada con Chromium"
+    },
+    {
+      "ruta": "evidencias/preliminar-core/cobertura-frontend.info",
+      "fechaArchivoUtc": "2026-12-14T23:08:17.803410+00:00",
+      "bytes": 23475,
+      "sha256": "7d9dbb93f5be4876f78c9b57fa1d95159de3fa671da45bdacf2e13533db9f8aa",
+      "procedencia": "Vitest, V8, ESLint o Vite"
+    },
+    {
+      "ruta": "evidencias/preliminar-core/cobertura-python.xml",
+      "fechaArchivoUtc": "2026-12-14T23:08:17.803410+00:00",
+      "bytes": 83844,
+      "sha256": "14e98eb4e005a4cf3d93dd9145adf626de18add9b4b7719a42f84aadaaedefa0",
+      "procedencia": "Coverage.py"
+    },
+    {
+      "ruta": "evidencias/preliminar-core/config_gate.json",
+      "fechaArchivoUtc": "2026-12-14T23:09:46.049378+00:00",
+      "bytes": 1188,
+      "sha256": "3cc0580cd702253a86d4c47e22287847d425455cfbefd2bdf78eced6f87392fc",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/preliminar-core/dashboard.png",
+      "fechaArchivoUtc": "2026-12-14T23:11:22.502447+00:00",
+      "bytes": 131543,
+      "sha256": "578502fce02a0bd2f2decc81c3f00584b3e16f1c6710217854df24d0f974f8da",
+      "procedencia": "Interfaz local de SonarQube capturada con Chromium"
+    },
+    {
+      "ruta": "evidencias/preliminar-core/ejecucion.json",
+      "fechaArchivoUtc": "2026-12-14T23:09:45.959351+00:00",
+      "bytes": 1073,
+      "sha256": "cba4f31e840c7c73b38c02ddfd38da80f3c97acd3be938d374f33421ff5a0640",
+      "procedencia": "SonarScanner CLI y script de ejecución"
+    },
+    {
+      "ruta": "evidencias/preliminar-core/hotspots.json",
+      "fechaArchivoUtc": "2026-12-14T23:10:58.381202+00:00",
+      "bytes": 81,
+      "sha256": "c8825885e1448a3e415eefd2deda38b453eac3103951b8e549ffd222e66ed489",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/preliminar-core/issues.json",
+      "fechaArchivoUtc": "2026-12-14T23:09:46.361200+00:00",
+      "bytes": 201,
+      "sha256": "49e7439ba98e34bd27dcef83a7948af77c35291d390ebcf95d8607a3a44f97f1",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/preliminar-core/metricas.json",
+      "fechaArchivoUtc": "2026-12-14T23:09:46.006659+00:00",
+      "bytes": 2140,
+      "sha256": "8b149289e92d7ecac6522b9133cdacb036780decdae4453655d3c17e69998d0b",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/preliminar-core/modo-interfaz.png",
+      "fechaArchivoUtc": "2026-12-14T23:11:23.691916+00:00",
+      "bytes": 201685,
+      "sha256": "ab0e707166bcc3123ce26bd582340207ff764fadea0254ffe7efb9ae856b13ec",
+      "procedencia": "Interfaz local de SonarQube capturada con Chromium"
+    },
+    {
+      "ruta": "evidencias/preliminar-core/modo.json",
+      "fechaArchivoUtc": "2026-12-14T23:08:17.749090+00:00",
+      "bytes": 175,
+      "sha256": "c0edd0882abe1daa9c45c81b3c9cc0727ac94c2c602a4843fb9dfa9be8661b53",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/preliminar-core/perfiles.json",
+      "fechaArchivoUtc": "2026-12-14T23:09:46.073076+00:00",
+      "bytes": 13128,
+      "sha256": "7a973fb081f68de3869cd77bd66201a1fb5a227d5696f92156529c320d0cd464",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/preliminar-core/periodo_codigo_nuevo.json",
+      "fechaArchivoUtc": "2026-12-14T23:09:46.079391+00:00",
+      "bytes": 83,
+      "sha256": "42195d0e4f6bfec503ef7448cd2d9f2a4b527f181d74eb147eeb820009163aeb",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/preliminar-core/quality_gate.json",
+      "fechaArchivoUtc": "2026-12-14T23:09:46.023109+00:00",
+      "bytes": 141,
+      "sha256": "3c0405384e6111a1e5d21e429559ddda5f5175fa9944561e0c3656d6597ccf75",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/preliminar-core/report-task.txt",
+      "fechaArchivoUtc": "2026-12-14T23:09:40.881304+00:00",
+      "bytes": 248,
+      "sha256": "e482b83074801f74a9499fb0d9b0e0170fc148fc4ff4699b584b91e5a1eddb0b",
+      "procedencia": "SonarScanner CLI y script de ejecución"
+    },
+    {
+      "ruta": "evidencias/preliminar-core/scanner.log",
+      "fechaArchivoUtc": "2026-12-14T23:09:41.065747+00:00",
+      "bytes": 8862,
+      "sha256": "a17268e8908776afdfaa0f6a3ea19941dcbb9a85ad69ea042bb87655128b5d3f",
+      "procedencia": "SonarScanner CLI y script de ejecución"
+    },
+    {
+      "ruta": "evidencias/preliminar-core/servidor.json",
+      "fechaArchivoUtc": "2026-12-14T23:08:17.744373+00:00",
+      "bytes": 98,
+      "sha256": "62e0399a3da00c3cb7f431255522428aee9c9ea3c5ea40ab4e04c7de1e6b7eb7",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "evidencias/preliminar-core/tarea.json",
+      "fechaArchivoUtc": "2026-12-14T23:09:45.951607+00:00",
+      "bytes": 640,
+      "sha256": "29dd847e561126ea1857e1f17327ca9ef6a26f4402d931a9d7625746836742f9",
+      "procedencia": "Web API local de SonarQube"
+    },
+    {
+      "ruta": "Informe_SonarQube_MinRepo.docx",
+      "fechaArchivoUtc": "2026-12-15T02:30:51.726460+00:00",
+      "bytes": 925692,
+      "sha256": "2ef795a23b280e7efb2f4a7c9d3554f2eed8f6d2143cbc32ef11f82648951655",
+      "procedencia": "Informe desde informe.md con Pandoc, python-docx y LibreOffice"
+    },
+    {
+      "ruta": "Informe_SonarQube_MinRepo.pdf",
+      "fechaArchivoUtc": "2026-12-15T02:30:51.727514+00:00",
+      "bytes": 1004590,
+      "sha256": "89bb71747df5ce5f0a132a1841b2c13296096bd5c2dbf065e2e4cf36e77ad1de",
+      "procedencia": "Informe desde informe.md con Pandoc, python-docx y LibreOffice"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+
+> psmr-frontend@0.0.0 coverage
+> vitest run --coverage --reporter=default --reporter=junit --outputFile.junit=C:\Users\00rap\Documents\GitHub\Pruebas-Software_MinRepo\MinRepo\docs\sonarqube\evidencias\posterior\frontend.xml
+
+
+ RUN  v4.1.12 C:/Users/00rap/Documents/GitHub/Pruebas-Software_MinRepo/MinRepo/frontend
+      Coverage enabled with v8
+
+ ✓ tests/http.test.ts (5 tests) 12ms
+ ✓ tests/App.test.tsx (5 tests) 189ms
+ ✓ tests/SessionsView.test.tsx (5 tests) 318ms
+ ✓ tests/AppNavigation.test.tsx (1 test) 235ms
+ ✓ tests/ResolutionsView.test.tsx (5 tests) 489ms
+ ✓ tests/Identity.test.tsx (2 tests) 394ms
+ ✓ tests/RequestsView.test.tsx (7 tests) 535ms
+ ✓ tests/TraceView.test.tsx (2 tests) 440ms
+ ✓ tests/VersionEditor.test.tsx (4 tests) 532ms
+   ✓ saves the assigned draft with its expected revision and selected tags  318ms
+ ✓ tests/TasksView.test.tsx (10 tests) 1223ms
+
+ Test Files  10 passed (10)
+      Tests  46 passed (46)
+   Start at  20:19:50
+   Duration  2.84s (transform 1.49s, setup 0ms, import 4.50s, tests 4.37s, environment 6.99s)
+
+JUNIT report written to C:/Users/00rap/Documents/GitHub/Pruebas-Software_MinRepo/MinRepo/docs/sonarqube/evidencias/posterior/frontend.xml
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   89.65 |    78.95 |   89.84 |   91.65 |                   
+ src               |       0 |        0 |     100 |       0 |                   
+  main.tsx         |       0 |        0 |     100 |       0 | 4-6               
+ src/api           |     100 |    95.12 |     100 |     100 |                   
+  http.ts          |     100 |    93.93 |     100 |     100 | 32,67             
+ src/app           |     100 |    88.88 |     100 |     100 |                   
+  App.tsx          |     100 |    88.88 |     100 |     100 | 29-31             
+ ...tures/identity |   79.34 |    59.52 |   95.83 |   85.33 |                   
+  Accounts.tsx     |      76 |       50 |     100 |   82.05 | 22-25,40-42       
+  Identity.tsx     |   82.92 |       70 |   88.88 |   88.57 | 39,52-54          
+ ...atures/records |   96.59 |    81.63 |    95.6 |   97.57 |                   
+  RequestsView.tsx |   97.56 |    91.17 |   94.11 |   98.61 | 79                
+  ...tionsView.tsx |   98.38 |    81.25 |     100 |   98.14 | 65                
+  ...ionEditor.tsx |    94.5 |       75 |    93.1 |   96.25 | 24,106,154        
+ ...tures/sessions |   92.06 |    85.36 |   93.75 |      92 |                   
+  SessionsView.tsx |   92.06 |    85.36 |   93.75 |      92 | 34,63-64,121      
+ ...eatures/shared |   96.77 |    88.88 |   93.75 |      96 |                   
+  forms.tsx        |   96.77 |    88.88 |   93.75 |      96 | 52                
+ ...features/tasks |   81.69 |    77.39 |   68.08 |   84.61 |                   
+  ...nmentForm.tsx |   68.85 |    41.37 |   54.16 |   71.42 | ...7,68-69,91-100 
+  TasksView.tsx    |   90.21 |    89.53 |    82.6 |   92.59 | ...33-134,191,203 
+ ...s/traceability |   84.48 |    70.83 |   83.33 |    87.5 |                   
+  TraceView.tsx    |   84.48 |    70.83 |   83.33 |    87.5 | 65,69,86-88,121   
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 89.65% ( 641/715 )
+Branches     : 78.95% ( 334/423 )
+Functions    : 89.84% ( 230/256 )
+Lines        : 91.65% ( 549/599 )
+================================================================================

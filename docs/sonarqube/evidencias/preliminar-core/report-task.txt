@@ -1,0 +1,6 @@
+projectKey=PSMR
+serverUrl=http://sonar:9000
+serverVersion=26.12.0.136340
+dashboardUrl=http://sonar:9000/dashboard?id=PSMR
+ceTaskId=8024a31e-6fbc-4dd1-9082-feb2abd757da
+ceTaskUrl=http://sonar:9000/api/ce/task?id=8024a31e-6fbc-4dd1-9082-feb2abd757da

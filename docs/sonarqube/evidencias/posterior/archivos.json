@@ -1,0 +1,717 @@
+{
+  "paging": {
+    "pageIndex": 1,
+    "pageSize": 100,
+    "total": 133
+  },
+  "baseComponent": {
+    "key": "PSMR-FORO",
+    "name": "MinRepo - Foro 07",
+    "qualifier": "TRK",
+    "tags": [],
+    "visibility": "private",
+    "isAiCodeFixEnabled": false
+  },
+  "components": [
+    {
+      "key": "PSMR-FORO:backend/migrations/versions/0001_baseline.py",
+      "name": "0001_baseline.py",
+      "qualifier": "FIL",
+      "path": "backend/migrations/versions/0001_baseline.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/migrations/versions/0002_identity.py",
+      "name": "0002_identity.py",
+      "qualifier": "FIL",
+      "path": "backend/migrations/versions/0002_identity.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/migrations/versions/0003_cdh_sessions.py",
+      "name": "0003_cdh_sessions.py",
+      "qualifier": "FIL",
+      "path": "backend/migrations/versions/0003_cdh_sessions.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/migrations/versions/0003_identity_bootstrap.py",
+      "name": "0003_identity_bootstrap.py",
+      "qualifier": "FIL",
+      "path": "backend/migrations/versions/0003_identity_bootstrap.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/migrations/versions/0004_records.py",
+      "name": "0004_records.py",
+      "qualifier": "FIL",
+      "path": "backend/migrations/versions/0004_records.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/migrations/versions/0005_integrate_identity_records.py",
+      "name": "0005_integrate_identity_records.py",
+      "qualifier": "FIL",
+      "path": "backend/migrations/versions/0005_integrate_identity_records.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/migrations/versions/0006_tasks.py",
+      "name": "0006_tasks.py",
+      "qualifier": "FIL",
+      "path": "backend/migrations/versions/0006_tasks.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/migrations/versions/0007_tags.py",
+      "name": "0007_tags.py",
+      "qualifier": "FIL",
+      "path": "backend/migrations/versions/0007_tags.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/migrations/versions/0008_immutable_revisions.py",
+      "name": "0008_immutable_revisions.py",
+      "qualifier": "FIL",
+      "path": "backend/migrations/versions/0008_immutable_revisions.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/migrations/versions/0009_task_progress_key.py",
+      "name": "0009_task_progress_key.py",
+      "qualifier": "FIL",
+      "path": "backend/migrations/versions/0009_task_progress_key.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/migrations/versions/0010_certified_history.py",
+      "name": "0010_certified_history.py",
+      "qualifier": "FIL",
+      "path": "backend/migrations/versions/0010_certified_history.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/__init__.py",
+      "name": "__init__.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/__init__.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/support/__init__.py",
+      "name": "__init__.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/support/__init__.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/core/__init__.py",
+      "name": "__init__.py",
+      "qualifier": "FIL",
+      "path": "backend/app/core/__init__.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/records/__init__.py",
+      "name": "__init__.py",
+      "qualifier": "FIL",
+      "path": "backend/app/records/__init__.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/__init__.py",
+      "name": "__init__.py",
+      "qualifier": "FIL",
+      "path": "backend/app/__init__.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/cdh_sessions/__init__.py",
+      "name": "__init__.py",
+      "qualifier": "FIL",
+      "path": "backend/app/cdh_sessions/__init__.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:frontend/src/features/identity/account.ts",
+      "name": "account.ts",
+      "qualifier": "FIL",
+      "path": "frontend/src/features/identity/account.ts",
+      "language": "ts"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/account_lifecycle.py",
+      "name": "account_lifecycle.py",
+      "qualifier": "FIL",
+      "path": "backend/app/account_lifecycle.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:frontend/src/features/identity/Accounts.tsx",
+      "name": "Accounts.tsx",
+      "qualifier": "FIL",
+      "path": "frontend/src/features/identity/Accounts.tsx",
+      "language": "ts"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/core/actor.py",
+      "name": "actor.py",
+      "qualifier": "FIL",
+      "path": "backend/app/core/actor.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/support/api.py",
+      "name": "api.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/support/api.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/identity/api.py",
+      "name": "api.py",
+      "qualifier": "FIL",
+      "path": "backend/app/identity/api.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/traceability/api.py",
+      "name": "api.py",
+      "qualifier": "FIL",
+      "path": "backend/app/traceability/api.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/tasks/api.py",
+      "name": "api.py",
+      "qualifier": "FIL",
+      "path": "backend/app/tasks/api.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/records/api.py",
+      "name": "api.py",
+      "qualifier": "FIL",
+      "path": "backend/app/records/api.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/cdh_sessions/api.py",
+      "name": "api.py",
+      "qualifier": "FIL",
+      "path": "backend/app/cdh_sessions/api.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:frontend/tests/App.test.tsx",
+      "name": "App.test.tsx",
+      "qualifier": "UTS",
+      "path": "frontend/tests/App.test.tsx",
+      "language": "ts"
+    },
+    {
+      "key": "PSMR-FORO:frontend/src/app/App.tsx",
+      "name": "App.tsx",
+      "qualifier": "FIL",
+      "path": "frontend/src/app/App.tsx",
+      "language": "ts"
+    },
+    {
+      "key": "PSMR-FORO:frontend/tests/AppNavigation.test.tsx",
+      "name": "AppNavigation.test.tsx",
+      "qualifier": "UTS",
+      "path": "frontend/tests/AppNavigation.test.tsx",
+      "language": "ts"
+    },
+    {
+      "key": "PSMR-FORO:frontend/src/features/tasks/AssignmentForm.tsx",
+      "name": "AssignmentForm.tsx",
+      "qualifier": "FIL",
+      "path": "frontend/src/features/tasks/AssignmentForm.tsx",
+      "language": "ts"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/core/audit.py",
+      "name": "audit.py",
+      "qualifier": "FIL",
+      "path": "backend/app/core/audit.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/identity/bootstrap.py",
+      "name": "bootstrap.py",
+      "qualifier": "FIL",
+      "path": "backend/app/identity/bootstrap.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/identity/browser.py",
+      "name": "browser.py",
+      "qualifier": "FIL",
+      "path": "backend/app/identity/browser.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/support/certified_work.py",
+      "name": "certified_work.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/support/certified_work.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/bdd/steps/conftest.py",
+      "name": "conftest.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/bdd/steps/conftest.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/conftest.py",
+      "name": "conftest.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/conftest.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/identity/credentials.py",
+      "name": "credentials.py",
+      "qualifier": "FIL",
+      "path": "backend/app/identity/credentials.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/support/database.py",
+      "name": "database.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/support/database.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/core/database.py",
+      "name": "database.py",
+      "qualifier": "FIL",
+      "path": "backend/app/core/database.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/db_target.py",
+      "name": "db_target.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/db_target.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/tasks/domain.py",
+      "name": "domain.py",
+      "qualifier": "FIL",
+      "path": "backend/app/tasks/domain.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/records/domain.py",
+      "name": "domain.py",
+      "qualifier": "FIL",
+      "path": "backend/app/records/domain.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/cdh_sessions/domain.py",
+      "name": "domain.py",
+      "qualifier": "FIL",
+      "path": "backend/app/cdh_sessions/domain.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/migrations/env.py",
+      "name": "env.py",
+      "qualifier": "FIL",
+      "path": "backend/migrations/env.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/core/errors.py",
+      "name": "errors.py",
+      "qualifier": "FIL",
+      "path": "backend/app/core/errors.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/unit/fakes.py",
+      "name": "fakes.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/unit/fakes.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:frontend/tests/support/fetch.ts",
+      "name": "fetch.ts",
+      "qualifier": "UTS",
+      "path": "frontend/tests/support/fetch.ts",
+      "language": "ts"
+    },
+    {
+      "key": "PSMR-FORO:frontend/src/features/shared/forms.tsx",
+      "name": "forms.tsx",
+      "qualifier": "FIL",
+      "path": "frontend/src/features/shared/forms.tsx",
+      "language": "ts"
+    },
+    {
+      "key": "PSMR-FORO:frontend/src/api/health.ts",
+      "name": "health.ts",
+      "qualifier": "FIL",
+      "path": "frontend/src/api/health.ts",
+      "language": "ts"
+    },
+    {
+      "key": "PSMR-FORO:frontend/tests/http.test.ts",
+      "name": "http.test.ts",
+      "qualifier": "UTS",
+      "path": "frontend/tests/http.test.ts",
+      "language": "ts"
+    },
+    {
+      "key": "PSMR-FORO:frontend/src/api/http.ts",
+      "name": "http.ts",
+      "qualifier": "FIL",
+      "path": "frontend/src/api/http.ts",
+      "language": "ts"
+    },
+    {
+      "key": "PSMR-FORO:frontend/tests/Identity.test.tsx",
+      "name": "Identity.test.tsx",
+      "qualifier": "UTS",
+      "path": "frontend/tests/Identity.test.tsx",
+      "language": "ts"
+    },
+    {
+      "key": "PSMR-FORO:frontend/src/features/identity/Identity.tsx",
+      "name": "Identity.tsx",
+      "qualifier": "FIL",
+      "path": "frontend/src/features/identity/Identity.tsx",
+      "language": "ts"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/identity_support.py",
+      "name": "identity_support.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/identity_support.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/identity/input.py",
+      "name": "input.py",
+      "qualifier": "FIL",
+      "path": "backend/app/identity/input.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/main.py",
+      "name": "main.py",
+      "qualifier": "FIL",
+      "path": "backend/app/main.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:frontend/src/main.tsx",
+      "name": "main.tsx",
+      "qualifier": "FIL",
+      "path": "frontend/src/main.tsx",
+      "language": "ts"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/traceability/projection.py",
+      "name": "projection.py",
+      "qualifier": "FIL",
+      "path": "backend/app/traceability/projection.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/support/records.py",
+      "name": "records.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/support/records.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:frontend/src/api/records.ts",
+      "name": "records.ts",
+      "qualifier": "FIL",
+      "path": "frontend/src/api/records.ts",
+      "language": "ts"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/traceability/repository.py",
+      "name": "repository.py",
+      "qualifier": "FIL",
+      "path": "backend/app/traceability/repository.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/tasks/repository.py",
+      "name": "repository.py",
+      "qualifier": "FIL",
+      "path": "backend/app/tasks/repository.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/records/repository.py",
+      "name": "repository.py",
+      "qualifier": "FIL",
+      "path": "backend/app/records/repository.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/cdh_sessions/repository.py",
+      "name": "repository.py",
+      "qualifier": "FIL",
+      "path": "backend/app/cdh_sessions/repository.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:frontend/tests/RequestsView.test.tsx",
+      "name": "RequestsView.test.tsx",
+      "qualifier": "UTS",
+      "path": "frontend/tests/RequestsView.test.tsx",
+      "language": "ts"
+    },
+    {
+      "key": "PSMR-FORO:frontend/src/features/records/RequestsView.tsx",
+      "name": "RequestsView.tsx",
+      "qualifier": "FIL",
+      "path": "frontend/src/features/records/RequestsView.tsx",
+      "language": "ts"
+    },
+    {
+      "key": "PSMR-FORO:frontend/tests/ResolutionsView.test.tsx",
+      "name": "ResolutionsView.test.tsx",
+      "qualifier": "UTS",
+      "path": "frontend/tests/ResolutionsView.test.tsx",
+      "language": "ts"
+    },
+    {
+      "key": "PSMR-FORO:frontend/src/features/records/ResolutionsView.tsx",
+      "name": "ResolutionsView.tsx",
+      "qualifier": "FIL",
+      "path": "frontend/src/features/records/ResolutionsView.tsx",
+      "language": "ts"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/identity/service.py",
+      "name": "service.py",
+      "qualifier": "FIL",
+      "path": "backend/app/identity/service.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/traceability/service.py",
+      "name": "service.py",
+      "qualifier": "FIL",
+      "path": "backend/app/traceability/service.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/tasks/service.py",
+      "name": "service.py",
+      "qualifier": "FIL",
+      "path": "backend/app/tasks/service.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/records/service.py",
+      "name": "service.py",
+      "qualifier": "FIL",
+      "path": "backend/app/records/service.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/cdh_sessions/service.py",
+      "name": "service.py",
+      "qualifier": "FIL",
+      "path": "backend/app/cdh_sessions/service.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:frontend/tests/SessionsView.test.tsx",
+      "name": "SessionsView.test.tsx",
+      "qualifier": "UTS",
+      "path": "frontend/tests/SessionsView.test.tsx",
+      "language": "ts"
+    },
+    {
+      "key": "PSMR-FORO:frontend/src/features/sessions/SessionsView.tsx",
+      "name": "SessionsView.tsx",
+      "qualifier": "FIL",
+      "path": "frontend/src/features/sessions/SessionsView.tsx",
+      "language": "ts"
+    },
+    {
+      "key": "PSMR-FORO:frontend/src/styles/shell.css",
+      "name": "shell.css",
+      "qualifier": "FIL",
+      "path": "frontend/src/styles/shell.css",
+      "language": "css"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/core/sql_actor.py",
+      "name": "sql_actor.py",
+      "qualifier": "FIL",
+      "path": "backend/app/core/sql_actor.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/identity/store.py",
+      "name": "store.py",
+      "qualifier": "FIL",
+      "path": "backend/app/identity/store.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:frontend/tests/TasksView.test.tsx",
+      "name": "TasksView.test.tsx",
+      "qualifier": "UTS",
+      "path": "frontend/tests/TasksView.test.tsx",
+      "language": "ts"
+    },
+    {
+      "key": "PSMR-FORO:frontend/src/features/tasks/TasksView.tsx",
+      "name": "TasksView.tsx",
+      "qualifier": "FIL",
+      "path": "frontend/src/features/tasks/TasksView.tsx",
+      "language": "ts"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/unit/test_audit_rules.py",
+      "name": "test_audit_rules.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/unit/test_audit_rules.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/integration/test_authenticated_records.py",
+      "name": "test_authenticated_records.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/integration/test_authenticated_records.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/unit/test_cdh_session_rules.py",
+      "name": "test_cdh_session_rules.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/unit/test_cdh_session_rules.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/unit/test_cdh_session_service.py",
+      "name": "test_cdh_session_service.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/unit/test_cdh_session_service.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/integration/test_cdh_sessions.py",
+      "name": "test_cdh_sessions.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/integration/test_cdh_sessions.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/integration/test_certified_work.py",
+      "name": "test_certified_work.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/integration/test_certified_work.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/bdd/steps/test_cu04_solicitar_clasificacion.py",
+      "name": "test_cu04_solicitar_clasificacion.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/bdd/steps/test_cu04_solicitar_clasificacion.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/bdd/steps/test_cu05_resolver_clasificacion.py",
+      "name": "test_cu05_resolver_clasificacion.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/bdd/steps/test_cu05_resolver_clasificacion.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/bdd/steps/test_cu06_crear_resolucion.py",
+      "name": "test_cu06_crear_resolucion.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/bdd/steps/test_cu06_crear_resolucion.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/bdd/steps/test_cu07_agregar_version.py",
+      "name": "test_cu07_agregar_version.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/bdd/steps/test_cu07_agregar_version.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/bdd/steps/test_cu08_work.py",
+      "name": "test_cu08_work.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/bdd/steps/test_cu08_work.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/bdd/steps/test_cu16_sesiones.py",
+      "name": "test_cu16_sesiones.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/bdd/steps/test_cu16_sesiones.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/bdd/steps/test_cu18_tasks.py",
+      "name": "test_cu18_tasks.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/bdd/steps/test_cu18_tasks.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/bdd/steps/test_cu19_review.py",
+      "name": "test_cu19_review.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/bdd/steps/test_cu19_review.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/bdd/steps/test_cu23_trace.py",
+      "name": "test_cu23_trace.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/bdd/steps/test_cu23_trace.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/unit/test_database.py",
+      "name": "test_database.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/unit/test_database.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/unit/test_db_target.py",
+      "name": "test_db_target.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/unit/test_db_target.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/integration/test_health.py",
+      "name": "test_health.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/integration/test_health.py",
+      "language": "py"
+    },
+    {
+      "key": "PSMR-FORO:backend/tests/bdd/steps/test_health_scenario.py",
+      "name": "test_health_scenario.py",
+      "qualifier": "UTS",
+      "path": "backend/tests/bdd/steps/test_health_scenario.py",
+      "language": "py"
+    }
+  ]
+}

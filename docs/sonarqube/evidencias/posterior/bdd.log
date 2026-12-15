@@ -1,0 +1,21 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-8.4.2, pluggy-1.7.0
+rootdir: C:\Users\00rap\Documents\GitHub\Pruebas-Software_MinRepo\MinRepo\backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0, bdd-8.1.0, cov-7.1.0
+collected 34 items
+
+tests\bdd\steps\test_cu04_solicitar_clasificacion.py ....                [ 11%]
+tests\bdd\steps\test_cu05_resolver_clasificacion.py .......              [ 32%]
+tests\bdd\steps\test_cu06_crear_resolucion.py ...                        [ 41%]
+tests\bdd\steps\test_cu07_agregar_version.py ....                        [ 52%]
+tests\bdd\steps\test_cu08_work.py ......                                 [ 70%]
+tests\bdd\steps\test_cu16_sesiones.py ....                               [ 82%]
+tests\bdd\steps\test_cu18_tasks.py .                                     [ 85%]
+tests\bdd\steps\test_cu19_review.py .                                    [ 88%]
+tests\bdd\steps\test_cu23_trace.py .                                     [ 91%]
+tests\bdd\steps\test_health_scenario.py .                                [ 94%]
+tests\bdd\steps\test_identity_scenarios.py ..                            [100%]
+
+- generated xml file: C:\Users\00rap\Documents\GitHub\Pruebas-Software_MinRepo\MinRepo\docs\sonarqube\evidencias\posterior\bdd.xml -
+============================= 34 passed in 7.79s ==============================

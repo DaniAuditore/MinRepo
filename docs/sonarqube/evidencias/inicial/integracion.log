@@ -1,0 +1,24 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-8.4.2, pluggy-1.7.0
+rootdir: C:\Users\00rap\Documents\GitHub\Pruebas-Software_MinRepo\MinRepo\backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0, bdd-8.1.0, cov-7.1.0
+collected 78 items
+
+tests\integration\test_authenticated_records.py ..                       [  2%]
+tests\integration\test_cdh_sessions.py .............                     [ 19%]
+tests\integration\test_certified_work.py .....                           [ 25%]
+tests\integration\test_health.py .                                       [ 26%]
+tests\integration\test_identity.py ........                              [ 37%]
+tests\integration\test_liveness_boundary.py .                            [ 38%]
+tests\integration\test_migration.py ......                               [ 46%]
+tests\integration\test_records_direct.py ......                          [ 53%]
+tests\integration\test_records_intake.py ...............                 [ 73%]
+tests\integration\test_records_period.py .......                         [ 82%]
+tests\integration\test_task_review.py ..                                 [ 84%]
+tests\integration\test_tasks.py ...                                      [ 88%]
+tests\integration\test_traceability.py ..                                [ 91%]
+tests\integration\test_version_work.py .......                           [100%]
+
+- generated xml file: C:\Users\00rap\Documents\GitHub\Pruebas-Software_MinRepo\MinRepo\docs\sonarqube\evidencias\inicial\integracion.xml -
+============================= 78 passed in 21.49s =============================

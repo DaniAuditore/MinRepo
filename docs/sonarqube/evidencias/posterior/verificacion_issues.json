@@ -1,0 +1,574 @@
+{
+  "total": 3,
+  "p": 1,
+  "ps": 100,
+  "paging": {
+    "pageIndex": 1,
+    "pageSize": 100,
+    "total": 3
+  },
+  "effortTotal": 21,
+  "issues": [
+    {
+      "key": "86549278-104d-4cd7-a24d-a7e5d4e92442",
+      "rule": "python:S3776",
+      "severity": "CRITICAL",
+      "component": "PSMR-FORO:backend/app/traceability/service.py",
+      "project": "PSMR-FORO",
+      "line": 34,
+      "hash": "ead470570c3f5a71c702322d956037a2",
+      "textRange": {
+        "startLine": 34,
+        "endLine": 34,
+        "startOffset": 4,
+        "endOffset": 10
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/traceability/service.py",
+              "textRange": {
+                "startLine": 37,
+                "endLine": 37,
+                "startOffset": 4,
+                "endOffset": 6
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/traceability/service.py",
+              "textRange": {
+                "startLine": 40,
+                "endLine": 40,
+                "startOffset": 12,
+                "endOffset": 14
+              },
+              "msg": "+2 (incl 1 for nesting)",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/traceability/service.py",
+              "textRange": {
+                "startLine": 43,
+                "endLine": 43,
+                "startOffset": 8,
+                "endOffset": 10
+              },
+              "msg": "+2 (incl 1 for nesting)",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/traceability/service.py",
+              "textRange": {
+                "startLine": 43,
+                "endLine": 43,
+                "startOffset": 33,
+                "endOffset": 35
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/traceability/service.py",
+              "textRange": {
+                "startLine": 47,
+                "endLine": 47,
+                "startOffset": 8,
+                "endOffset": 10
+              },
+              "msg": "+2 (incl 1 for nesting)",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/traceability/service.py",
+              "textRange": {
+                "startLine": 53,
+                "endLine": 53,
+                "startOffset": 8,
+                "endOffset": 14
+              },
+              "msg": "+2 (incl 1 for nesting)",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/traceability/service.py",
+              "textRange": {
+                "startLine": 56,
+                "endLine": 56,
+                "startOffset": 8,
+                "endOffset": 10
+              },
+              "msg": "+2 (incl 1 for nesting)",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/traceability/service.py",
+              "textRange": {
+                "startLine": 58,
+                "endLine": 58,
+                "startOffset": 8,
+                "endOffset": 10
+              },
+              "msg": "+2 (incl 1 for nesting)",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/traceability/service.py",
+              "textRange": {
+                "startLine": 60,
+                "endLine": 60,
+                "startOffset": 4,
+                "endOffset": 8
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/traceability/service.py",
+              "textRange": {
+                "startLine": 62,
+                "endLine": 62,
+                "startOffset": 4,
+                "endOffset": 8
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/traceability/service.py",
+              "textRange": {
+                "startLine": 64,
+                "endLine": 64,
+                "startOffset": 4,
+                "endOffset": 8
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/traceability/service.py",
+              "textRange": {
+                "startLine": 66,
+                "endLine": 66,
+                "startOffset": 6,
+                "endOffset": 8
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/traceability/service.py",
+              "textRange": {
+                "startLine": 65,
+                "endLine": 65,
+                "startOffset": 44,
+                "endOffset": 47
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        }
+      ],
+      "status": "OPEN",
+      "message": "Refactor this function to reduce its Cognitive Complexity from 19 to the 15 allowed.",
+      "effort": "9min",
+      "debt": "9min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "brain-overload"
+      ],
+      "creationDate": "2026-12-11T14:54:09+0000",
+      "updateDate": "2026-12-14T23:11:03+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "FOCUSED",
+      "cleanCodeAttributeCategory": "ADAPTABLE",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "c3ffd28b-cd8c-45c1-b03e-ad322346c93e",
+      "rule": "python:S3776",
+      "severity": "CRITICAL",
+      "component": "PSMR-FORO:backend/app/records/version_content.py",
+      "project": "PSMR-FORO",
+      "hash": "1747f49445bbd879fa6c4c0039c7a865",
+      "textRange": {
+        "startLine": 4,
+        "endLine": 4,
+        "startOffset": 4,
+        "endOffset": 17
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/records/version_content.py",
+              "textRange": {
+                "startLine": 7,
+                "endLine": 7,
+                "startOffset": 4,
+                "endOffset": 6
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/records/version_content.py",
+              "textRange": {
+                "startLine": 8,
+                "endLine": 8,
+                "startOffset": 8,
+                "endOffset": 10
+              },
+              "msg": "+2 (incl 1 for nesting)",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/records/version_content.py",
+              "textRange": {
+                "startLine": 8,
+                "endLine": 8,
+                "startOffset": 37,
+                "endOffset": 39
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/records/version_content.py",
+              "textRange": {
+                "startLine": 14,
+                "endLine": 14,
+                "startOffset": 4,
+                "endOffset": 8
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/records/version_content.py",
+              "textRange": {
+                "startLine": 15,
+                "endLine": 15,
+                "startOffset": 8,
+                "endOffset": 10
+              },
+              "msg": "+2 (incl 1 for nesting)",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/records/version_content.py",
+              "textRange": {
+                "startLine": 19,
+                "endLine": 19,
+                "startOffset": 4,
+                "endOffset": 8
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/records/version_content.py",
+              "textRange": {
+                "startLine": 23,
+                "endLine": 23,
+                "startOffset": 4,
+                "endOffset": 8
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/records/version_content.py",
+              "textRange": {
+                "startLine": 26,
+                "endLine": 26,
+                "startOffset": 4,
+                "endOffset": 7
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/records/version_content.py",
+              "textRange": {
+                "startLine": 30,
+                "endLine": 30,
+                "startOffset": 8,
+                "endOffset": 10
+              },
+              "msg": "+2 (incl 1 for nesting)",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/records/version_content.py",
+              "textRange": {
+                "startLine": 31,
+                "endLine": 31,
+                "startOffset": 12,
+                "endOffset": 14
+              },
+              "msg": "+3 (incl 2 for nesting)",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/records/version_content.py",
+              "textRange": {
+                "startLine": 35,
+                "endLine": 35,
+                "startOffset": 8,
+                "endOffset": 12
+              },
+              "msg": "+1",
+              "msgFormattings": []
+            }
+          ]
+        }
+      ],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Refactor this function to reduce its Cognitive Complexity from 16 to the 15 allowed.",
+      "effort": "6min",
+      "debt": "6min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "brain-overload"
+      ],
+      "creationDate": "2026-12-11T01:29:58+0000",
+      "updateDate": "2026-12-14T23:20:01+0000",
+      "closeDate": "2026-12-14T23:20:01+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "FOCUSED",
+      "cleanCodeAttributeCategory": "ADAPTABLE",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "38a34c48-b3f3-468e-87af-2473db97daaa",
+      "rule": "python:S1192",
+      "severity": "CRITICAL",
+      "component": "PSMR-FORO:backend/app/records/version_service.py",
+      "project": "PSMR-FORO",
+      "hash": "9327476cf02341e526ee14fe8d5de019",
+      "textRange": {
+        "startLine": 20,
+        "endLine": 20,
+        "startOffset": 23,
+        "endOffset": 45
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/records/version_service.py",
+              "textRange": {
+                "startLine": 25,
+                "endLine": 25,
+                "startOffset": 23,
+                "endOffset": 45
+              },
+              "msg": "Duplication",
+              "msgFormattings": []
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "PSMR-FORO:backend/app/records/version_service.py",
+              "textRange": {
+                "startLine": 28,
+                "endLine": 28,
+                "startOffset": 27,
+                "endOffset": 49
+              },
+              "msg": "Duplication",
+              "msgFormattings": []
+            }
+          ]
+        }
+      ],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Define a constant instead of duplicating this literal \"La versión no existe\" 3 times.",
+      "effort": "6min",
+      "debt": "6min",
+      "author": "133083000+daniauditore@users.noreply.github.com",
+      "tags": [
+        "design"
+      ],
+      "creationDate": "2026-12-11T01:29:58+0000",
+      "updateDate": "2026-12-14T23:20:01+0000",
+      "closeDate": "2026-12-14T23:20:01+0000",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "DISTINCT",
+      "cleanCodeAttributeCategory": "ADAPTABLE",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    }
+  ],
+  "components": [
+    {
+      "key": "PSMR-FORO:backend/app/traceability/service.py",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "service.py",
+      "longName": "backend/app/traceability/service.py",
+      "path": "backend/app/traceability/service.py"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/records/version_content.py",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "version_content.py",
+      "longName": "backend/app/records/version_content.py",
+      "path": "backend/app/records/version_content.py"
+    },
+    {
+      "key": "PSMR-FORO",
+      "enabled": true,
+      "qualifier": "TRK",
+      "name": "MinRepo - Foro 07",
+      "longName": "MinRepo - Foro 07"
+    },
+    {
+      "key": "PSMR-FORO:backend/app/records/version_service.py",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "version_service.py",
+      "longName": "backend/app/records/version_service.py",
+      "path": "backend/app/records/version_service.py"
+    }
+  ],
+  "facets": []
+}

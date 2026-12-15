@@ -10,6 +10,8 @@ from app.records.domain import visible_sensitivities
 from app.records.version_content import merge_content
 from app.records.version_store import Tag, WorkRevision
 
+_VERSION_NOT_FOUND_MESSAGE = "La versión no existe"
+
 
 def _editable_version(
     db: Connection, actor_id: UUID, version_id: UUID, *, write: bool = False
@@ -17,15 +19,15 @@ def _editable_version(
     actor = load_active_actor(db, actor_id)
     version = store.load_version(db, version_id, write=write)
     if actor is None or version is None:
-        raise NotFound("La versión no existe")
+        raise NotFound(_VERSION_NOT_FOUND_MESSAGE)
     levels = (
         ("baja",) if actor.role == "Pregrado" else visible_sensitivities(actor.role)
     )
     if version.sensitivity not in levels:
-        raise NotFound("La versión no existe")
+        raise NotFound(_VERSION_NOT_FOUND_MESSAGE)
     if not store.has_edit_assignment(db, version_id, actor_id):
         if actor.role == "Pregrado":
-            raise NotFound("La versión no existe")
+            raise NotFound(_VERSION_NOT_FOUND_MESSAGE)
         raise Forbidden("Se requiere una tarea activa asignada a esta versión")
     if (
         version.locked

@@ -1,0 +1,144 @@
+{
+  "component": {
+    "key": "PSMR-FORO",
+    "name": "MinRepo - Foro 07",
+    "qualifier": "TRK",
+    "measures": [
+      {
+        "metric": "complexity",
+        "value": "1052"
+      },
+      {
+        "metric": "duplicated_lines_density",
+        "value": "0.6",
+        "bestValue": false
+      },
+      {
+        "metric": "new_vulnerabilities",
+        "period": {
+          "index": 1,
+          "value": "0",
+          "bestValue": true
+        }
+      },
+      {
+        "metric": "new_coverage",
+        "period": {
+          "index": 1,
+          "value": "100.0",
+          "bestValue": true
+        }
+      },
+      {
+        "metric": "sqale_index",
+        "value": "940",
+        "bestValue": false
+      },
+      {
+        "metric": "sqale_rating",
+        "value": "1.0",
+        "bestValue": true
+      },
+      {
+        "metric": "bugs",
+        "value": "0",
+        "bestValue": true
+      },
+      {
+        "metric": "lines_to_cover",
+        "value": "2704"
+      },
+      {
+        "metric": "uncovered_conditions",
+        "value": "157",
+        "bestValue": false
+      },
+      {
+        "metric": "branch_coverage",
+        "value": "80.3",
+        "bestValue": false
+      },
+      {
+        "metric": "ncloc",
+        "value": "5451"
+      },
+      {
+        "metric": "line_coverage",
+        "value": "81.3",
+        "bestValue": false
+      },
+      {
+        "metric": "coverage",
+        "value": "81.1",
+        "bestValue": false
+      },
+      {
+        "metric": "reliability_rating",
+        "value": "1.0",
+        "bestValue": true
+      },
+      {
+        "metric": "code_smells",
+        "value": "139",
+        "bestValue": false
+      },
+      {
+        "metric": "security_rating",
+        "value": "1.0",
+        "bestValue": true
+      },
+      {
+        "metric": "security_hotspots",
+        "value": "0",
+        "bestValue": true
+      },
+      {
+        "metric": "new_bugs",
+        "period": {
+          "index": 1,
+          "value": "0",
+          "bestValue": true
+        }
+      },
+      {
+        "metric": "new_code_smells",
+        "period": {
+          "index": 1,
+          "value": "0",
+          "bestValue": true
+        }
+      },
+      {
+        "metric": "alert_status",
+        "value": "OK"
+      },
+      {
+        "metric": "uncovered_lines",
+        "value": "505",
+        "bestValue": false
+      },
+      {
+        "metric": "cognitive_complexity",
+        "value": "560",
+        "bestValue": false
+      },
+      {
+        "metric": "vulnerabilities",
+        "value": "0",
+        "bestValue": true
+      },
+      {
+        "metric": "conditions_to_cover",
+        "value": "795"
+      },
+      {
+        "metric": "new_duplicated_lines_density",
+        "period": {
+          "index": 1,
+          "value": "0.0",
+          "bestValue": true
+        }
+      }
+    ]
+  }
+}
